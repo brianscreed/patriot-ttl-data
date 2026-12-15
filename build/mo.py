@@ -41,7 +41,7 @@ for z in sorted(set(cz) | set(pz)):
     covered = 0
     for g, sh in sorted(pz.get(z, []), key=lambda x: -x[1]):
         n, cls = pname[g]
-        if cls not in ('C1', 'C5', 'C8') or sh < 0.02: continue
+        if cls not in ('C1', 'C5', 'C8') or (sh < 0.02 and not (sh >= 0.002 and PA.get((z, g), 0) >= 2e6)): continue
         cn = clean_place(n); key = norm(cn)
         # county: largest overlap county of this zip that has a city row
         cand = [k for k in prate if k[0] == key]

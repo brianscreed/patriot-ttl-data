@@ -18,8 +18,9 @@
     "msrp": 33601,
     "hp": 17.5
    },
-   "expect": 3081.03,
-   "option": "Salt Lake City"
+   "expect": 2745.02,
+   "option": "Salt Lake City",
+   "source": "Utah MVP Fee Estimator 2026-12-15, 451 S State St SLC 84111: sales tax $2,503.26 (7.45%), total $2,753.01; ours $7.99 lower on fees"
   },
   {
    "zip": "84601",
@@ -58,7 +59,7 @@
     "msrp": 58000,
     "hp": 40
    },
-   "expect": 3368.25,
+   "expect": 2998.25,
    "option": "Salt Lake City"
   }
  ]

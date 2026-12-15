@@ -1,6 +1,7 @@
 # Shared helpers for building zips/<ST>.json from official source extracts (see build/README in CHANGELOG)
 import json, os
 RAW = os.environ.get('RAW', '/home/claude/raw')
+PA = {}  # (zcta, place geoid w/o state) -> overlap land area m2
 def census(state_fips):
     """ZCTA->county and ZCTA->place overlaps (Census 2020 relationship files)."""
     t = open(f'{RAW}/census_g2.txt').read() if os.path.exists(f'{RAW}/census_g2.txt') else ''
@@ -16,7 +17,7 @@ def census(state_fips):
         z, g, n, cls, za, part = l.split('|')
         if not g.startswith(state_fips): continue
         pname[g[2:]] = (n, cls)
-        pz.setdefault(z, []).append((g[2:], int(part) / max(1, int(za))))
+        pz.setdefault(z, []).append((g[2:], int(part) / max(1, int(za)))); PA[(z, g[2:])] = int(part)
     return cz, pz, cname, pname
 def clean_place(n):
     for s in (' city and borough', ' city', ' town', ' village', ' CDP', ' borough'):

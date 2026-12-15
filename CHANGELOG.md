@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-15 — Salt Lake City, all Arizona cities, small towns in big ZIPs
+- UT: vehicles are exempt from the resort community tax and Salt Lake City's capital city revitalization tax. Those places now use the Tax Commission "Resort Exempt" rate. SLC: 8.45% -> 7.45%, which matches the Utah MVP Fee Estimator ($2,503.26 tax).
+- AZ: every city re-read from the ADOR TPT rate table effective 12/1/2026 (use-tax codes 029 plus single-item 159/299/339/359/368/369/389/469/729/929).
+  - Fixed: Apache Junction, Benson, Clifton, Coolidge, Douglas, Eagar, Eloy, Kingman, Marana, Page, Quartzsite, Safford, Snowflake, San Luis, Tolleson.
+  - Checked 17 cities in the ADOR Vehicle Use Tax Calculator; all match to the cent.
+- All states built from Census place overlap (AL AZ CA CO IL IN LA MO MS NC NY OH UT WA WI):
+  - Towns covering under 5% of a large rural ZIP's land area were being dropped (e.g. Kingman AZ 86401, Douglas AZ, Bowling Green MO). Any city with at least 2 km² in the ZIP is now a "Which City?" choice.
+  - City options are now listed before "Outside City Limits."
+
 ## 2026-12-15 — Oklahoma verified
 - Added `rules/OK.json`, `engine/ok.js`, `tests/OK.json` (18 cases), `tests/run.js`.
 - Verified against 68 O.S. 2103/2104/1355, HB1183 (eff. 7/1/2026), Service Oklahoma MLA Manual 2025 and SOP G.01. Two cases matched the official Service Oklahoma Tax Estimator to the cent.

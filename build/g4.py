@@ -15,7 +15,7 @@ OUT = os.path.join(os.path.dirname(__file__), '..', 'zips')
 ST_FIPS = {'NV': '32', 'OH': '39', 'WA': '53', 'WI': '55', 'IN': '18', 'MN': '27', 'NC': '37'}
 
 C, P = open(f'{RAW}/census_g4.txt').read().split('\n#P\n')
-cz, pz, cname, pname, pcls = {}, {}, {}, {}, {}
+cz, pz, cname, pname, pcls, pa = {}, {}, {}, {}, {}, {}
 for l in C.split('\n'):
     if '|' not in l: continue
     z, g, n, za, part = l.split('|'); cname[g] = n
@@ -24,6 +24,7 @@ for l in P.split('\n'):
     if '|' not in l: continue
     z, g, n, cls, za, part = l.split('|'); pname[g] = n; pcls[g] = cls
     pz.setdefault(z, []).append((g, int(part) / max(1, int(za))))
+    pa[(z, g)] = int(part)
 
 def zips_of(st):
     f = ST_FIPS[st]; return sorted(z for z, L in cz.items() if any(g.startswith(f) for g, s in L))
@@ -34,7 +35,7 @@ def counties(z, st, minshare=0.05):
     return [x for x in L if x[1] >= minshare] or L[:1]
 def places(z, st, minshare=0.05):
     f = ST_FIPS[st]
-    return sorted([(g, s) for g, s in pz.get(z, []) if g.startswith(f) and pcls.get(g, '').startswith('C') and s >= minshare], key=lambda x: -x[1])
+    return sorted([(g, s) for g, s in pz.get(z, []) if g.startswith(f) and pcls.get(g, '').startswith('C') and (s >= minshare or (s >= 0.002 and pa.get((z, g), 0) >= 2e6))], key=lambda x: -x[1])
 def cty(g): return cname.get(g, g or '').replace(' County', '')
 def merge(opts, key):
     out = {}
@@ -42,7 +43,7 @@ def merge(opts, key):
         k = tuple(o.get(x) for x in key)
         if k in out: out[k]['s'] = round(out[k]['s'] + o['s'], 3)
         else: out[k] = dict(o)
-    return sorted(out.values(), key=lambda o: -o['s'])
+    return sorted(out.values(), key=lambda o: (o['n'].startswith('Outside'), -o['s']))
 def place_options(z, st, fn, key):
     pl = places(z, st); cs = counties(z, st); opts = []
     for g, s in pl:

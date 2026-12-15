@@ -16,7 +16,7 @@ ST_FIPS = {'TN': '47', 'NE': '31', 'UT': '49', 'WY': '56', 'LA': '22', 'IL': '17
 
 # ---------- Census 2020 ZCTA relationships ----------
 C, P = open(f'{RAW}/census_g3.txt').read().split('\n#P\n')
-cz, pz, cname, pname, pcls = {}, {}, {}, {}, {}
+cz, pz, cname, pname, pcls, pa = {}, {}, {}, {}, {}, {}
 for l in C.split('\n')[1:]:
     if '|' not in l: continue
     z, g, n, za, part = l.split('|')
@@ -27,6 +27,7 @@ for l in P.split('\n'):
     z, g, n, cls, za, part = l.split('|')
     pname[g] = n; pcls[g] = cls
     pz.setdefault(z, []).append((g, int(part) / max(1, int(za))))
+    pa[(z, g)] = int(part)
 
 def zips_of(st):
     f = ST_FIPS[st]
@@ -40,7 +41,7 @@ def counties(z, st, minshare=0.05):
 
 def places(z, st, minshare=0.05):
     f = ST_FIPS[st]
-    return sorted([(g, s) for g, s in pz.get(z, []) if g.startswith(f) and pcls.get(g, '').startswith('C') and s >= minshare], key=lambda x: -x[1])
+    return sorted([(g, s) for g, s in pz.get(z, []) if g.startswith(f) and pcls.get(g, '').startswith('C') and (s >= minshare or (s >= 0.002 and pa.get((z, g), 0) >= 2e6))], key=lambda x: -x[1])
 
 def place_county(pg, z, st):
     """County a place sits in (for this ZIP): the ZIP's county most associated with the place (largest county share)."""
@@ -56,7 +57,7 @@ def merge(opts, key):
         k = tuple(o.get(x) for x in key)
         if k in out: out[k]['s'] = round(out[k]['s'] + o['s'], 3)
         else: out[k] = dict(o)
-    return sorted(out.values(), key=lambda o: -o['s'])
+    return sorted(out.values(), key=lambda o: (o['n'].startswith('Outside'), -o['s']))
 
 def place_options(z, st, rate_fn, key):
     """Generic: one option per incorporated place (>=5% of ZIP) + one per county for unincorporated remainder."""
@@ -136,12 +137,27 @@ def ut_fn(R, cg, pg, sp):
 def wy_fn(R, cg, pg, sp):
     return {'r': round(lr(R, '0', cg[2:] if cg else '') * 100, 4)}
 
+
+# UT: motor vehicles are exempt from the resort community tax and SLC capital city revitalization tax.
+# Use the Tax Commission "Resort Exempt" rate (26q2 simple rate chart) for these places; matches the Utah MVP Fee Estimator (SLC 7.45%).
+UT_VEH = {'Dutch John': 7.65, 'Green River': 6.75, 'Boulder': 7.35, 'Bryce Canyon': 7.45, 'Escalante': 7.35, 'Hatch': 7.35, 'Panguitch': 7.35,
+          'Tropic': 7.35, 'Moab': 7.75, 'Brian Head': 7.05, 'Kanab': 7.45, 'Orderville': 7.35, 'Big Water': 7.35, 'Garden City': 6.65, 'Alta': 7.45,
+          'Brighton': 7.45, 'Salt Lake City': 7.45, 'Bluff': 6.35, 'Park City': 7.95, 'Independence': 7.25, 'Midway': 7.55, 'Springdale': 6.78,
+          'Virgin': 6.78, 'Torrey': 7.95, 'Outside City Limits (Summit)': 7.65}
+def ut_fix(Z):
+    for z in Z:
+        for o in Z[z]:
+            if o['n'] in UT_VEH: o['r'] = round(UT_VEH[o['n']] - 4.85, 4)
+        Z[z] = merge(Z[z], ('r', 'c'))
+    return Z
+
 res = {}
 for st, fn in (('TN', tn_fn), ('NE', ne_fn), ('UT', ut_fn), ('WY', wy_fn)):
     Z = sst_state(st, fn, ('r', 'w') if st == 'NE' else ('r', 'c'))
     if st == 'WY':  # WY has no city rates: label by county
         for z in Z:
             for o in Z[z]: o['n'] = o['c'] + ' County'
+    if st == 'UT': Z = ut_fix(Z)
     res[st] = Z
     srate = sst_rates(st).get(('45', ST_FIPS[st]))
     dump(f'{OUT}/{st}.json', {'asof': TODAY, 'src': 'Streamlined Sales Tax boundary/rate files (see rules sources) + Census 2020 ZCTA', 'state_rate': round(srate * 100, 4), 'zips': Z})

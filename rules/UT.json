@@ -83,6 +83,12 @@
   {
    "what": "Corridor preservation $10 counties; air pollution control fees",
    "url": "https://dmv.utah.gov/taxes-fees"
-  }
+  },
+  "https://files.tax.utah.gov/tax/salestax/rate/26q2simple.pdf",
+  "https://tax.utah.gov/bulletin/tb-23-24.pdf",
+  "https://mvp.tax.utah.gov/?Link=FeeEstimator"
+ ],
+ "notes": [
+  "Motor vehicles are exempt from the resort community tax and Salt Lake City's capital city revitalization tax (Tax Bulletin 23-24). ZIP rates for those places use the Tax Commission 'Resort Exempt' rate from the quarterly simple rate chart."
  ]
 }

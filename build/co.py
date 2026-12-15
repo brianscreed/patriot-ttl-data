@@ -27,7 +27,7 @@ for z in sorted(cz):
     opts = []; covered = 0
     for g, sh in sorted(pz.get(z, []), key=lambda x: -x[1]):
         n, cls = pname[g]
-        if not cls.startswith('C') or sh < 0.02: continue
+        if not cls.startswith('C') or (sh < 0.02 and not (sh >= 0.002 and PA.get((z, g), 0) >= 2e6)): continue
         r = res.get('P' + '08' + g)
         if not r: continue
         rr, county, _ = combo(r)
