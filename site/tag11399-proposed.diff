@@ -1,0 +1,91 @@
+26,52c26,64
+< /* ===== Taxes =====
+<    OK: 3.25% excise (used: $20 on first $1,500 + 3.25% of the rest) + 1.25% sales tax, both on the price BEFORE trade (68 O.S. 2104; OAC 710:65-19-215).
+<    KS: 6.5% state + local, on price AFTER trade (KDOR Pub. KS-1526). MO: 4.225% state + local, on price AFTER trade (MO DOR). */
+< var KS={coffeyville:9.5,independence:9.5,chanute:9.5,pittsburg:10,parsons:11.25},KSAVG=8.65;
+< var MO={joplin:8.725,'webb city':8.725,carthage:8.35,neosho:8.85,springfield:8.1},MOAVG=8.33;
+< var SN={OK:'Oklahoma',KS:'Kansas',MO:'Missouri',AR:'Arkansas',TX:'Texas'};
+< /* ===== Estimated TT&L for every state (12/13/2026). [rate %, trade rule: 1=full credit, 0=none, 'n'=new only, number=credit cap $, flat title/reg fees] ===== */
+< var ST50={AL:[4.5,1,45],AK:[0,0,100],AZ:[8.54,1,520],CA:[9.03,0,250],CO:[7.89,1,250],CT:[6.35,1,255],DE:[5.25,1,40],DC:[7,0,100],FL:[6,1,375],GA:[7,1,40],HI:[4.5,0,250],ID:[6.03,1,70],IL:[8.98,1,320],IN:[7,1,150],IA:[5,1,150],KY:[6,1,30],LA:[10.13,1,140],ME:[5.5,1,100],MD:[6.5,1,150],MA:[6.25,1,135],MI:[6,12000,200],MN:[6.875,1,300],MS:[5,1,50],MT:[0,0,250],NE:[6.98,1,100],NV:[8.24,1,400],NH:[0,0,300],NJ:[6.625,1,275],NM:[4,1,60],NY:[8.54,1,215],NC:[3,1,115],ND:[5,1,100],OH:[7.29,'n',65],OR:[0,0,300],PA:[6.34,1,120],RI:[7,1,100],SC:[5,1,55],SD:[4,1,60],TN:[7,1,45],TX:[6.25,1,120],UT:[7.42,1,150],VT:[6,1,100],VA:[4.15,0,55],WA:[9.87,1,250],WV:[6,1,60],WI:[5.72,1,165],WY:[5.39,1,60]};
+< function tax50(st,price,trade,isNew){var r=ST50[st];if(!r)return null;var rule=r[1],cr=rule===1?trade:rule==='n'?(isNew?trade:0):typeof rule==='number'?Math.min(trade,rule):0,base=Math.max(0,price-cr),amt;
+<   if(st==='CT'&&price>50000)amt=base*.0775;
+<   else if(st==='FL')amt=base*.06+Math.min(base,5000)*.01;
+<   else if(st==='SC')amt=Math.min(500,base*.05);
+<   else if(st==='TN')amt=base*.07+88;
+<   else if(st==='VA')amt=Math.max(75,base*.0415);
+<   else if(st==='OR')amt=isNew?price*.005:0;
+<   else amt=base*r[0]/100;
+<   if(st==='CA')amt+=price*.0065;
+<   return amt+r[2];}
+< function taxAR(price,trade){var base=Math.max(0,price-trade);if(price<4000)return 35;if(price<=10000)return base*.035+35;return base*.065+Math.min(base,2500)*.0298+35;}
+< function okReg(y){var a=new Date().getFullYear()-(+y||0)+1;return a<=4?96:a<=8?86:a<=12?46:a<=16?26:16;}
+< function taxes(price,trade,isNew,year){
+<   if(!D.zip||!D.st)return null;var st=D.st,c=String(D.city||'').trim().toLowerCase();
+<   if(st==='OK'){var ex=isNew?price*.0325:(price<=1500?20:20+(price-1500)*.0325);return {amt:ex+price*.0125+okReg(year)+11,ok:1};}
+<   if(st==='KS'||st==='MO'){var T=st==='KS'?KS:MO,r=T[c];if(r==null)r=st==='KS'?KSAVG:MOAVG;return {amt:Math.max(0,price-trade)*r/100+(st==='MO'?8.5:0),ok:1,rate:r};}
+<   if(st==='AR')return {amt:taxAR(price,trade),ok:1,est:1};
+<   var a50=tax50(st,price,trade,isNew);if(a50!=null)return {amt:a50,ok:1,est:1};
+<   return {amt:0,ok:0};
+---
+> /* ===== Taxes (12/15/2026) =====
+>    Estimated tax, title & license for 48 states + DC from github.com/brianscreed/patriot-ttl-data (state rules + ZIP local rates, sources cited there).
+>    Loaded from jsDelivr only for the shopper's state. version.json (@main, cached up to 12h) names the data commit; files at that commit are immutable.
+>    If the data can't load, falls back to the 12/14/2026 flat estimate below. AK/HI: figured with the deal. */
+> var SN={OK:'Oklahoma',KS:'Kansas',MO:'Missouri',AR:'Arkansas',TX:'Texas',AK:'Alaska',HI:'Hawaii'};
+> var TTLB='https://cdn.jsdelivr.net/gh/brianscreed/patriot-ttl-data@',TTLV='4184394b198f888204216e09d092ae11a28bdac5',TTLS={},TTLE=null,TTLP=null,TTLN=0;
+> function ttlVer(){if(TTLP)return TTLP;TTLP=fetch(TTLB+'main/version.json').then(function(r){return r.json();}).then(function(j){if(j&&/^[0-9a-f]{40}$/.test(j.sha))TTLV=j.sha;}).catch(function(){});return TTLP;}
+> function ttlEng(){if(TTLE)return TTLE;TTLE=new Promise(function(ok,no){if(window.PatriotTTL)return ok();var s=document.createElement('script');s.src=TTLB+TTLV+'/engine/ttl.js';s.async=true;s.onload=function(){window.PatriotTTL?ok():no();};s.onerror=no;document.head.appendChild(s);});TTLE.catch(function(){TTLE=null;});return TTLE;}
+> function ttlJ(p){return fetch(TTLB+TTLV+'/'+p).then(function(r){if(!r.ok)throw r.status;return r.json();});}
+> /* Load one state's rules + ZIP file (once). Resolves to TTLS[st]. */
+> function ttlLoad(st){if(!st||st==='AK'||st==='HI')return Promise.resolve(null);var s=TTLS[st];if(s)return s.p;s=TTLS[st]={};
+>   s.p=ttlVer().then(function(){return Promise.all([ttlEng(),ttlJ('rules/'+st+'.json'),ttlJ('zips/'+st+'.json').catch(function(){return null;})]);})
+>    .then(function(a){s.R=a[1];s.Z=a[2]&&a[2].zips||null;return s;},function(){s.fail=1;return s;});
+>   s.p.then(function(){TTLN++;refresh();});return s.p;}
+> /* ZIP's tax-area choices ("Which City?"): [{n:name, c:county, ...}] */
+> function ttlOpts(st,z){var s=TTLS[st];return s&&s.Z&&s.Z[z]||[];}
+> function ttlOpt(){var os=ttlOpts(D.st,D.zip);return (D.tcz===D.zip&&os.filter(function(o){return o.n===D.tco;})[0])||os[0]||null;}
+> /* Vehicle facts the engine needs. Curb weight / GVWR aren't in the feed: approximate by model (pounds). */
+> var WT=[[/wagoneer s/i,5650,6300],[/grand wagoneer/i,6300,7850],[/wagoneer/i,6050,7850],[/grand cherokee l/i,4900,6300],[/grand cherokee.*4xe/i,5400,6500],[/grand cherokee/i,4650,6100],[/wrangler.*4xe/i,5100,6000],[/wrangler/i,4350,5450],[/gladiator/i,5000,6250],[/compass/i,3650,4950],[/cherokee/i,4000,5200],[/recon/i,5900,6800],
+>   [/3500/,7300,12000],[/2500/,6900,10000],[/promaster/i,5000,9350],[/1500|ram.*rev/i,5350,7100],[/durango/i,4900,6500],[/charger.*daytona/i,5800,6900],[/charger/i,4400,5500],[/hornet/i,3750,4950],[/pacifica/i,4600,6050],[/voyager/i,4400,5950],[/challenger/i,4200,5100]];
+> function ttlDeal(v,price,trade,isNew,year){v=v||{};var mm=(v.make||'')+' '+(v.model||'')+' '+(v.car_trim||''),cat=String(v.category||''),w=null;
+>   for(var i=0;i<WT.length;i++)if(WT[i][0].test(mm)){w=WT[i];break;}
+>   if(!w)w=/truck/i.test(cat)?[0,5300,7100]:/van/i.test(cat)?[0,4800,6500]:/suv|crossover/i.test(cat)?[0,4300,5700]:[0,3500,4600];
+>   var ft=String(v.standardized_fuel_type||v.fuel_type||''),fuel=/plug/i.test(ft)?'phev':/electric/i.test(ft)?'ev':/hybrid/i.test(ft)?'hybrid':'gas';
+>   var cy=+v.cylinder||4,dp=+v.displacement||0,hp=cy<=3?13:cy===4?17.5:cy===6?(dp&&dp<=3.0?26.2:34.3):(dp>=6.4?54:49.1);if(/diesel/i.test(ft))hp=40.3;
+>   var c=+v.city_mpg||0,h=+v.highway_mpg||0,reb=isNew?(+v.rebate_price||0):0;
+>   return {price:price,rebate:reb,trade:trade||0,isNew:!!isNew,modelYear:+year||new Date().getFullYear(),regYear:new Date().getFullYear(),financed:!D.cash,fuel:fuel,
+>     body:/truck|van/i.test(cat)||/1500|2500|3500|promaster|gladiator/i.test(mm)?'truck':'car',weight:w[1],gvwr:w[2],msrp:+v.msrp||price,hp:hp,
+>     mpg:c&&h?Math.round(1/(.55/c+.45/h)):fuel==='ev'?100:24,mpgCity:c||(fuel==='ev'?100:20)};}
+> /* 12/14/2026 flat estimate, used only if the data can't load */
+> var ST50={AL:[4.5,1,45],AZ:[8.54,1,520],CA:[9.03,0,250],CO:[7.89,1,250],CT:[6.35,1,255],DE:[5.25,1,40],DC:[7,0,100],FL:[6,1,375],GA:[7,1,40],ID:[6.03,1,70],IL:[8.98,1,320],IN:[7,1,150],IA:[5,1,150],KY:[6,1,30],LA:[10.13,1,140],ME:[5.5,1,100],MD:[6.5,1,150],MA:[6.25,1,135],MI:[6,12000,200],MN:[6.875,1,300],MS:[5,1,50],MT:[0,0,250],NE:[6.98,1,100],NV:[8.24,1,400],NH:[0,0,300],NJ:[6.625,1,275],NM:[4,1,60],NY:[8.54,1,215],NC:[3,1,115],ND:[5,1,100],OH:[7.29,'n',65],OR:[0,0,300],PA:[6.34,1,120],RI:[7,1,100],SC:[5,1,55],SD:[4,1,60],TN:[7,1,45],TX:[6.25,1,120],UT:[7.42,1,150],VT:[6,1,100],VA:[4.15,0,55],WA:[9.87,1,250],WV:[6,1,60],WI:[5.72,1,165],WY:[5.39,1,60],OK:[4.5,0,107],KS:[8.65,1,50],MO:[8.33,1,8.5],AR:[6.5,1,35]};
+> function tax50(st,price,trade,isNew){var r=ST50[st];if(!r)return null;var rule=r[1],cr=rule===1?trade:rule==='n'?(isNew?trade:0):typeof rule==='number'?Math.min(trade,rule):0;return Math.max(0,price-cr)*r[0]/100+r[2];}
+> /* {amt, ok:1, est:1, opt:'City' when the ZIP has a city choice} | {ok:0,load:1} while the state's data loads | {ok:0} AK/HI */
+> function taxes(price,trade,isNew,year,v){
+>   if(!D.zip||!D.st)return null;var st=D.st;
+>   if(st==='AK'||st==='HI')return {amt:0,ok:0};
+>   var s=TTLS[st];if(!s||(!s.R&&!s.fail)){ttlLoad(st);return {amt:0,ok:0,load:1};}
+>   if(s.R){try{var os=ttlOpts(st,D.zip),o=ttlOpt(),r=PatriotTTL.calc(s.R,o,ttlDeal(v,price,trade,isNew,year));if(r&&isFinite(r.total))return {amt:r.total,ok:1,est:1,opt:os.length>1&&o?o.n:null};}catch(e){}}
+>   var a=tax50(st,price,trade,isNew);return a!=null?{amt:a,ok:1,est:1}:{amt:0,ok:0};
+136c148,154
+<         setLoc(zv,r,cv);D.tax=1;save();ga('ptr_deal_set',{step:'taxes',tax_state:D.st||'other'});close();refresh();toast('\u2713 TT&L added to every vehicle');setTimeout(function(){sendLead('TT&L');},300);});};
+---
+>         setLoc(zv,r,cv);
+>         function fin(){D.tax=1;save();ga('ptr_deal_set',{step:'taxes',tax_state:D.st||'other',tax_city:D.tcz===zv&&D.tco||''});close();refresh();toast('\u2713 TT&L added to every vehicle');setTimeout(function(){sendLead('TT&L');},300);}
+>         ttlLoad(D.st).then(function(){var os=ttlOpts(D.st,zv);if(os.length<2){D.tco=null;D.tcz=zv;return fin();}
+>           var pick=D.tcz===zv&&D.tco?D.tco:(os.filter(function(o){return o.n.toLowerCase()===String(D.city||'').toLowerCase();})[0]||{}).n;
+>           go.style.display='none';er.className='wc';er.style.display='block';
+>           er.innerHTML='<label>Which City?</label><p style="margin:0 0 8px">ZIP '+esc(zv)+' has more than one tax rate. Where will the vehicle be registered?</p><div class="sp">'+os.map(function(o){return '<button type="button" class="'+(o.n===pick?'on':'')+'" data-n="'+esc(o.n)+'">'+esc(o.n)+'<br><small style="font-weight:400">'+esc(o.c)+(/County|Parish|City$/.test(o.c)?'':D.st==='LA'?' Parish':' County')+'</small></button>';}).join('')+'</div>';
+>           [].slice.call(er.querySelectorAll('button')).forEach(function(bt){bt.onclick=function(){D.tco=bt.getAttribute('data-n');D.tcz=zv;fin();};});});});};
+202c220
+<   var tx=D.tax?taxes(price,tv,isNew,y):null,sc=shipCost();
+---
+>   var tx=D.tax?taxes(price,tv,isNew,y,v):null,sc=shipCost();
+210c228,229
+<   if(tx&&tx.ok)h+=row('TT&amp;L '+fn('tax','edit'),esc(D.city||'')+(D.st?', '+D.st:'')+(tx.est?' \u00b7 estimate':''),'+'+money(tx.amt));
+---
+>   if(tx&&tx.ok)h+=row('TT&amp;L '+fn('tax','edit'),esc(tx.opt||D.city||'')+(D.st?', '+D.st:'')+(tx.est?' \u00b7 estimate':''),'+'+money(tx.amt));
+>   else if(tx&&tx.load)h+=row('TT&amp;L '+fn('tax','edit'),esc(D.city||'')+(D.st?', '+D.st:''),'<span class="ptrBD-z">Figuring\u2026</span>');
+243c262
+<   var boxes=document.querySelectorAll('[class*="PricingDisplay-module"][class*="__pricingDisplay"]'),K=JSON.stringify(D)+localStorage.getItem('ptrPay');
+---
+>   var boxes=document.querySelectorAll('[class*="PricingDisplay-module"][class*="__pricingDisplay"]'),K=JSON.stringify(D)+localStorage.getItem('ptrPay')+TTLN;

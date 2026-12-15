@@ -28,7 +28,7 @@ function payP(){var d={t:0,m:'%',v:20};try{var s=JSON.parse(localStorage.getItem
    Loaded from jsDelivr only for the shopper's state. version.json (@main, cached up to 12h) names the data commit; files at that commit are immutable.
    If the data can't load, falls back to the 12/14/2026 flat estimate below. AK/HI: figured with the deal. */
 var SN={OK:'Oklahoma',KS:'Kansas',MO:'Missouri',AR:'Arkansas',TX:'Texas',AK:'Alaska',HI:'Hawaii'};
-var TTLB='https://cdn.jsdelivr.net/gh/brianscreed/patriot-ttl-data@',TTLV='4184394b198f888204216e09d092ae11a28bdac5',TTLS={},TTLE=null,TTLP=null;
+var TTLB='https://cdn.jsdelivr.net/gh/brianscreed/patriot-ttl-data@',TTLV='4184394b198f888204216e09d092ae11a28bdac5',TTLS={},TTLE=null,TTLP=null,TTLN=0;
 function ttlVer(){if(TTLP)return TTLP;TTLP=fetch(TTLB+'main/version.json').then(function(r){return r.json();}).then(function(j){if(j&&/^[0-9a-f]{40}$/.test(j.sha))TTLV=j.sha;}).catch(function(){});return TTLP;}
 function ttlEng(){if(TTLE)return TTLE;TTLE=new Promise(function(ok,no){if(window.PatriotTTL)return ok();var s=document.createElement('script');s.src=TTLB+TTLV+'/engine/ttl.js';s.async=true;s.onload=function(){window.PatriotTTL?ok():no();};s.onerror=no;document.head.appendChild(s);});TTLE.catch(function(){TTLE=null;});return TTLE;}
 function ttlJ(p){return fetch(TTLB+TTLV+'/'+p).then(function(r){if(!r.ok)throw r.status;return r.json();});}
@@ -36,7 +36,7 @@ function ttlJ(p){return fetch(TTLB+TTLV+'/'+p).then(function(r){if(!r.ok)throw r
 function ttlLoad(st){if(!st||st==='AK'||st==='HI')return Promise.resolve(null);var s=TTLS[st];if(s)return s.p;s=TTLS[st]={};
   s.p=ttlVer().then(function(){return Promise.all([ttlEng(),ttlJ('rules/'+st+'.json'),ttlJ('zips/'+st+'.json').catch(function(){return null;})]);})
    .then(function(a){s.R=a[1];s.Z=a[2]&&a[2].zips||null;return s;},function(){s.fail=1;return s;});
-  s.p.then(function(){refresh();});return s.p;}
+  s.p.then(function(){TTLN++;refresh();});return s.p;}
 /* ZIP's tax-area choices ("Which City?"): [{n:name, c:county, ...}] */
 function ttlOpts(st,z){var s=TTLS[st];return s&&s.Z&&s.Z[z]||[];}
 function ttlOpt(){var os=ttlOpts(D.st,D.zip);return (D.tcz===D.zip&&os.filter(function(o){return o.n===D.tco;})[0])||os[0]||null;}
@@ -259,7 +259,7 @@ function tsel(){var ps=document.getElementById('ptrP-sh');if(!ps)return;var go=p
   if(dw.__h!==dh){dw.innerHTML=dh;dw.__h=dh;}}
 function run(){
   try{fillMotive();}catch(e){}try{tsel();}catch(e){}
-  var boxes=document.querySelectorAll('[class*="PricingDisplay-module"][class*="__pricingDisplay"]'),K=JSON.stringify(D)+localStorage.getItem('ptrPay');
+  var boxes=document.querySelectorAll('[class*="PricingDisplay-module"][class*="__pricingDisplay"]'),K=JSON.stringify(D)+localStorage.getItem('ptrPay')+TTLN;
   [].forEach.call(boxes,function(box){
     if(box.__ptrB&&box.__ptrB.n>0){[].forEach.call(box.querySelectorAll('li'),function(li){if(/Tax, Title, & License Extra/i.test(li.textContent||'')&&!li.classList.contains('ptrBD-hid'))li.classList.add('ptrBD-hid');});}
     var lab=box.querySelector('.ptrP-lab'),lk=lab?lab.textContent:'',mine=box.querySelectorAll(':scope > .ptrBD-li'),c=box.__ptrB;
