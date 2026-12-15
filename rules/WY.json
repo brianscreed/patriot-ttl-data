@@ -1,0 +1,45 @@
+{
+ "state": "WY",
+ "name": "Wyoming",
+ "verified": "2026-12-15",
+ "method": "wy",
+ "tax": {
+  "state_rate": 4.0,
+  "base": "price_after_rebates_minus_trade",
+  "local": "zips/WY.json (county option)"
+ },
+ "fees": {
+  "county_pct": 3.0,
+  "year_of_service": [
+   60,
+   50,
+   40,
+   30,
+   20,
+   15
+  ],
+  "county_min": 5,
+  "state_car": 30,
+  "state_truck": 30,
+  "title": 15,
+  "notes": "County fee = 3% x factory price (MSRP) x year-of-service %. 2026 HB30 (lower floor) failed. Truck state fee varies by weight; $30 used."
+ },
+ "sources": [
+  {
+   "what": "W.S. 31-3-101 county fee schedule",
+   "url": "https://law.justia.com/codes/wyoming/2022/title-31/chapter-3/section-31-3-101/"
+  },
+  {
+   "what": "State fee $30 passenger",
+   "url": "https://tetoncountywy.gov/444/Vehicle-Registration-Fees"
+  },
+  {
+   "what": "HB0030 (2026) failed introduction",
+   "url": "https://legiscan.com/WY/comments/HB0030/2026"
+  },
+  {
+   "what": "SST rate & boundary files (local rates by ZIP)",
+   "url": "https://www.streamlinedsalestax.org/Shared-Pages/rate-and-boundary-files"
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "state": "KY",
+ "name": "Kentucky",
+ "verified": "2026-12-15",
+ "method": "ky",
+ "tax": {
+  "rate": 6.0,
+  "base": "total_consideration",
+  "notes": "Motor vehicle usage tax on total consideration (cash + financed + trade value): no trade-in credit for new or out-of-state purchases. 90% of MSRP is used only when no notarized affidavit. No local tax. Property tax is billed the following year (owner on Jan 1)."
+ },
+ "fees": {
+  "registration": 21,
+  "title": 9,
+  "clerk": 6,
+  "inspection": 5,
+  "lien": 22
+ },
+ "sources": [
+  {
+   "what": "Usage tax 6% (KRS 138.460)",
+   "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=44482"
+  },
+  {
+   "what": "DOR Motor Vehicle Usage Tax guide (2025) - new vehicle retail price",
+   "url": "https://revenue.ky.gov/ClerkNetwork/Documents/Motor%20Vehicle%20Usage%20Tax%20(2025).pdf"
+  },
+  {
+   "what": "Trade-in applies to used KY-registered vehicles only; title $9; registration $21",
+   "url": "https://logancountyclerk.ky.gov/?p=436"
+  },
+  {
+   "what": "Sheriff inspection $5 for out-of-state vehicles",
+   "url": "https://magoffincountyclerk.ky.gov/mv/tf/Pages/utf.aspx"
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "state": "IL",
+ "name": "Illinois",
+ "verified": "2026-12-15",
+ "method": "il",
+ "tax": {
+  "state_rate": 6.25,
+  "cook_rate": 1.0,
+  "chicago_rate": 1.25,
+  "trade_cap": 10000,
+  "base": "price_including_rebates_minus_trade(capped $10k)",
+  "notes": "Out-of-state dealer purchase: RUT-25 use tax 6.25% statewide (home-rule taxes do not apply to titled vehicles). Cook County Use Tax 1% and Chicago Use Tax for Titled Personal Property 1.25% where titled. Trade-in credit capped at $10,000."
+ },
+ "fees": {
+  "title": 165,
+  "registration": 151,
+  "registration_ev": 251
+ },
+ "sources": [
+  {
+   "what": "RUT-25 instructions (trade-in cap)",
+   "url": "https://tax.illinois.gov/forms/sales/vehicleusetax/rut-25-instr.html"
+  },
+  {
+   "what": "Use tax 6.25% on titled property",
+   "url": "https://tax.illinois.gov/localgovernments/use.html"
+  },
+  {
+   "what": "Cook County Use Tax 1%",
+   "url": "https://www.cookcountyil.gov/sites/g/files/ywwepo161/files/service/individualusetaxsynopsis.pdf"
+  },
+  {
+   "what": "Chicago Use Tax for Titled Personal Property 1.25%",
+   "url": "https://chicago.gov/city/en/depts/fin/supp_info/revenue/tax_list/use_tax_for_titledpersonalproperty.html"
+  },
+  {
+   "what": "IL Secretary of State title $165 / registration $151 / EV $251",
+   "url": "https://www.ilsos.gov/departments/vehicles/title_and_registration/fees.html"
+  }
+ ]
+}

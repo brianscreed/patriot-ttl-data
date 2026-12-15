@@ -1,0 +1,55 @@
+{
+ "state": "MS",
+ "name": "Mississippi",
+ "verified": "2026-12-15",
+ "method": "ms",
+ "tax": {
+  "rate": 5.0,
+  "base": "price_after_rebates_minus_trade",
+  "notes": "5% on cars/light trucks; no local sales tax on vehicles."
+ },
+ "ad_valorem": {
+  "assessment_ratio": 0.3,
+  "depreciation": [
+   10,
+   23,
+   36,
+   50,
+   60,
+   70,
+   76,
+   83,
+   86,
+   90
+  ],
+  "min_true_value": 100,
+  "min_assessed": 100,
+  "tag_credit_pct": 5.0,
+  "default_mills": 110,
+  "notes": "True value = MSRP less DOR schedule depreciation by age (current model 10%); assessed 30%; x local millage (county + school district + city) less Legislative Tag Credit. Credit % is set yearly by DOR - 5% assumed."
+ },
+ "fees": {
+  "registration": 14,
+  "privilege_car": 15,
+  "privilege_truck": 7.2,
+  "title": 9
+ },
+ "sources": [
+  {
+   "what": "Ad valorem basics, registration $14",
+   "url": "https://dor.ms.gov/node/240"
+  },
+  {
+   "what": "Assessed 30% of MSRP less depreciation",
+   "url": "https://www.dor.ms.gov/node/6224"
+  },
+  {
+   "what": "County & city millage 2024-2025 (DOR)",
+   "url": "https://www.dor.ms.gov/sites/default/files/county-services/Combined%20Millage%20Rate%20Schedules.xlsx"
+  },
+  {
+   "what": "Privilege license $15 car / $7.20 truck",
+   "url": "https://extension.msstate.edu/sites/default/files/publications/publications/P2833_web.pdf"
+  }
+ ]
+}

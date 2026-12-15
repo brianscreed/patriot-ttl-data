@@ -1,0 +1,45 @@
+{
+ "note": "Expected = engine + rules + zips as of 2026-12-15 unless a case lists an official source. Compass: $33,601 new, no trade (MSRP = price unless noted). Ram: $52,000 after $3,000 rebate, $15,000 trade, financed, MSRP $58,000, GVWR 7,100.",
+ "cases": [
+  {
+   "zip": "82001",
+   "deal": {
+    "price": 33601,
+    "rebate": 0,
+    "trade": 0,
+    "isNew": true,
+    "modelYear": 2027,
+    "regYear": 2026,
+    "financed": false,
+    "fuel": "gas",
+    "body": "car",
+    "weight": 3700,
+    "gvwr": 4950,
+    "msrp": 33601,
+    "hp": 17.5
+   },
+   "expect": 2329.87,
+   "option": "Laramie County"
+  },
+  {
+   "zip": "82001",
+   "deal": {
+    "price": 52000,
+    "rebate": 3000,
+    "trade": 15000,
+    "isNew": true,
+    "modelYear": 2027,
+    "regYear": 2026,
+    "financed": true,
+    "fuel": "gas",
+    "body": "truck",
+    "weight": 5100,
+    "gvwr": 7100,
+    "msrp": 58000,
+    "hp": 40
+   },
+   "expect": 2939,
+   "option": "Laramie County"
+  }
+ ]
+}

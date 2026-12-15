@@ -1,0 +1,88 @@
+{
+ "state": "UT",
+ "name": "Utah",
+ "verified": "2026-12-15",
+ "method": "ut",
+ "tax": {
+  "state_rate": 4.85,
+  "default_local": 2.4,
+  "base": "price_after_rebates_minus_trade",
+  "local": "zips/UT.json (county + city)"
+ },
+ "fees": {
+  "registration": 58.25,
+  "additional_registration": 7.5,
+  "state_fees": 7.0,
+  "state_fees_notes": "$3 electronic payment + $2.50 driver ed + $1 uninsured motorist + $0.50 search & rescue",
+  "uniform_by_age": [
+   [
+    2,
+    150
+   ],
+   [
+    5,
+    110
+   ],
+   [
+    8,
+    80
+   ],
+   [
+    11,
+    50
+   ],
+   [
+    999,
+    10
+   ]
+  ],
+  "air_pollution": {
+   "Salt Lake": 3,
+   "Davis": 3,
+   "Cache": 3,
+   "Utah": 2,
+   "Weber": 2
+  },
+  "alt_fuel": {
+   "ev": 180,
+   "hybrid": 25,
+   "phev": 64
+  },
+  "title": 6,
+  "corridor": {
+   "Salt Lake": 10,
+   "Davis": 10,
+   "Utah": 10,
+   "Weber": 10,
+   "Summit": 10,
+   "Wasatch": 10,
+   "Iron": 10,
+   "Box Elder": 10,
+   "Washington": 10,
+   "Tooele": 10,
+   "Morgan": 10
+  }
+ },
+ "sources": [
+  {
+   "what": "2026 registration fees and state add-ons (Legislative brief)",
+   "url": "https://le.utah.gov/interim/2026/pdf/Vehicle_Registration.pdf"
+  },
+  {
+   "what": "2026 age-based uniform fee",
+   "url": "https://dmv.utah.gov/register/uniform-fees"
+  },
+  {
+   "what": "Title fee",
+   "url": "https://dmv.utah.gov/taxes-fees"
+  },
+  {
+   "what": "SST rate & boundary files (local rates by ZIP)",
+   "url": "https://www.streamlinedsalestax.org/Shared-Pages/rate-and-boundary-files"
+  },
+  {
+   "what": "Corridor preservation $10 counties; air pollution control fees",
+   "url": "https://dmv.utah.gov/taxes-fees"
+  }
+ ]
+}

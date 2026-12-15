@@ -1,0 +1,44 @@
+{
+ "state": "LA",
+ "name": "Louisiana",
+ "verified": "2026-12-15",
+ "method": "la",
+ "tax": {
+  "state_rate": 5.0,
+  "base": "price_after_rebates_minus_trade",
+  "local": "zips/LA.json (OMV parish/municipality domicile rate)",
+  "notes": "State 5% (1/1/2025-12/31/2029). Local by domicile per OMV table; ZIPs crossing city lines show Which City?"
+ },
+ "fees": {
+  "title": 68.5,
+  "handling": 8,
+  "lien": 15,
+  "plate_auto": "2 x 0.1% of selling price per year (min base $10,000), rounded to nearest $1,000",
+  "plate_truck_le6000": 40,
+  "plate_truck_6001_10000": 112,
+  "road_usage": {
+   "ev": 110,
+   "hybrid": 60,
+   "phev": 60
+  },
+  "local_office_fee_notes": "Some offices add up to $8 (not included)."
+ },
+ "sources": [
+  {
+   "what": "Tax on price minus trade and rebate; title/handling/lien fees",
+   "url": "https://expresslane.la.gov/omv/vehicles/title-and-registration/new-title-registration"
+  },
+  {
+   "what": "Parish & Municipality Tax Table (domicile local rates)",
+   "url": "https://taxes.mfn.dps.la.gov/"
+  },
+  {
+   "what": "Plate fees (0.1%/yr, 2-yr plate; trucks)",
+   "url": "https://expresslane.la.gov/omv/vehicles/vehicle-registration-title-plate-fees/"
+  },
+  {
+   "what": "State rate 5% through 2029",
+   "url": "https://revenue.louisiana.gov/"
+  }
+ ]
+}

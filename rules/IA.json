@@ -1,0 +1,57 @@
+{
+ "state": "IA",
+ "name": "Iowa",
+ "verified": "2026-12-15",
+ "method": "ia",
+ "tax": {
+  "rate": 5.0,
+  "base": "price_after_rebates_minus_trade",
+  "notes": "Fee for new registration (5%) replaces sales tax; no local option on vehicles. Manufacturer cash rebates applied to the price are excluded; trade-in deducted."
+ },
+ "fees": {
+  "title": 30,
+  "lien": 20,
+  "ev": 130,
+  "phev": 65,
+  "registration": {
+   "value_pct": 1.0,
+   "per_100lb": 0.4,
+   "three_qtr_after": 7,
+   "half_after": 9,
+   "flat_age": 12,
+   "flat": 50,
+   "min_older": 50,
+   "notes": "Annual: 1% of list price + $0.40 per 100 lb (2010+ trucks <=10,000 lb unladen use the same formula). >7 model years old 75% of value part, >9 50%, 12+ $50. First registration is prorated to the owner's birth month; estimate shows 12 months."
+  }
+ },
+ "sources": [
+  {
+   "what": "Fee for new registration 5%, rebate & trade exclusions (Iowa Code 321.105A)",
+   "url": "https://www.legis.iowa.gov/docs/code/321.105A.pdf"
+  },
+  {
+   "what": "Purchase price exclusions incl. manufacturer rebates (IAC 701-250.2)",
+   "url": "https://www.legis.iowa.gov/docs/iac/chapter/02-18-2026.701.250.pdf"
+  },
+  {
+   "what": "Annual registration fee 1% value + $0.40/100 lb (321.109)",
+   "url": "https://www.legis.iowa.gov/docs/code/321.109.pdf"
+  },
+  {
+   "what": "Age reductions (321.113)",
+   "url": "https://www.legis.iowa.gov/docs/code/321.113.pdf"
+  },
+  {
+   "what": "EV $130 / PHEV $65 (321.116)",
+   "url": "https://www.legis.iowa.gov/docs/code/321.116.pdf"
+  },
+  {
+   "what": "Title fee $30 (321.20)",
+   "url": "https://www.legis.iowa.gov/docs/code/321.20.pdf"
+  },
+  {
+   "what": "Lien notation $20 (321.50)",
+   "url": "https://www.legis.iowa.gov/docs/code/321.50.pdf"
+  }
+ ]
+}

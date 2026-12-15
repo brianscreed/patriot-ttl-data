@@ -1,0 +1,71 @@
+{
+ "state": "NE",
+ "name": "Nebraska",
+ "verified": "2026-12-15",
+ "method": "ne",
+ "tax": {
+  "state_rate": 5.5,
+  "base": "price_after_rebates_minus_trade",
+  "local": "zips/NE.json (city + county local option)",
+  "notes": "Rebates assigned to the dealer at sale reduce the base; rebates received after the sale do not."
+ },
+ "fees": {
+  "mv_tax_age": [
+   1,
+   0.9,
+   0.8,
+   0.7,
+   0.6,
+   0.51,
+   0.42,
+   0.33,
+   0.24,
+   0.15,
+   0.15,
+   0.07,
+   0.07,
+   0
+  ],
+  "mv_tax_notes": "Base tax by MSRP: <$4k 25, <6k 35, <8k 45, <10k 60, then $100 for $10,000-11,999 +$40 per $2,000, max $1,900 at $100k+.",
+  "mv_fee_notes": "Base fee $5 (<$20k MSRP), $20 ($20k-39,999), $30 ($40k+) x 1.00 yrs 1-5, .70 yrs 6-10, .35 after.",
+  "registration": 20.5,
+  "registration_notes": "$15 passenger + $0.50 EMS + $2 DMV + $1.50 rec road + $1.50 county",
+  "plates": 8.2,
+  "title": 10,
+  "lien": 7,
+  "wheel_tax": {
+   "Omaha": 50,
+   "Lincoln": 74
+  }
+ },
+ "sources": [
+  {
+   "what": "Motor vehicle tax schedule (60-3,187)",
+   "url": "https://www.nebraskalegislature.gov/laws/statutes.php?statute=60-3%2C187"
+  },
+  {
+   "what": "Motor vehicle fee schedule (60-3,190)",
+   "url": "https://www.nebraskalegislature.gov/laws/statutes.php?statute=60-3%2C190"
+  },
+  {
+   "what": "Registration add-on fees, plate fee $4.10",
+   "url": "https://dmv.nebraska.gov/sites/default/files/doc/data/MV-Revenue/2025_MV_Taxes%26Fees.pdf"
+  },
+  {
+   "what": "Sales tax base: trade-in and rebates used to reduce price (316 NAC 1-020)",
+   "url": "https://regulations.justia.com/states/nebraska/revenue-department-of/title-316/chapter-1/section-316-1-020/"
+  },
+  {
+   "what": "Lincoln wheel tax $74",
+   "url": "https://lincoln.ne.gov/WheelTax"
+  },
+  {
+   "what": "Official estimator used to verify (Omaha, Lincoln, Bellevue, Papillion)",
+   "url": "https://www.nebraska.gov/dmv/vte/dmv.cgi"
+  },
+  {
+   "what": "SST rate & boundary files (local rates by ZIP)",
+   "url": "https://www.streamlinedsalestax.org/Shared-Pages/rate-and-boundary-files"
+  }
+ ]
+}

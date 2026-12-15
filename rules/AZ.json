@@ -1,0 +1,40 @@
+{
+ "state": "AZ",
+ "name": "Arizona",
+ "verified": "2026-12-15",
+ "method": "az",
+ "tax": {
+  "state_rate": 5.6,
+  "base": "price_after_rebates_minus_trade",
+  "local": "zips/AZ.json (city use tax; Phoenix 2.8% to $14,338 then 2%)",
+  "notes": "Vehicle use tax: no county tax. Verified with ADOR Vehicle Use Tax Calculator."
+ },
+ "fees": {
+  "vlt_assessed_pct": 60,
+  "vlt_depr": 16.25,
+  "vlt_rate_new": 2.8,
+  "vlt_rate_used": 2.89,
+  "vlt_min": 10,
+  "registration": 8,
+  "air_quality": 1.5,
+  "title": 4
+ },
+ "sources": [
+  {
+   "what": "ADOR Vehicle Use Tax Calculator (verification)",
+   "url": "https://usetax.az.gov/Home/VehicleUseTaxCalculator"
+  },
+  {
+   "what": "ADOR TPT rate table Dec 2026 (code 029 use tax, 368 tier)",
+   "url": "https://azdor.gov/sites/default/files/document/TPT_RATETABLE_ALL_12012026.csv"
+  },
+  {
+   "what": "VLT 60% / 16.25% / $2.80-$2.89 (A.R.S. 28-5801)",
+   "url": "https://www.azleg.gov/ars/28/05801.htm"
+  },
+  {
+   "what": "Out-of-state dealer: reg $8, title $4, air quality $1.50",
+   "url": "https://azdot.gov/motor-vehicles/vehicle-services/title-and-registration/purchases-out-state-dealer"
+  }
+ ]
+}
