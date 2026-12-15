@@ -1,0 +1,93 @@
+{
+ "state": "ND",
+ "name": "North Dakota",
+ "method": "nd",
+ "tax": {
+  "state_rate": 5.0,
+  "base": "price after rebates minus trade"
+ },
+ "fees": {
+  "reg": [
+   [
+    3199,
+    [
+     73,
+     65,
+     57,
+     49
+    ]
+   ],
+   [
+    4499,
+    [
+     93,
+     81,
+     69,
+     57
+    ]
+   ],
+   [
+    4999,
+    [
+     111,
+     94,
+     79,
+     63
+    ]
+   ],
+   [
+    5999,
+    [
+     142,
+     120,
+     98,
+     76
+    ]
+   ],
+   [
+    6999,
+    [
+     175,
+     146,
+     117,
+     89
+    ]
+   ],
+   [
+    7999,
+    [
+     208,
+     172,
+     137,
+     102
+    ]
+   ],
+   [
+    8999,
+    [
+     241,
+     199,
+     157,
+     115
+    ]
+   ],
+   [
+    1000000000.0,
+    [
+     274,
+     225,
+     177,
+     128
+    ]
+   ]
+  ],
+  "reg_notes": "Columns: first registered 2021+, 2018-20, 2015-17, 2014-; by weight (pickups by GVWR basis)",
+  "title": 5,
+  "ev": 120,
+  "phev": 50
+ },
+ "sources": [
+  "https://www.dot.nd.gov/sites/www/files/documents/Motor%20Vehicle%20Services/mvd-2-passenger-fee-2026.pdf"
+ ],
+ "verified": "2026-12-15"
+}

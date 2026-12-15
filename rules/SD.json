@@ -1,0 +1,38 @@
+{
+ "state": "SD",
+ "name": "South Dakota",
+ "method": "sd",
+ "tax": {
+  "state_rate": 4.0,
+  "base": "price after rebates minus trade"
+ },
+ "fees": {
+  "reg": [
+   [
+    2000,
+    36
+   ],
+   [
+    4000,
+    72
+   ],
+   [
+    6000,
+    108
+   ],
+   [
+    1000000000.0,
+    144
+   ]
+  ],
+  "old_pct": 70,
+  "title": 10,
+  "lien": 10,
+  "tech": 2
+ },
+ "sources": [
+  "https://sdlegislature.gov/Statutes/32-5-6",
+  "https://dor.sd.gov/individuals/motor-vehicle/all-vehicles-title-fees-registration/"
+ ],
+ "verified": "2026-12-15"
+}

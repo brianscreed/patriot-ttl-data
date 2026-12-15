@@ -228,6 +228,135 @@
     return x;
   };
 
+  // ---------- group 4a ----------
+  var gross = function (d) { return d.price + (d.rebate || 0); };           // price before manufacturer rebate
+  var tier = function (t, v) { for (var i = 0; i < t.length; i++) if (v <= t[i][0]) return t[i][1]; return t[t.length - 1][1]; };
+  var ageY = function (d) { return d.isNew ? 0 : Math.max(0, yr(d) - d.modelYear); };
+  var fuelFee = function (f, d) { return d.fuel === 'ev' ? (f.ev || 0) : d.fuel === 'phev' ? (f.phev || f.hybrid || 0) : d.fuel === 'hybrid' ? (f.hybrid || 0) : 0; };
+
+  M.ga = function (R, o, d) { var x = {}; x.tavt = r2(net(d) * R.tax.rate / 100); x.title = R.fees.title; x.tag = R.fees.tag; return x; };
+
+  M['in'] = function (R, o, d) {
+    var x = {}, f = R.fees, a = Math.min(9, ageY(d));
+    x.tax = r2(net(d) * R.tax.state_rate / 100);
+    x.excise = tier(f.excise_classes, d.msrp || d.price)[a];
+    if (o && o.m) x.municipal = o.m;
+    x.registration = d.body === 'truck' ? f.registration_truck : f.registration_car;
+    x.tiif = f.tiif; var e = fuelFee(f, d); if (e) x.ev_hybrid = e;
+    x.title = f.title; return x;
+  };
+
+  M.mi = function (R, o, d) {
+    var x = {}, f = R.fees, T = R.tax, y = yr(d), cap = y >= 2029 ? Infinity : (T.trade_cap[y] || T.trade_cap['2026']);
+    x.tax = r2(Math.max(0, gross(d) - Math.min(d.trade || 0, cap)) * T.state_rate / 100);
+    var lp = d.msrp || gross(d), reg = lp <= 6000 ? 36 : 40 + 6 * Math.max(0, Math.ceil(lp / 1000) - 7);
+    var a = ageY(d); reg = Math.round(reg * [1, 0.9, 0.81, 0.729][Math.min(a, 3)]);
+    x.registration = r2(reg + f.reg_addons + fuelFee(f, d));
+    x.title = f.title; x.plate = f.plate; return x;
+  };
+
+  M.mn = function (R, o, d) {
+    var x = {}, f = R.fees, a = ageY(d);
+    x.tax = r2(net(d) * R.tax.state_rate / 100);
+    x.registration_tax = a < f.reg_depr.length ? Math.round(f.reg_base + (d.msrp || d.price) * f.reg_rate / 100 * f.reg_depr[a] / 100) : f.reg_after;
+    x.fees = r2(f.title + f.filing + f.tech + f.psv + f.transfer + f.plates + (d.financed ? f.lien : 0));
+    var e = fuelFee(f, d); if (e) x.ev = e;
+    if (o && o.w) x.wheelage = o.w;
+    return x;
+  };
+
+  M.nv = function (R, o, d) {
+    var x = {}, f = R.fees, a = Math.min(ageY(d), f.gst_depr.length - 1);
+    x.tax = r2(Math.max(0, gross(d) - (d.trade || 0)) * (R.tax.state_rate + (o ? o.r : 8.375)) / 100);
+    var v = (d.msrp || gross(d)) * f.gst_basis_pct / 100 * f.gst_depr[a] / 100;
+    x.gst = r2(Math.max(f.gst_min, v * f.gst_rate / 100));
+    if (o && o.g) x.supplemental_gst = r2(v * f.supp_gst_rate / 100);
+    x.registration = d.body === 'truck' ? tier(f.reg_truck, d.gvwr || 0) : f.reg_car;
+    x.title = f.title; return x;
+  };
+
+  M.nj = function (R, o, d) {
+    var x = {}, f = R.fees;
+    x.tax = r2(Math.max(0, gross(d) - (d.trade || 0)) * R.tax.state_rate / 100);
+    var t = (d.weight || 4000) < 3500 ? f.reg_new_4yr.le3500 : f.reg_new_4yr.gt3500;
+    x.registration = d.isNew ? r2(t[0] + t[1] + t[2] + t[3]) : t[ageY(d) <= 2 ? 0 : 2];
+    if (d.fuel === 'ev') x.zev = d.isNew ? f.zev_4yr : 270;
+    x.title = d.financed ? f.title_lien : f.title; return x;
+  };
+
+  M.nc = function (R, o, d) {
+    var x = {}, f = R.fees;
+    x.hut = r2(net(d) * R.tax.rate / 100);
+    if (o && o.p) x.property = r2(d.price * o.p / 100);
+    x.title = f.title; x.plate = f.plate;
+    var rg = o && f.regional[o.c]; if (rg) x.regional = rg;
+    var e = fuelFee(f, d); if (e) x.ev_hybrid = e; return x;
+  };
+
+  M.nd = function (R, o, d) {
+    var x = {}, f = R.fees, a = ageY(d), col = a <= 5 ? 0 : a <= 8 ? 1 : a <= 11 ? 2 : 3;
+    x.tax = r2(net(d) * R.tax.state_rate / 100);
+    x.registration = tier(f.reg, d.weight || 4000)[col];
+    var e = fuelFee(f, d); if (e) x.ev = e;
+    x.title = f.title; return x;
+  };
+
+  M.oh = function (R, o, d) {
+    var x = {}, f = R.fees;
+    x.tax = r2(Math.max(0, gross(d) - (d.isNew ? (d.trade || 0) : 0)) * (R.tax.state_rate + (o ? o.r : 1.5)) / 100);
+    x.registration = f.registration; if (o && o.p) x.permissive = o.p;
+    var e = fuelFee(f, d); if (e) x.ev_hybrid = e;
+    x.title = f.title; if (d.financed) x.lien = f.lien; return x;
+  };
+
+  M.ri = function (R, o, d) {
+    var x = {}, f = R.fees, n = f.years;
+    x.tax = r2(Math.max(0, gross(d) - (d.trade || 0)) * R.tax.state_rate / 100);
+    x.registration = r2(n * tier(f.weight_fee, d.weight || 4000) + f.tech + n * f.dot_per_year);
+    if (d.fuel === 'ev') x.ev = n * f.ev_per_year; else if (d.fuel === 'hybrid' || d.fuel === 'phev') x.hybrid = n * f.hybrid_per_year;
+    x.title = f.title; return x;
+  };
+
+  M.sd = function (R, o, d) {
+    var x = {}, f = R.fees, b = tier(f.reg, d.weight || 4000);
+    x.tax = r2(net(d) * R.tax.state_rate / 100);
+    x.registration = ageY(d) > 10 ? r2(b * f.old_pct / 100) : b;
+    x.title = f.title + f.tech; if (d.financed) x.lien = f.lien; return x;
+  };
+
+  M.vt = function (R, o, d) {
+    var x = {}, f = R.fees;
+    x.tax = r2(net(d) * R.tax.state_rate / 100);
+    x.registration = f.reg[d.fuel] || f.reg.gas;
+    x.title = f.title; if (d.isNew) x.warranty = f.warranty_new; return x;
+  };
+
+  M.wa = function (R, o, d) {
+    var x = {}, f = R.fees, T = R.tax;
+    x.tax = r2(Math.max(0, gross(d) - (d.trade || 0)) * (T.state_rate + (o ? o.r : 2.5) + T.mv_rate) / 100);
+    x.license = d.body === 'truck' ? tier(f.truck_gvw, d.gvwr || 6000) : r2(f.license + tier(f.weight, d.weight || 4000) + f.weight_extra);
+    x.fees = r2(f.filing + f.service + f.plates + f.title + f.license_service);
+    if (d.fuel === 'ev') x.ev = f.ev;
+    if (o && o.rta) { var a = Math.min(ageY(d), f.rta_sched.length - 1); x.rta = r2((d.msrp || gross(d)) * f.rta_rate / 100 * f.rta_sched[a] / 100); }
+    if (o && o.t) x.tbd = o.t;
+    return x;
+  };
+
+  M.wi = function (R, o, d) {
+    var x = {}, f = R.fees;
+    x.tax = r2(Math.max(0, gross(d) - (d.trade || 0)) * (R.tax.state_rate + (o ? o.r : 0.5)) / 100);
+    x.registration = f.registration + f.plate; if (o && o.w) x.wheel_tax = o.w;
+    var e = fuelFee(f, d); if (e) x.ev_hybrid = e;
+    x.title = f.title; return x;
+  };
+
+  M.wv = function (R, o, d) {
+    var x = {}, f = R.fees;
+    x.tax = r2(Math.max(0, gross(d) - (d.trade || 0)) * R.tax.state_rate / 100);
+    x.registration = f.registration + fuelFee(f, d);
+    x.title = f.title; if (d.financed) x.lien = f.lien; return x;
+  };
+
   function calc(R, opt, d) {
     var lines = M[R.method || 'ok'](R, opt, d), total = 0;
     for (var k in lines) total += lines[k] || 0;

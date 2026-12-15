@@ -1,0 +1,30 @@
+{
+ "state": "MI",
+ "name": "Michigan",
+ "method": "mi",
+ "tax": {
+  "state_rate": 6.0,
+  "base": "price before manufacturer rebate minus trade (trade credit capped)",
+  "trade_cap": {
+   "2026": 12000,
+   "2027": 13000,
+   "2028": 14000
+  },
+  "trade_cap_notes": "Unlimited from 2029 (MCL 205.51)."
+ },
+ "fees": {
+  "reg_notes": "MCL 257.801(1)(p): list price <=$6,000 $36; else $40 + $6 per $1,000 (or part) over $7,000. Years 2/3/4+: 90/81/72.9%.",
+  "reg_addons": 8.0,
+  "reg_addons_notes": "$2.25 + $5.75 through 9/30/2027",
+  "ev": 267,
+  "phev": 133.5,
+  "phev_notes": "PHEV add-on estimated; EV per 257.801(5) indexed amount for 2026",
+  "title": 15,
+  "plate": 5
+ },
+ "sources": [
+  "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-257-801",
+  "https://www.michigan.gov/sos/vehicle/title-and-registration/fees"
+ ],
+ "verified": "2026-12-15"
+}

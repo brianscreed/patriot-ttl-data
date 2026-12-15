@@ -1,0 +1,41 @@
+{
+ "state": "RI",
+ "name": "Rhode Island",
+ "method": "ri",
+ "tax": {
+  "state_rate": 7.0,
+  "base": "price before rebates minus trade"
+ },
+ "fees": {
+  "weight_fee": [
+   [
+    4000,
+    30
+   ],
+   [
+    5000,
+    40
+   ],
+   [
+    6000,
+    48
+   ],
+   [
+    1000000000.0,
+    56
+   ]
+  ],
+  "years": 2,
+  "tech": 3.5,
+  "dot_per_year": 20,
+  "title": 53.5,
+  "ev_per_year": 200,
+  "hybrid_per_year": 50
+ },
+ "sources": [
+  "https://webserver.rilegislature.gov/Statutes/TITLE31/31-6/31-6-1.htm",
+  "https://dmv.ri.gov/registrations-plates-titles/registration/registration-title-fees",
+  "https://dmv.ri.gov/registrations-plates-titles/sales-tax"
+ ],
+ "verified": "2026-12-15"
+}

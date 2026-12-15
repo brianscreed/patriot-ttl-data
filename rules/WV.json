@@ -1,0 +1,22 @@
+{
+ "state": "WV",
+ "name": "West Virginia",
+ "method": "wv",
+ "tax": {
+  "state_rate": 6.0,
+  "base": "price before rebates (rebates taxable) minus WV-titled trade"
+ },
+ "fees": {
+  "registration": 51.5,
+  "hybrid": 100,
+  "ev": 200,
+  "title": 15,
+  "lien": 10
+ },
+ "sources": [
+  "https://transportation.wv.gov/DMV/Vehicle-Services/Titles",
+  "https://transportation.wv.gov/DMV/Vehicle-Services/Pages/Special-Purpose-Vehicles.aspx",
+  "https://transportation.wv.gov/DMV/DMVFormSearch/Motor-Vehicles-Titling-Seminar-Manual.pdf"
+ ],
+ "verified": "2026-12-15"
+}

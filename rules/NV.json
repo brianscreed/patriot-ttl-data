@@ -1,0 +1,49 @@
+{
+ "state": "NV",
+ "name": "Nevada",
+ "method": "nv",
+ "tax": {
+  "state_rate": 0,
+  "base": "price before manufacturer rebate minus trade; county rate in zips is the full combined rate"
+ },
+ "fees": {
+  "gst_rate": 4,
+  "supp_gst_rate": 1,
+  "gst_basis_pct": 35,
+  "gst_depr": [
+   100,
+   95,
+   85,
+   75,
+   65,
+   55,
+   45,
+   35,
+   25,
+   15
+  ],
+  "gst_min": 16,
+  "reg_car": 33,
+  "reg_truck": [
+   [
+    5999,
+    33
+   ],
+   [
+    8499,
+    38
+   ],
+   [
+    10000,
+    48
+   ]
+  ],
+  "title": 28.25
+ },
+ "sources": [
+  "https://dmv.nv.gov/regfees.htm",
+  "https://dmv.nv.gov/regGST.htm",
+  "https://www.streamlinedsalestax.org/Shared-Pages/rate-and-boundary-files"
+ ],
+ "verified": "2026-12-15"
+}

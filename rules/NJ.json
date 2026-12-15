@@ -1,0 +1,36 @@
+{
+ "state": "NJ",
+ "name": "New Jersey",
+ "method": "nj",
+ "tax": {
+  "state_rate": 6.625,
+  "base": "price before manufacturer rebate minus trade"
+ },
+ "fees": {
+  "reg_new_4yr": {
+   "le3500": [
+    59,
+    59,
+    46.5,
+    46.5
+   ],
+   "gt3500": [
+    84,
+    84,
+    71.5,
+    71.5
+   ]
+  },
+  "reg_notes": "New passenger vehicles pay a full 4-year registration (2 years at the within-2-years class fee + 2 at the older class fee).",
+  "title": 60,
+  "title_lien": 85,
+  "zev_4yr": 1130,
+  "zev_notes": "ZEV fee $270 (7/2026) rising $10/yr to $290, 4 years due up front"
+ },
+ "sources": [
+  "https://www.nj.gov/mvc/vehicles/regfees.htm",
+  "https://www.nj.gov/mvc/regfee/",
+  "https://www.nj.gov/mvc/pdf/about/GU30_Revised.pdf"
+ ],
+ "verified": "2026-12-15"
+}

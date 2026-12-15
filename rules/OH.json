@@ -1,0 +1,23 @@
+{
+ "state": "OH",
+ "name": "Ohio",
+ "method": "oh",
+ "tax": {
+  "state_rate": 5.75,
+  "base": "price before manufacturer rebate; trade credit on new vehicles only"
+ },
+ "fees": {
+  "title": 18,
+  "lien": 15,
+  "registration": 36,
+  "registration_notes": "$31 passenger + $5 deputy registrar fee; permissive tax by taxing district in zips p",
+  "ev": 200,
+  "hybrid": 100
+ },
+ "sources": [
+  "https://bmv.ohio.gov/links/bmv_Permissive_Tax_FAQs.pdf",
+  "https://dam.assets.ohio.gov/image/upload/publicsafety.ohio.gov/Taxing-District-Code-Book.pdf",
+  "https://bmv.ohio.gov/vr-fees.aspx"
+ ],
+ "verified": "2026-12-15"
+}

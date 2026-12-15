@@ -1,0 +1,21 @@
+{
+ "state": "WI",
+ "name": "Wisconsin",
+ "method": "wi",
+ "tax": {
+  "state_rate": 5.0,
+  "base": "price before manufacturer rebate minus trade"
+ },
+ "fees": {
+  "registration": 85,
+  "plate": 12,
+  "title": 214.5,
+  "ev": 175,
+  "hybrid": 75
+ },
+ "sources": [
+  "https://wisconsindot.gov/Pages/dmv/vehicles/title-plates/wheeltax.aspx",
+  "https://wisconsindot.gov/Pages/dmv/vehicles/title-plates/fees.aspx"
+ ],
+ "verified": "2026-12-15"
+}

@@ -1,0 +1,28 @@
+{
+ "state": "NC",
+ "name": "North Carolina",
+ "method": "nc",
+ "tax": {
+  "type": "Highway Use Tax",
+  "rate": 3.0,
+  "base": "price after rebates minus trade",
+  "property": "county + municipal rate per $100 of value (zips p), billed with tag, 12 months"
+ },
+ "fees": {
+  "title": 66.75,
+  "plate": 46.25,
+  "regional": {
+   "Wake": 15,
+   "Durham": 15,
+   "Orange": 15,
+   "Randolph": 1
+  },
+  "ev": 214.5,
+  "hybrid": 107.25
+ },
+ "sources": [
+  "https://www.ncdot.gov/dmv/downloads/Documents/MVR-94.pdf",
+  "https://www.ncdor.gov/taxes-forms/property-tax/property-tax-rates/county-and-municipal-effective-tax-rates/2025-2026-county-and-municipal-tax-rates-and-effective-tax-rates"
+ ],
+ "verified": "2026-12-15"
+}

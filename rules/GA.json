@@ -1,0 +1,20 @@
+{
+ "state": "GA",
+ "name": "Georgia",
+ "method": "ga",
+ "tax": {
+  "type": "TAVT",
+  "rate": 7.0,
+  "base": "retail selling price less dealer trade-in and rebates (Rule 560-11-14-.01(h)); no local add-on"
+ },
+ "fees": {
+  "title": 18,
+  "tag": 20
+ },
+ "sources": [
+  "https://dor.georgia.gov/title-ad-valorem-tax-tavt-faq",
+  "https://dor.georgia.gov/document/document/rule-560-11-14-01-definitions/download",
+  "https://dor.georgia.gov/motor-vehicles/motor-vehicle-titles-and-registration/motor-vehicles-fees-fines-and-penalties"
+ ],
+ "verified": "2026-12-15"
+}

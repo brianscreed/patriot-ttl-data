@@ -1,0 +1,42 @@
+{
+ "state": "MN",
+ "name": "Minnesota",
+ "method": "mn",
+ "tax": {
+  "state_rate": 6.875,
+  "base": "price after rebates minus trade",
+  "notes": "County $20 vehicle excise (297A.993) applies only to sales inside those counties, not out-of-state dealer sales."
+ },
+ "fees": {
+  "reg_base": 10,
+  "reg_rate": 1.575,
+  "reg_depr": [
+   100,
+   95,
+   90,
+   80,
+   70,
+   60,
+   50,
+   40,
+   25,
+   10
+  ],
+  "reg_after": 20,
+  "title": 8.25,
+  "filing": 12,
+  "tech": 4.5,
+  "psv": 3.5,
+  "transfer": 10,
+  "plates": 15.5,
+  "lien": 2,
+  "ev": 150,
+  "phev": 75
+ },
+ "sources": [
+  "https://www.revisor.mn.gov/statutes/cite/168.013",
+  "https://dps.mn.gov/divisions/dvs/",
+  "https://www.revenue.state.mn.us/book/export/html/18436"
+ ],
+ "verified": "2026-12-15"
+}

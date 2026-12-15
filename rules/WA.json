@@ -1,0 +1,75 @@
+{
+ "state": "WA",
+ "name": "Washington",
+ "method": "wa",
+ "tax": {
+  "state_rate": 6.5,
+  "mv_rate": 0.3,
+  "base": "price before manufacturer rebate minus trade"
+ },
+ "fees": {
+  "license": 30,
+  "weight": [
+   [
+    4000,
+    35
+   ],
+   [
+    6000,
+    65
+   ],
+   [
+    8000,
+    82.5
+   ]
+  ],
+  "weight_extra": 10,
+  "truck_gvw": [
+   [
+    6000,
+    80
+   ],
+   [
+    8000,
+    110
+   ],
+   [
+    10000,
+    140
+   ],
+   [
+    1000000000.0,
+    170
+   ]
+  ],
+  "filing": 12.5,
+  "service": 29,
+  "plates": 104,
+  "title": 15,
+  "license_service": 0.75,
+  "ev": 225,
+  "rta_rate": 1.1,
+  "rta_sched": [
+   100,
+   95,
+   89,
+   83,
+   74,
+   65,
+   57,
+   48,
+   40,
+   31,
+   22,
+   14,
+   10
+  ]
+ },
+ "sources": [
+  "https://app.leg.wa.gov/RCW/default.aspx?cite=46.17.365",
+  "https://app.leg.wa.gov/RCW/default.aspx?cite=46.17.355",
+  "https://www.soundtransit.org/get-to-know-us/taxes-financial-information/taxes",
+  "https://www.streamlinedsalestax.org/Shared-Pages/rate-and-boundary-files"
+ ],
+ "verified": "2026-12-15"
+}

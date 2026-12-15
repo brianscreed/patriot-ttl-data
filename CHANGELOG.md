@@ -21,3 +21,9 @@
 - Verified: NE matches the DMV Motor Vehicle Tax Estimator to the cent in Omaha, Lincoln, Bellevue, Papillion (state/local rounded separately). AZ state+city tax matches the ADOR Vehicle Use Tax Calculator (Phoenix tier 2.8% to $14,338 then 2%; Tucson 2.6%).
 - Lower confidence (flag for DLR50): MS ad valorem (Legislative Tag Credit % assumed 5%; school district picked by city name), KY (no trade credit assumed for new/out-of-state), WY truck state fee ($30 used), IL EV registration.
 - build/g3.py rebuilds all of the above from raw extracts.
+
+## 2026-12-15 — Group 4a: GA, IN, MI, MN, NV, NJ, NC, ND, OH, RI, SD, VT, WA, WV, WI
+- New engine methods for all 15 states; rules + official sources in rules/<ST>.json.
+- New ZIP files (build/g4.py): NV (county combined rate, Clark/Churchill supplemental GST), OH (county + transit tax, BMV permissive tax by municipality/township), WA (local rate, Sound Transit RTA flag, TBD fee), WI (county + Milwaukee city tax, WisDOT wheel tax), MN (county wheelage), IN (municipal surtax), NC (county + municipal property tax). GA, MI, NJ, ND, SD, RI, VT, WV have no local vehicle tax.
+- WA now includes the Sound Transit RTA excise (1.1% of MSRP x depreciation) — Seattle Compass $4,308 vs old $3,566.
+- Lower confidence (to verify): IN county surtax not loaded ($0–50/yr); NJ 4-year registration split and luxury surcharge; RI weight brackets over 5,000 lb; MI PHEV add-on; WA RTA boundary (county + local rate heuristic); rebate taxability for NJ/OH/WI/NV/MI/RI/WA follows each state's general rule (rebate taxable).
