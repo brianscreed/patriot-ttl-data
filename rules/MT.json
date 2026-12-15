@@ -1,0 +1,38 @@
+{
+ "state": "MT",
+ "name": "Montana",
+ "method": "mt",
+ "tax": {
+  "state_rate": 0,
+  "base": "no sales tax"
+ },
+ "fees": {
+  "reg_by_age": [
+   [
+    4,
+    217
+   ],
+   [
+    10,
+    87
+   ],
+   [
+    999,
+    28
+   ]
+  ],
+  "mhp": 10,
+  "title": 12,
+  "plate": 10.3,
+  "admin_pct": 3,
+  "county_option_pct": 0.5,
+  "county_option_notes": "Most counties levy a local option tax on depreciated MSRP; 0.5% used as an estimate.",
+  "ev": 130,
+  "phev": 70
+ },
+ "sources": [
+  "https://mca.legmt.gov/bills/2007/mca/61/3/61-3-321.htm",
+  "https://www.yellowstonecountymt.gov/Treasurer/MotorV/schedules.asp"
+ ],
+ "verified": "2026-12-15"
+}

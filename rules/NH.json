@@ -1,0 +1,42 @@
+{
+ "state": "NH",
+ "name": "New Hampshire",
+ "method": "nh",
+ "tax": {
+  "state_rate": 0,
+  "base": "no sales tax"
+ },
+ "fees": {
+  "permit_mills": [
+   18,
+   15,
+   12,
+   9,
+   6,
+   3
+  ],
+  "state_reg": [
+   [
+    3000,
+    31.2
+   ],
+   [
+    5000,
+    43.2
+   ],
+   [
+    8000,
+    55.2
+   ]
+  ],
+  "title": 25,
+  "plate": 8,
+  "ev": 100,
+  "hybrid": 50
+ },
+ "sources": [
+  "https://gc.nh.gov/rsa/html/XXI/261/261-153.htm",
+  "https://www.exeternh.gov/townclerk/explanation-fees"
+ ],
+ "verified": "2026-12-15"
+}

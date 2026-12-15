@@ -1,0 +1,43 @@
+{
+ "note": "Expected = engine + rules + zips as of 2026-12-15 unless a case lists an official source. Compass: $33,601 new, no trade, MSRP $34,150, 3,700 lb. Ram: $52,000 after $3,000 rebate, $15,000 trade, financed, MSRP $58,000, 5,600 lb, GVWR 7,100.",
+ "cases": [
+  {
+   "zip": "04101",
+   "deal": {
+    "price": 33601,
+    "rebate": 0,
+    "trade": 0,
+    "isNew": true,
+    "modelYear": 2027,
+    "regYear": 2026,
+    "financed": false,
+    "fuel": "gas",
+    "body": "car",
+    "weight": 3700,
+    "gvwr": 4950,
+    "msrp": 34150,
+    "hp": 17.5
+   },
+   "expect": 2741.66
+  },
+  {
+   "zip": "04101",
+   "deal": {
+    "price": 52000,
+    "rebate": 3000,
+    "trade": 15000,
+    "isNew": true,
+    "modelYear": 2027,
+    "regYear": 2026,
+    "financed": true,
+    "fuel": "gas",
+    "body": "truck",
+    "weight": 5600,
+    "gvwr": 7100,
+    "msrp": 58000,
+    "hp": 30
+   },
+   "expect": 3501
+  }
+ ]
+}

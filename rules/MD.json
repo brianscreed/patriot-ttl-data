@@ -1,0 +1,47 @@
+{
+ "state": "MD",
+ "name": "Maryland",
+ "method": "md",
+ "tax": {
+  "state_rate": 6.5,
+  "base": "total purchase price incl. manufacturer rebate, less trade-in"
+ },
+ "fees": {
+  "reg_1yr": [
+   [
+    3500,
+    120.5
+   ],
+   [
+    3700,
+    125.5
+   ],
+   [
+    1000000000.0,
+    191.5
+   ]
+  ],
+  "truck_1yr": [
+   [
+    3500,
+    133.75
+   ],
+   [
+    5000,
+    138.75
+   ],
+   [
+    7000,
+    178.75
+   ]
+  ],
+  "title": 200,
+  "lien": 20
+ },
+ "sources": [
+  "https://mva.maryland.gov/title-registration/fees-payment-options",
+  "https://mva.maryland.gov/your-mva-guide/businesses/bulletins-businesses/taxable-price",
+  "https://mva.maryland.gov/media/562/download"
+ ],
+ "verified": "2026-12-15"
+}

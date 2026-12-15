@@ -1,0 +1,28 @@
+{
+ "state": "DE",
+ "name": "Delaware",
+ "method": "de",
+ "tax": {
+  "type": "Document fee",
+  "rate": 5.25,
+  "base": "price minus Delaware-titled trade"
+ },
+ "fees": {
+  "title": 55,
+  "reg": [
+   [
+    5000,
+    40
+   ],
+   [
+    1000000000.0,
+    80
+   ]
+  ]
+ },
+ "sources": [
+  "https://news.delaware.gov/2025/09/30/dmv-fees-increase-in-october-2025/",
+  "https://dmv.de.gov/Common/DMVFees/"
+ ],
+ "verified": "2026-12-15"
+}

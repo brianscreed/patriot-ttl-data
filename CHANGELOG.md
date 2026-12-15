@@ -27,3 +27,9 @@
 - New ZIP files (build/g4.py): NV (county combined rate, Clark/Churchill supplemental GST), OH (county + transit tax, BMV permissive tax by municipality/township), WA (local rate, Sound Transit RTA flag, TBD fee), WI (county + Milwaukee city tax, WisDOT wheel tax), MN (county wheelage), IN (municipal surtax), NC (county + municipal property tax). GA, MI, NJ, ND, SD, RI, VT, WV have no local vehicle tax.
 - WA now includes the Sound Transit RTA excise (1.1% of MSRP x depreciation) — Seattle Compass $4,308 vs old $3,566.
 - Lower confidence (to verify): IN county surtax not loaded ($0–50/yr); NJ 4-year registration split and luxury surcharge; RI weight brackets over 5,000 lb; MI PHEV add-on; WA RTA boundary (county + local rate heuristic); rebate taxability for NJ/OH/WI/NV/MI/RI/WA follows each state's general rule (rebate taxable).
+
+## 2026-12-15 — Group 4b + DC: AL, FL, SC, VA, MD, DE, PA, NY, CT, MA, NH, ME, MT, ID, OR, CA, DC
+- All 48 states + DC now have rules/<ST>.json and an engine method.
+- New ZIP files (build/g5.py): CA (CDTFA city/county total rates eff. 1/1/2027), NY (Pub 718 county/city rates, MCTD, NYC use tax), PA (Allegheny/Philadelphia), FL (DR-15DSS 2027 county surtax, first $5,000), AL (ADOR local automotive consumers-use rates, county + city), OR (Multnomah/Washington/Clackamas county fees).
+- New deal inputs: mpg (combined, OR registration/title tier) and mpgCity (DC excise tier).
+- Lower confidence (estimates flagged in rules): SC county vehicle property tax (400 mills assumed), AL ad valorem (40 mills assumed), MT county option tax (0.5%), NY registration weight formula, CA county/district fees ($25), MD 1-year registration amounts, DE title/registration amounts.

@@ -1,0 +1,46 @@
+{
+ "state": "CA",
+ "name": "California",
+ "method": "ca",
+ "tax": {
+  "state_rate": 7.25,
+  "base": "price before manufacturer rebate; no trade-in credit; zips r = total city/county rate"
+ },
+ "fees": {
+  "registration": 76,
+  "chp": 34,
+  "vlf_pct": 0.65,
+  "tif": [
+   [
+    4999,
+    33
+   ],
+   [
+    24999,
+    66
+   ],
+   [
+    34999,
+    132
+   ],
+   [
+    59999,
+    198
+   ],
+   [
+    1000000000.0,
+    231
+   ]
+  ],
+  "county_district": 25,
+  "smog_abatement": 20,
+  "title": 27,
+  "ev_rif": 127
+ },
+ "sources": [
+  "https://www.dmv.ca.gov/portal/vehicle-registration/registration-fees/",
+  "https://www.dmv.ca.gov/portal/file/26vin07-pdf/",
+  "https://cdtfa.ca.gov/taxes-and-fees/sales-use-tax-rates.htm"
+ ],
+ "verified": "2026-12-15"
+}

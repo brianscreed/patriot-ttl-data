@@ -1,0 +1,22 @@
+{
+ "state": "PA",
+ "name": "Pennsylvania",
+ "method": "pa",
+ "tax": {
+  "state_rate": 6.0,
+  "base": "price before manufacturer rebate minus trade; Allegheny +1%, Philadelphia +2%"
+ },
+ "fees": {
+  "title": 72,
+  "registration": 48,
+  "lien": 36,
+  "local_use": 5,
+  "ev": 250,
+  "phev": 50
+ },
+ "sources": [
+  "https://www.pa.gov/agencies/dmv/resources/payments-and-fees",
+  "https://www.pa.gov/content/dam/copapwp-pagov/en/dmv/documents/business-partners/driver-and-vehicle-services-bulletin/bulletin-25-13.pdf"
+ ],
+ "verified": "2026-12-15"
+}

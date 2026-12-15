@@ -1,0 +1,72 @@
+{
+ "state": "DC",
+ "name": "District of Columbia",
+ "method": "dc",
+ "tax": {
+  "type": "Excise by weight and city MPG",
+  "table": {
+   "mpg_breaks": [
+    20,
+    25,
+    30,
+    39
+   ],
+   "lt3500": [
+    9,
+    5,
+    3.1,
+    2.2,
+    1.5
+   ],
+   "lt5000": [
+    10,
+    6,
+    4.1,
+    3.2,
+    2.5
+   ],
+   "ge5000": [
+    11,
+    7,
+    5.1,
+    4.2,
+    3.5
+   ],
+   "ev": [
+    1,
+    2,
+    3
+   ]
+  },
+  "base": "fair market value (price)"
+ },
+ "fees": {
+  "reg": [
+   [
+    3499,
+    70
+   ],
+   [
+    4999,
+    175
+   ],
+   [
+    5999,
+    300
+   ],
+   [
+    1000000000.0,
+    550
+   ]
+  ],
+  "ev_reg": 40,
+  "reg_card": 30,
+  "title": 30,
+  "lien": 20
+ },
+ "sources": [
+  "https://dmv.dc.gov/node/155452",
+  "https://dmv.dc.gov/book/dmv-fees/vehicle-title-and-excise-tax-fees"
+ ],
+ "verified": "2026-12-15"
+}

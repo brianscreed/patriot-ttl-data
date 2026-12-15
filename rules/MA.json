@@ -1,0 +1,18 @@
+{
+ "state": "MA",
+ "name": "Massachusetts",
+ "method": "ma",
+ "tax": {
+  "state_rate": 6.25,
+  "base": "price before manufacturer rebate minus trade"
+ },
+ "fees": {
+  "registration_2yr": 60,
+  "title": 75
+ },
+ "sources": [
+  "https://www.mass.gov/info-details/registry-of-motor-vehicles-rmv-fees",
+  "https://www.mass.gov/guides/sales-and-use-tax-on-motor-vehicles"
+ ],
+ "verified": "2026-12-15"
+}

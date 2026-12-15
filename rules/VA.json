@@ -1,0 +1,33 @@
+{
+ "state": "VA",
+ "name": "Virginia",
+ "method": "va",
+ "tax": {
+  "state_rate": 4.15,
+  "min": 75,
+  "base": "gross sales price, no trade-in allowance"
+ },
+ "fees": {
+  "title": 15,
+  "reg": [
+   [
+    4000,
+    40.75
+   ],
+   [
+    6500,
+    45.75
+   ],
+   [
+    10000,
+    51.75
+   ]
+  ],
+  "ev_huf": 135.63
+ },
+ "sources": [
+  "https://transactions-d.dmv.virginia.gov/webdoc/pdf/dmv201.pdf",
+  "https://www.dmv.virginia.gov/sites/default/files/forms/vsa86.pdf"
+ ],
+ "verified": "2026-12-15"
+}

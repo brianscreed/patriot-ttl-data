@@ -1,0 +1,38 @@
+{
+ "state": "FL",
+ "name": "Florida",
+ "method": "fl",
+ "tax": {
+  "state_rate": 6.0,
+  "base": "price before manufacturer rebate minus trade; county surtax only on the first $5,000",
+  "surtax_cap": 5000
+ },
+ "fees": {
+  "title": 77.25,
+  "lien": 2,
+  "initial_registration": 225,
+  "plate": 28,
+  "registration": [
+   [
+    2499,
+    28.1
+   ],
+   [
+    3499,
+    36.1
+   ],
+   [
+    1000000000.0,
+    46.1
+   ]
+  ],
+  "service": 3,
+  "ev": 200,
+  "phev": 50
+ },
+ "sources": [
+  "https://www.flhsmv.gov/fees",
+  "https://www.floridarevenue.com/Forms_library/current/dr15dss_27.pdf"
+ ],
+ "verified": "2026-12-15"
+}

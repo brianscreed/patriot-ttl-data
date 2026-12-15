@@ -1,0 +1,25 @@
+{
+ "state": "SC",
+ "name": "South Carolina",
+ "method": "sc",
+ "tax": {
+  "type": "Infrastructure Maintenance Fee",
+  "rate": 5.0,
+  "cap": 500,
+  "base": "price minus trade"
+ },
+ "fees": {
+  "title": 15,
+  "registration": 40,
+  "hybrid": 60,
+  "ev": 120,
+  "property_assess": 6,
+  "property_mills": 400,
+  "property_notes": "County vehicle property tax (6% assessment x local millage) is paid before registration; 400 mills used as a statewide estimate."
+ },
+ "sources": [
+  "https://www.dmv.sc.gov/fees",
+  "https://www.dor.sc.gov/sites/dor/files/Documents/Policy%20Manuals/sales-and-use-tax-auto-and-truck-dealers-guide.pdf"
+ ],
+ "verified": "2026-12-15"
+}

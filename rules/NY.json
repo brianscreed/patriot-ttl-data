@@ -1,0 +1,32 @@
+{
+ "state": "NY",
+ "name": "New York",
+ "method": "ny",
+ "tax": {
+  "state_rate": 4.0,
+  "base": "price before manufacturer rebate minus trade; zips r = combined rate"
+ },
+ "fees": {
+  "reg_notes": "2-year fee by weight (MV-202); approx 26 + 1.45 per 100 lb over 1,650 to 3,550, +3.00 per 100 lb above",
+  "plate": 25,
+  "title": 50,
+  "mctd_2yr": 50,
+  "nyc_use_2yr": 30,
+  "county_use_2yr": [
+   [
+    3500,
+    10
+   ],
+   [
+    1000000000.0,
+    20
+   ]
+  ]
+ },
+ "sources": [
+  "https://www.tax.ny.gov/pdf/publications/sales/pub718.pdf",
+  "https://dmvsearch.webnycdn.ny.gov/forms/mv202.pdf",
+  "https://dmv.ny.gov/registration/estimate-registration-fees-and-taxes"
+ ],
+ "verified": "2026-12-15"
+}

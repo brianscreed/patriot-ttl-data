@@ -1,0 +1,27 @@
+{
+ "state": "ME",
+ "name": "Maine",
+ "method": "me",
+ "tax": {
+  "state_rate": 5.5,
+  "base": "price minus trade"
+ },
+ "fees": {
+  "excise_mills": [
+   24,
+   17.5,
+   13.5,
+   10,
+   6.5,
+   4
+  ],
+  "registration": 35,
+  "agent": 6,
+  "title": 33
+ },
+ "sources": [
+  "https://www.maine.gov/revenue/taxes/property-tax/excise-tax",
+  "https://www.maine.gov/sos/bmv/vehicles/register-a-passenger-vehicle"
+ ],
+ "verified": "2026-12-15"
+}

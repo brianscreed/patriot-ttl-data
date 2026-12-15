@@ -1,0 +1,36 @@
+{
+ "state": "ID",
+ "name": "Idaho",
+ "method": "id",
+ "tax": {
+  "state_rate": 6.0,
+  "base": "price minus dealer trade"
+ },
+ "fees": {
+  "reg_by_age": [
+   [
+    2,
+    69
+   ],
+   [
+    6,
+    57
+   ],
+   [
+    999,
+    45
+   ]
+  ],
+  "ems": 1.25,
+  "county_admin": 9.5,
+  "title": 21,
+  "plate": 7.5,
+  "ev": 140,
+  "phev": 75
+ },
+ "sources": [
+  "https://itd.idaho.gov/dmv/vehicle-registration/",
+  "https://itd.idaho.gov/dmv/vehicle-titles/"
+ ],
+ "verified": "2026-12-15"
+}

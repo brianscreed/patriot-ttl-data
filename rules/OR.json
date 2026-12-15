@@ -1,0 +1,31 @@
+{
+ "state": "OR",
+ "name": "Oregon",
+ "method": "or",
+ "tax": {
+  "type": "Vehicle use tax",
+  "rate": 0.5,
+  "base": "retail price of a new vehicle bought out of state"
+ },
+ "fees": {
+  "reg_2yr": {
+   "lt20": 126,
+   "20to39": 136,
+   "40plus": 156,
+   "ev": 316
+  },
+  "title": {
+   "lt20": 101,
+   "20to39": 106,
+   "40plus": 116,
+   "ev": 192
+  },
+  "plate": 26,
+  "new_multiplier": 2
+ },
+ "sources": [
+  "https://www.oregon.gov/odot/dmv/pages/fees/vehicle.aspx",
+  "https://www.oregon.gov/ODOT/DMV/docs/Chapter_M.pdf"
+ ],
+ "verified": "2026-12-15"
+}

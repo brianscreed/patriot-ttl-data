@@ -1,0 +1,24 @@
+{
+ "state": "AL",
+ "name": "Alabama",
+ "method": "al",
+ "tax": {
+  "state_rate": 2.0,
+  "base": "net trade difference (price after rebates applied to the purchase minus trade); county + city automotive use rates in zips"
+ },
+ "fees": {
+  "registration": 23,
+  "issuance": 15,
+  "title": 15,
+  "ad_valorem_assess": 15,
+  "ad_valorem_mills": 40,
+  "ad_valorem_notes": "Prorated ad valorem at first registration varies by county millage; 40 mills x 15% assessed value used as an estimate.",
+  "ev": 200,
+  "hybrid": 100
+ },
+ "sources": [
+  "https://www.revenue.alabama.gov/wp-content/uploads/2022/06/Automotive_Sales_Use_Lease_Tax_Guide.pdf",
+  "https://www.revenue.alabama.gov/sales-use/local-cities-and-counties-tax-rates-text-file/"
+ ],
+ "verified": "2026-12-15"
+}
