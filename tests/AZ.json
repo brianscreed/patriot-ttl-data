@@ -62,6 +62,48 @@
    },
    "expect": 3914.6,
    "option": "Phoenix"
+  },
+  {
+   "zip": "85301",
+   "option": "Glendale",
+   "deal": {
+    "price": 33601,
+    "rebate": 0,
+    "trade": 0,
+    "isNew": true,
+    "modelYear": 2027,
+    "regYear": 2026,
+    "financed": false,
+    "fuel": "gas",
+    "body": "car",
+    "weight": 3700,
+    "gvwr": 4950,
+    "msrp": 34150,
+    "hp": 17.5
+   },
+   "expect": 3208.1,
+   "source": "ADOR VUT calculator $2,620.88 (GE 729 2.2%) + VLT/fees"
+  },
+  {
+   "zip": "85395",
+   "option": "Goodyear",
+   "deal": {
+    "price": 33601,
+    "rebate": 0,
+    "trade": 0,
+    "isNew": true,
+    "modelYear": 2027,
+    "regYear": 2026,
+    "financed": false,
+    "fuel": "gas",
+    "body": "car",
+    "weight": 3700,
+    "gvwr": 4950,
+    "msrp": 34150,
+    "hp": 17.5
+   },
+   "expect": 2872.09,
+   "source": "ADOR VUT calculator $2,284.87 (GY 729 1.2%) + VLT/fees"
   }
  ]
 }

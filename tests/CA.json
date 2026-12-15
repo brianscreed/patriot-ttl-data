@@ -18,7 +18,7 @@
     "msrp": 34150,
     "hp": 17.5
    },
-   "expect": 3976.51,
+   "expect": 3937.51,
    "option": "Los Angeles"
   },
   {
@@ -38,7 +38,7 @@
     "msrp": 58000,
     "hp": 30
    },
-   "expect": 6375,
+   "expect": 6336,
    "option": "Los Angeles"
   },
   {
@@ -58,7 +58,7 @@
     "msrp": 34150,
     "hp": 17.5
    },
-   "expect": 3430.5,
+   "expect": 3391.5,
    "option": "San Francisco"
   },
   {
@@ -78,8 +78,29 @@
     "msrp": 34150,
     "hp": 17.5
    },
-   "expect": 3136.49,
+   "expect": 3097.49,
    "option": "San Diego"
+  },
+  {
+   "zip": "90012",
+   "option": "Los Angeles",
+   "deal": {
+    "price": 33601,
+    "rebate": 0,
+    "trade": 0,
+    "isNew": true,
+    "modelYear": 2027,
+    "regYear": 2026,
+    "financed": false,
+    "fuel": "gas",
+    "body": "car",
+    "weight": 3700,
+    "gvwr": 4950,
+    "msrp": 34150,
+    "hp": 17.5
+   },
+   "expect": 3937.51,
+   "source": "CA DMV New Vehicle Fee Calculator 12/15/2026: $3,937.00"
   }
  ]
 }

@@ -33,3 +33,8 @@
 - New ZIP files (build/g5.py): CA (CDTFA city/county total rates eff. 1/1/2027), NY (Pub 718 county/city rates, MCTD, NYC use tax), PA (Allegheny/Philadelphia), FL (DR-15DSS 2027 county surtax, first $5,000), AL (ADOR local automotive consumers-use rates, county + city), OR (Multnomah/Washington/Clackamas county fees).
 - New deal inputs: mpg (combined, OR registration/title tier) and mpgCity (DC excise tier).
 - Lower confidence (estimates flagged in rules): SC county vehicle property tax (400 mills assumed), AL ad valorem (40 mills assumed), MT county option tax (0.5%), NY registration weight formula, CA county/district fees ($25), MD 1-year registration amounts, DE title/registration amounts.
+
+## 2026-12-15 — Official calculator spot check (100 ZIPs)
+- tests/official_spotcheck_2026-12-15.tsv: Compass deal vs CA DMV fee calculator (14), NY DMV estimator + Pub 718 (8), MO DOR tax calculator (13), ADOR vehicle use tax calculator (24), WA DOR address rate API (21), Ohio Finder (13), Utah MVP fee estimator (2), NE DMV estimator (4), SC county auditor estimators (2).
+- Fixed: AZ cities whose vehicle use tax is ADOR code 729 (Glendale 2.2%, Buckeye 1.1%, Goodyear 1.2%); NY registration fee at 3,700 lb ($61.50) and county use tax for Westchester/Suffolk ($60) and Nassau ($30); CA county/district fee calibrated (now within ~$10 of DMV).
+- Open: Salt Lake City (Utah estimator taxes at 7.45%, our data 8.45%); other AZ cities may have code-729 rates; WA 98001 options miss Auburn.

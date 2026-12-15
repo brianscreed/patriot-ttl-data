@@ -410,9 +410,9 @@
   M.ny = function (R, o, d) {
     var x = {}, f = R.fees, w = d.weight || 4000;
     x.tax = r2(Math.max(0, gross(d) - (d.trade || 0)) * (o ? o.r : 8) / 100);
-    var reg = 26 + 1.45 * Math.max(0, Math.ceil((Math.min(w, 3550) - 1650) / 100)) + 3 * Math.max(0, Math.ceil((w - 3550) / 100));
+    var reg = 26 + 1.45 * Math.max(0, Math.ceil((Math.min(w, 3550) - 1650) / 100)) + 3.975 * Math.max(0, Math.ceil((w - 3550) / 100));
     x.registration = r2(Math.min(140, reg));
-    x.use_tax = o && o.nyc ? f.nyc_use_2yr : tier(f.county_use_2yr, w);
+    x.use_tax = o && o.nyc ? f.nyc_use_2yr : (o && f.county_use_2yr_override && f.county_use_2yr_override[o.c]) || tier(f.county_use_2yr, w);
     if (o && o.m) x.mctd = f.mctd_2yr;
     x.plate = f.plate; x.title = f.title; return x;
   };

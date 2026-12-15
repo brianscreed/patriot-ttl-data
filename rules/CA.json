@@ -32,10 +32,11 @@
     231
    ]
   ],
-  "county_district": 25,
+  "county_district": 13,
   "smog_abatement": 20,
-  "title": 27,
-  "ev_rif": 127
+  "title": 0,
+  "ev_rif": 127,
+  "calibration": "County/district fee and title calibrated to CA DMV New Vehicle Fee Calculator 12/15/2026 (14 cities within $0-$17)."
  },
  "sources": [
   "https://www.dmv.ca.gov/portal/vehicle-registration/registration-fees/",

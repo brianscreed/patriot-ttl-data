@@ -18,7 +18,7 @@
     "msrp": 34150,
     "hp": 17.5
    },
-   "expect": 3196.64,
+   "expect": 3198.59,
    "option": "Manhattan"
   },
   {
@@ -38,7 +38,7 @@
     "msrp": 58000,
     "hp": 30
    },
-   "expect": 3821.55,
+   "expect": 3842.03,
    "option": "Manhattan"
   },
   {
@@ -58,7 +58,7 @@
     "msrp": 34150,
     "hp": 17.5
    },
-   "expect": 3094.64,
+   "expect": 3096.59,
    "option": "Buffalo"
   },
   {
@@ -78,8 +78,29 @@
     "msrp": 34150,
     "hp": 17.5
    },
-   "expect": 3102.64,
+   "expect": 3114.59,
    "option": "Hempstead"
+  },
+  {
+   "zip": "10601",
+   "option": "White Plains",
+   "deal": {
+    "price": 33601,
+    "rebate": 0,
+    "trade": 0,
+    "isNew": true,
+    "modelYear": 2027,
+    "regYear": 2026,
+    "financed": false,
+    "fuel": "gas",
+    "body": "car",
+    "weight": 3700,
+    "gvwr": 4950,
+    "msrp": 34150,
+    "hp": 17.5
+   },
+   "expect": 3060.58,
+   "source": "NY DMV fee estimator $246.50 + Pub 718 8.375%"
   }
  ]
 }

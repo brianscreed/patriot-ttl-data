@@ -1,0 +1,102 @@
+state	zip	place	official	ours	diff	source
+CA	90012	Los Angeles	3937.00	3976.51	39.51	CA DMV New Vehicle Fee Calculator 12/15/2026
+CA	94103	San Francisco	3402.00	3430.50	28.50	CA DMV New Vehicle Fee Calculator
+CA	92101	San Diego	3094.00	3136.49	42.49	CA DMV New Vehicle Fee Calculator
+CA	95814	Sacramento	3432.00	3472.50	40.50	CA DMV New Vehicle Fee Calculator
+CA	93721	Fresno	3309.00	3338.09	29.09	CA DMV New Vehicle Fee Calculator
+CA	94612	Oakland	4116.00	4144.52	28.52	CA DMV New Vehicle Fee Calculator
+CA	92501	Riverside	3435.00	3472.50	37.50	CA DMV New Vehicle Fee Calculator
+CA	90802	Long Beach	4189.00	4228.52	39.52	CA DMV New Vehicle Fee Calculator
+CA	96001	Redding	2922.00	2968.48	46.48	CA DMV New Vehicle Fee Calculator
+CA	95113	San Jose	3863.00	3892.51	29.51	CA DMV New Vehicle Fee Calculator
+CA	93301	Bakersfield	3277.00	3304.49	27.49	CA DMV New Vehicle Fee Calculator
+NY	11201	Brooklyn	3198.59	3196.64	-1.95	NY DMV Estimate Registration Fees (process.dmv.ny.gov/regfeecalc) + Pub 718 sales tax
+NY	14202	Buffalo	3096.59	3094.64	-1.95	NY DMV Estimate Registration Fees (process.dmv.ny.gov/regfeecalc) + Pub 718 sales tax
+NY	11550	Hempstead	3114.59	3102.64	-11.95	NY DMV Estimate Registration Fees (process.dmv.ny.gov/regfeecalc) + Pub 718 sales tax
+NY	12207	Albany	2844.58	2842.63	-1.95	NY DMV Estimate Registration Fees (process.dmv.ny.gov/regfeecalc) + Pub 718 sales tax
+NY	14604	Rochester	2844.58	2842.63	-1.95	NY DMV Estimate Registration Fees (process.dmv.ny.gov/regfeecalc) + Pub 718 sales tax
+NY	10601	White	3060.58	3018.63	-41.95	NY DMV Estimate Registration Fees (process.dmv.ny.gov/regfeecalc) + Pub 718 sales tax
+NY	13202	Syracuse	2844.58	2842.63	-1.95	NY DMV Estimate Registration Fees (process.dmv.ny.gov/regfeecalc) + Pub 718 sales tax
+NY	11701	Amityville	3186.59	3144.64	-41.95	NY DMV Estimate Registration Fees (process.dmv.ny.gov/regfeecalc) + Pub 718 sales tax
+MO	65806	Springfield	2181.41	2181.41	0.00	MO DOR Motor Vehicle Tax Calculator (tax $2,133.66) + statutory fees
+MO	64106	Kansas City	3021.44	3021.44	0.00	MO DOR Motor Vehicle Tax Calculator (tax $2,973.69) + statutory fees
+MO	63103	St. Louis City	3299.99	3299.99	0.00	MO DOR Motor Vehicle Tax Calculator (tax $3,252.24) + statutory fees
+MO	65201	Columbia	2727.43	2727.43	0.00	MO DOR Motor Vehicle Tax Calculator (tax $2,679.68) + statutory fees
+MO	64801	Joplin	2517.42	2517.42	0.00	MO DOR Motor Vehicle Tax Calculator (tax $2,469.67) + statutory fees
+MO	64501	St. Joseph	3307.04	3307.05	0.01	MO DOR Motor Vehicle Tax Calculator (tax $3,259.29) + statutory fees
+MO	64063	Lee's Summit	2853.43	2853.43	0.00	MO DOR Motor Vehicle Tax Calculator (tax $2,805.68) + statutory fees
+UT	84103	Salt Lake City	2753.01	3081.03	328.02	Utah MVP Fee Estimator (sales tax $2,503.26 = 7.45%)
+UT	84601	Provo	2752.01	2744.02	-7.99	Utah MVP Fee Estimator
+AZ	85003	Phoenix	3255.60	3255.60	-0.00	ADOR Vehicle Use Tax Calculator (tax $2,668.38) + VLT/fees
+AZ	85701	Tucson	3342.51	3342.51	0.00	ADOR Vehicle Use Tax Calculator (tax $2,755.29) + VLT/fees
+AZ	85201	Mesa	3140.90	3140.90	0.00	ADOR Vehicle Use Tax Calculator (tax $2,553.68) + VLT/fees
+AZ	85251	Scottsdale	2972.90	2972.90	0.00	ADOR Vehicle Use Tax Calculator (tax $2,385.68) + VLT/fees
+AZ	86001	Flagstaff	3304.20	3304.20	0.00	ADOR Vehicle Use Tax Calculator (tax $2,716.98) + VLT/fees
+AZ	85364	Yuma	2468.88	2468.88	0.00	ADOR Vehicle Use Tax Calculator (tax $1,881.66) + VLT/fees
+AZ	85225	Chandler	2972.90	2972.90	0.00	ADOR Vehicle Use Tax Calculator (tax $2,385.68) + VLT/fees
+AZ	86303	Prescott	3460.11	3460.11	0.00	ADOR Vehicle Use Tax Calculator (tax $2,872.89) + VLT/fees
+AZ	85296	Gilbert	3140.90	3140.90	0.00	ADOR Vehicle Use Tax Calculator (tax $2,553.68) + VLT/fees
+AZ	85281	Tempe	3073.70	3073.70	0.00	ADOR Vehicle Use Tax Calculator (tax $2,486.48) + VLT/fees
+AZ	85635	Sierra Vista	3124.10	3124.10	-0.00	ADOR Vehicle Use Tax Calculator (tax $2,536.88) + VLT/fees
+NE	68102	Omaha	3040.78	3040.78	0.00	NE DMV Motor Vehicle Tax Estimator 12/15 ($3,030.78) + $10 title
+NE	68502	Lincoln	3148.78	3148.78	0.00	NE DMV Motor Vehicle Tax Estimator + $10 title
+NE	68005	Bellevue	2990.78	2990.78	0.00	NE DMV Motor Vehicle Tax Estimator + $10 title
+NE	68046	Papillion	3158.78	3158.78	0.00	NE DMV Motor Vehicle Tax Estimator + $10 title
+WA	98104	Seattle	4307.61	4307.61	0.00	WA DOR address rate lookup (10.55% + 0.3% MVST); fees per RCW
+WA	98402	Tacoma	4260.81	4260.81	0.00	WA DOR address rate lookup (10.5% + 0.3% MVST); fees per RCW
+WA	99201	Spokane	3414.74	3414.74	0.00	WA DOR address rate lookup (9.1% + 0.3% MVST); fees per RCW
+WA	98660	Vancouver	3377.54	3377.54	0.00	WA DOR address rate lookup (8.9% + 0.3% MVST); fees per RCW
+WA	98004	Bellevue	4173.61	4173.61	0.00	WA DOR address rate lookup (10.3% + 0.3% MVST); fees per RCW
+WA	98201	Everett	4059.20	4059.20	0.00	WA DOR address rate lookup (9.9% + 0.3% MVST); fees per RCW
+WA	98501	Olympia	3737.15	3737.15	0.00	WA DOR address rate lookup (10.0% + 0.3% MVST); fees per RCW
+WA	98901	Yakima	3226.74	3226.74	0.00	WA DOR address rate lookup (8.6% + 0.3% MVST); fees per RCW
+WA	98032	Kent	4207.21	4207.21	0.00	WA DOR address rate lookup (10.4% + 0.3% MVST); fees per RCW
+WA	98801	Wenatchee	3361.14	3361.14	0.00	WA DOR address rate lookup (9.0% + 0.3% MVST); fees per RCW
+WA	98225	Bellingham	3428.34	3428.35	0.01	WA DOR address rate lookup (9.2% + 0.3% MVST); fees per RCW
+WA	99336	Kennewick	3293.94	3293.94	0.00	WA DOR address rate lookup (8.8% + 0.3% MVST); fees per RCW
+WA	98003	Federal	4207.21	4207.21	0.00	WA DOR address rate lookup (10.4% + 0.3% MVST); fees per RCW
+WA	98036	Lynnwood	4348.01	4348.01	0.00	WA DOR address rate lookup (10.7% + 0.3% MVST); fees per RCW
+WA	99163	Pullman	3092.34	3092.34	0.00	WA DOR address rate lookup (8.2% + 0.3% MVST); fees per RCW
+SC	29201	Columbia (Richland 1CC)	1461.20	1333.62	-127.58	Richland County Auditor Vehicle Tax Estimator (530.4 mills, LOST credit) + IMF $500 + DMV fees
+SC	29601	Greenville	1202.52	1333.62	131.10	Greenville County Auditor Tax Estimator (range $508.92-$786.11, midpoint) + IMF + DMV fees
+OH	43215	Columbus	2772.08	2772.08	0.00	Ohio Dept. of Taxation The Finder (8.0%); BMV fees + permissive tax
+OH	44114	Cleveland	2767.08	2767.08	0.00	Ohio Dept. of Taxation The Finder (8.0%); BMV fees + permissive tax
+OH	45202	Cincinnati	2704.88	2704.88	0.00	Ohio Dept. of Taxation The Finder (7.8%); BMV fees + permissive tax
+OH	43604	Toledo	2683.08	2683.08	0.00	Ohio Dept. of Taxation The Finder (7.75%); BMV fees + permissive tax
+OH	44308	Akron	2347.07	2347.07	0.00	Ohio Dept. of Taxation The Finder (6.75%); BMV fees + permissive tax
+OH	45402	Dayton	2604.07	2604.07	0.00	Ohio Dept. of Taxation The Finder (7.5%); BMV fees + permissive tax
+OH	44503	Youngstown	2589.07	2589.07	0.00	Ohio Dept. of Taxation The Finder (7.5%); BMV fees + permissive tax
+OH	44702	Canton	2258.07	2258.07	0.00	Ohio Dept. of Taxation The Finder (6.5%); BMV fees + permissive tax
+OH	44052	Lorain	2263.07	2263.07	0.00	Ohio Dept. of Taxation The Finder (6.5%); BMV fees + permissive tax
+OH	45011	Hamilton	2263.07	2263.07	0.00	Ohio Dept. of Taxation The Finder (6.5%); BMV fees + permissive tax
+OH	45502	2490.07	2490.07	2490.07	0.00	Ohio Dept. of Taxation The Finder (7.25%); BMV fees + permissive tax
+OH	44902	Mansfield	2426.07	2426.07	0.00	Ohio Dept. of Taxation The Finder (7.0%); BMV fees + permissive tax
+OH	45701	Athens	2510.07	2510.07	0.00	Ohio Dept. of Taxation The Finder (7.25%); BMV fees + permissive tax
+AZ	85301	Glendale	3208.10	3443.31	235.21	ADOR Vehicle Use Tax Calculator (tax $2,620.88) + VLT/fees
+AZ	85345	Peoria	3073.70	3073.70	0.00	ADOR Vehicle Use Tax Calculator (tax $2,486.48) + VLT/fees
+AZ	85374	Surprise	3409.71	3409.71	0.00	ADOR Vehicle Use Tax Calculator (tax $2,822.49) + VLT/fees
+AZ	85326	Buckeye	2838.49	3476.91	638.42	ADOR Vehicle Use Tax Calculator (city use tax code 729 = 1.1%; we used sales code 029 = 3.0%)
+AZ	85023	Phoenix N	3255.60	3255.60	-0.00	ADOR Vehicle Use Tax Calculator (tax $2,668.38) + VLT/fees
+AZ	85256	Salt River (unincorp.)	2468.88	2468.88	0.00	ADOR Vehicle Use Tax Calculator (tax $1,881.66) + VLT/fees
+AZ	85715	Tucson E	3342.51	3342.51	0.00	ADOR Vehicle Use Tax Calculator (tax $2,755.29) + VLT/fees
+AZ	85014	Phoenix Central	3255.60	3255.60	-0.00	ADOR Vehicle Use Tax Calculator (tax $2,668.38) + VLT/fees
+MO	64735	Clinton	3046.64	3046.64	0.00	MO DOR Motor Vehicle Tax Calculator (tax $2,998.89) + statutory fees
+MO	63020	De Soto	3357.45	3357.45	0.00	MO DOR Motor Vehicle Tax Calculator (tax $3,309.70) + statutory fees
+MO	65301	Sedalia	2979.43	2979.44	0.01	MO DOR Motor Vehicle Tax Calculator (tax $2,931.68) + statutory fees
+MO	63501	Kirksville	2979.43	2979.44	0.01	MO DOR Motor Vehicle Tax Calculator (tax $2,931.68) + statutory fees
+MO	64093	Warrensburg	3189.44	3189.44	0.00	MO DOR Motor Vehicle Tax Calculator (tax $3,141.69) + statutory fees
+MO	63901	Poplar Bluff	1467.39	1467.39	0.00	MO DOR Motor Vehicle Tax Calculator (tax $1,419.64) + statutory fees
+CA	92701	Santa Ana	3601.00	3640.50	39.50	CA DMV New Vehicle Fee Calculator
+CA	93030	Oxnard	3599.00	3640.50	41.50	CA DMV New Vehicle Fee Calculator
+CA	93901	Salinas	3602.00	3640.50	38.50	CA DMV New Vehicle Fee Calculator
+WA	98052	Redmond	4207.21	4207.21	0.00	WA DOR address rate lookup (10.4% + 0.3% MVST); fees per RCW
+WA	98057	Renton	4240.81	4240.81	0.00	WA DOR address rate lookup (10.5% + 0.3% MVST); fees per RCW
+WA	98001	Outside	4240.81	4173.61	-67.20	WA DOR address rate lookup (10.5% + 0.3% MVST); fees per RCW
+WA	98337	Bremerton	3448.34	3448.35	0.01	WA DOR address rate lookup (9.2% + 0.3% MVST); fees per RCW
+WA	99352	Richland	3293.94	3293.94	0.00	WA DOR address rate lookup (8.8% + 0.3% MVST); fees per RCW
+WA	99362	Walla	3394.74	3394.74	0.00	WA DOR address rate lookup (9.1% + 0.3% MVST); fees per RCW
+AZ	85323	Avondale	2972.90	2972.90	0.00	ADOR Vehicle Use Tax Calculator (tax $2,385.68) + VLT/fees
+AZ	85395	Goodyear	2872.09	3308.91	436.82	ADOR Vehicle Use Tax Calculator (tax $2,284.87) + VLT/fees (city use tax code 729 = 1.2%; we used 2.5%)
+AZ	85122	Casa Grande	2468.88	2468.88	0.00	ADOR Vehicle Use Tax Calculator (tax $1,881.66) + VLT/fees
+AZ	86403	Lake Havasu City	3140.90	3140.90	0.00	ADOR Vehicle Use Tax Calculator (tax $2,553.68) + VLT/fees
+AZ	86442	Bullhead City	3140.90	3140.90	0.00	ADOR Vehicle Use Tax Calculator (tax $2,553.68) + VLT/fees

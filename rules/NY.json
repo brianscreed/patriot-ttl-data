@@ -7,7 +7,7 @@
   "base": "price before manufacturer rebate minus trade; zips r = combined rate"
  },
  "fees": {
-  "reg_notes": "2-year fee by weight (MV-202); approx 26 + 1.45 per 100 lb over 1,650 to 3,550, +3.00 per 100 lb above",
+  "reg_notes": "2-year fee by weight (MV-202); approx 26 + 1.45 per 100 lb over 1,650 to 3,550, +3.00 per 100 lb above; calibrated to NY DMV estimator 12/15/2026 ($61.50 at 3,700 lb)",
   "plate": 25,
   "title": 50,
   "mctd_2yr": 50,
@@ -21,7 +21,12 @@
     1000000000.0,
     20
    ]
-  ]
+  ],
+  "county_use_2yr_override": {
+   "Westchester": 60,
+   "Suffolk": 60,
+   "Nassau": 30
+  }
  },
  "sources": [
   "https://www.tax.ny.gov/pdf/publications/sales/pub718.pdf",
