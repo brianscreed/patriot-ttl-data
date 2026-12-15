@@ -1,0 +1,46 @@
+{
+  "state": "OK",
+  "name": "Oklahoma",
+  "verified": "2026-12-15",
+  "local_tax": false,
+  "taxes": [
+    {
+      "id": "excise",
+      "label": "Motor vehicle excise tax",
+      "base": "price_after_rebates_before_trade",
+      "new": { "rate": 3.25 },
+      "used": { "flat": 20, "flat_upto": 1500, "rate_above": 3.25 },
+      "round": "dollar",
+      "notes": "Since 7/1/2026 (HB1183) the base is the actual sales price after dealer discounts/rebates, before trade-in; NADA 20% band no longer applies to dealer sales. Doc/service fees excluded; installed accessories included."
+    },
+    {
+      "id": "sales",
+      "label": "State vehicle sales tax",
+      "base": "price_after_rebates_minus_trade",
+      "rate": 1.25,
+      "round": "cent",
+      "notes": "Trade-in credit applies to the 1.25% only (purchases on/after 11/1/2023). No city/county tax on vehicles."
+    }
+  ],
+  "fees": [
+    { "id": "registration", "label": "Registration (1st year)", "by_age_years": [[4, 96], [8, 86], [12, 66], [16, 46], [999, 26]], "age_rule": "registration year minus model year (OAC 260:135-7-69); new = year 1" },
+    { "id": "title", "label": "Title", "amount": 11 },
+    { "id": "insurance", "label": "Insurance verification", "amount": 1.5 },
+    { "id": "tire", "label": "Used tire recycling fee", "per_tire": 2.9, "tires": 4, "when": "first OK registration (new vehicles and out-of-state used)" },
+    { "id": "lien", "label": "Lien filing", "amount": 10, "when": "financed" },
+    { "id": "ev", "label": "EV/PHEV road fee", "when": "fuel in [ev, phev]", "by_gvwr": { "ev": [[6000, 110], [10000, 158]], "phev": [[6000, 82], [10000, 118]] }, "notes": "Class 1 = under 6,000 lb; Class 2 = 6,000-10,000 lb. Wrangler 4xe / Grand Cherokee 4xe are Class 2 ($118)." }
+  ],
+  "rebates_taxed": false,
+  "sources": [
+    { "what": "Excise rates, used $20/$1,500, rounding", "url": "https://law.justia.com/codes/oklahoma/title-68/section-68-2103/" },
+    { "what": "Excise value = actual sales price before trade", "url": "https://law.justia.com/codes/oklahoma/title-68/section-68-2104/" },
+    { "what": "HB1183 (eff. 7/1/2026) actual sales price after rebates, before trade", "url": "https://content.govdelivery.com/accounts/OKSERVICE/bulletins/41cd9ff" },
+    { "what": "HB1183 enrolled", "url": "https://www.oklegislature.gov/cf_pdf/2025-26%20ENR/hB/HB1183%20ENR.PDF" },
+    { "what": "1.25% sales tax, trade-in credit, no local tax", "url": "https://law.justia.com/codes/oklahoma/title-68/section-68-1355/" },
+    { "what": "Service Oklahoma MLA Manual 2025: excise no trade, rebates deducted, sales tax trade credit since 11/1/2023", "url": "https://content.govdelivery.com/attachments/OKSERVICE/2025/08/19/file_attachments/3360272/MLA%20Manual%202025.pdf" },
+    { "what": "Service Oklahoma SOP G.01 Original Titles: reg $96/86/66/46/26, title $11, lien $10, insurance $1.50, tire $2.90", "url": "https://oklahoma.gov/content/dam/service-oklahoma/intranet/job-resources/sops/g--motor-vehicles/G.01%20-%20Original%20Titles.pdf" },
+    { "what": "Years-registered rule", "url": "https://www.law.cornell.edu/regulations/oklahoma/OAC-260-135-7-69" },
+    { "what": "Used tire fee at first registration", "url": "https://law.justia.com/codes/oklahoma/title-27a/section-27a-2-11-401-2/" },
+    { "what": "EV/PHEV fee", "url": "https://law.justia.com/codes/oklahoma/2021/title-68/section-68-6511/" }
+  ]
+}

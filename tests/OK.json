@@ -1,0 +1,428 @@
+{
+ "note": "Expected = rules/OK.json math. Oklahoma has no local vehicle tax, so results depend on the deal, not the ZIP. 'official' = matched Service Oklahoma Tax Estimator (navigate.ok.gov) on 2026-12-14.",
+ "cases": [
+  {
+   "zip": "74145",
+   "city": "Tulsa",
+   "deal": {
+    "price": 33601,
+    "trade": 0,
+    "isNew": true,
+    "financed": false
+   },
+   "expect": 1632.11,
+   "parts": {
+    "excise": 1092,
+    "sales": 420.01,
+    "registration": 96,
+    "title": 11,
+    "insurance": 1.5,
+    "tire": 11.6,
+    "lien": 0,
+    "ev": 0,
+    "total": 1632.11
+   }
+  },
+  {
+   "zip": "74145",
+   "city": "Tulsa",
+   "deal": {
+    "price": 33601,
+    "trade": 0,
+    "isNew": true,
+    "financed": true
+   },
+   "expect": 1642.11,
+   "parts": {
+    "excise": 1092,
+    "sales": 420.01,
+    "registration": 96,
+    "title": 11,
+    "insurance": 1.5,
+    "tire": 11.6,
+    "lien": 10,
+    "ev": 0,
+    "total": 1642.11
+   }
+  },
+  {
+   "zip": "74133",
+   "city": "Tulsa (S)",
+   "deal": {
+    "price": 33601,
+    "trade": 10000,
+    "isNew": true,
+    "financed": true
+   },
+   "expect": 1517.11,
+   "parts": {
+    "excise": 1092,
+    "sales": 295.01,
+    "registration": 96,
+    "title": 11,
+    "insurance": 1.5,
+    "tire": 11.6,
+    "lien": 10,
+    "ev": 0,
+    "total": 1517.11
+   },
+   "official": {
+    "tool": "Service Oklahoma Tax Estimator",
+    "vin": "3C4NJDCN6VT560276",
+    "excise": 1092,
+    "sales": 295.01
+   }
+  },
+  {
+   "zip": "74012",
+   "city": "Broken Arrow",
+   "deal": {
+    "price": 52000,
+    "trade": 0,
+    "isNew": true,
+    "financed": true
+   },
+   "expect": 2470.1,
+   "parts": {
+    "excise": 1690,
+    "sales": 650,
+    "registration": 96,
+    "title": 11,
+    "insurance": 1.5,
+    "tire": 11.6,
+    "lien": 10,
+    "ev": 0,
+    "total": 2470.1
+   }
+  },
+  {
+   "zip": "74017",
+   "city": "Claremore",
+   "deal": {
+    "price": 58000,
+    "trade": 0,
+    "isNew": true,
+    "financed": true,
+    "fuel": "phev",
+    "gvwr": 6400
+   },
+   "expect": 2858.1,
+   "parts": {
+    "excise": 1885,
+    "sales": 725,
+    "registration": 96,
+    "title": 11,
+    "insurance": 1.5,
+    "tire": 11.6,
+    "lien": 10,
+    "ev": 118,
+    "total": 2858.1
+   }
+  },
+  {
+   "zip": "74055",
+   "city": "Owasso",
+   "deal": {
+    "price": 68000,
+    "trade": 25000,
+    "isNew": true,
+    "financed": true
+   },
+   "expect": 2877.6,
+   "parts": {
+    "excise": 2210,
+    "sales": 537.5,
+    "registration": 96,
+    "title": 11,
+    "insurance": 1.5,
+    "tire": 11.6,
+    "lien": 10,
+    "ev": 0,
+    "total": 2877.6
+   }
+  },
+  {
+   "zip": "74401",
+   "city": "Muskogee",
+   "deal": {
+    "price": 41000,
+    "trade": 8000,
+    "isNew": true,
+    "financed": false
+   },
+   "expect": 1865.6,
+   "parts": {
+    "excise": 1333,
+    "sales": 412.5,
+    "registration": 96,
+    "title": 11,
+    "insurance": 1.5,
+    "tire": 11.6,
+    "lien": 0,
+    "ev": 0,
+    "total": 1865.6
+   }
+  },
+  {
+   "zip": "74003",
+   "city": "Bartlesville",
+   "deal": {
+    "price": 29500,
+    "trade": 0,
+    "isNew": true,
+    "financed": true
+   },
+   "expect": 1457.85,
+   "parts": {
+    "excise": 959,
+    "sales": 368.75,
+    "registration": 96,
+    "title": 11,
+    "insurance": 1.5,
+    "tire": 11.6,
+    "lien": 10,
+    "ev": 0,
+    "total": 1457.85
+   }
+  },
+  {
+   "zip": "74354",
+   "city": "Miami",
+   "deal": {
+    "price": 47000,
+    "trade": 12000,
+    "isNew": true,
+    "financed": true
+   },
+   "expect": 2095.6,
+   "parts": {
+    "excise": 1528,
+    "sales": 437.5,
+    "registration": 96,
+    "title": 11,
+    "insurance": 1.5,
+    "tire": 11.6,
+    "lien": 10,
+    "ev": 0,
+    "total": 2095.6
+   }
+  },
+  {
+   "zip": "73102",
+   "city": "Oklahoma City",
+   "deal": {
+    "price": 33601,
+    "trade": 10000,
+    "isNew": true,
+    "financed": true
+   },
+   "expect": 1517.11,
+   "parts": {
+    "excise": 1092,
+    "sales": 295.01,
+    "registration": 96,
+    "title": 11,
+    "insurance": 1.5,
+    "tire": 11.6,
+    "lien": 10,
+    "ev": 0,
+    "total": 1517.11
+   }
+  },
+  {
+   "zip": "73069",
+   "city": "Norman",
+   "deal": {
+    "price": 39000,
+    "trade": 0,
+    "isNew": true,
+    "financed": true
+   },
+   "expect": 1885.6,
+   "parts": {
+    "excise": 1268,
+    "sales": 487.5,
+    "registration": 96,
+    "title": 11,
+    "insurance": 1.5,
+    "tire": 11.6,
+    "lien": 10,
+    "ev": 0,
+    "total": 1885.6
+   }
+  },
+  {
+   "zip": "73013",
+   "city": "Edmond",
+   "deal": {
+    "price": 61000,
+    "trade": 20000,
+    "isNew": true,
+    "financed": true
+   },
+   "expect": 2625.6,
+   "parts": {
+    "excise": 1983,
+    "sales": 512.5,
+    "registration": 96,
+    "title": 11,
+    "insurance": 1.5,
+    "tire": 11.6,
+    "lien": 10,
+    "ev": 0,
+    "total": 2625.6
+   }
+  },
+  {
+   "zip": "73501",
+   "city": "Lawton",
+   "deal": {
+    "price": 24000,
+    "trade": 0,
+    "isNew": false,
+    "modelYear": 2021,
+    "regYear": 2026,
+    "financed": true
+   },
+   "expect": 1159.5,
+   "parts": {
+    "excise": 751,
+    "sales": 300,
+    "registration": 86,
+    "title": 11,
+    "insurance": 1.5,
+    "tire": 0,
+    "lien": 10,
+    "ev": 0,
+    "total": 1159.5
+   }
+  },
+  {
+   "zip": "74801",
+   "city": "Shawnee",
+   "deal": {
+    "price": 12000,
+    "trade": 3000,
+    "isNew": false,
+    "modelYear": 2014,
+    "regYear": 2026,
+    "financed": false
+   },
+   "expect": 552,
+   "parts": {
+    "excise": 361,
+    "sales": 112.5,
+    "registration": 66,
+    "title": 11,
+    "insurance": 1.5,
+    "tire": 0,
+    "lien": 0,
+    "ev": 0,
+    "total": 552
+   }
+  },
+  {
+   "zip": "73701",
+   "city": "Enid",
+   "deal": {
+    "price": 1400,
+    "trade": 0,
+    "isNew": false,
+    "modelYear": 2005,
+    "regYear": 2026,
+    "financed": false
+   },
+   "expect": 76,
+   "parts": {
+    "excise": 20,
+    "sales": 17.5,
+    "registration": 26,
+    "title": 11,
+    "insurance": 1.5,
+    "tire": 0,
+    "lien": 0,
+    "ev": 0,
+    "total": 76
+   }
+  },
+  {
+   "zip": "74820",
+   "city": "Ada",
+   "deal": {
+    "price": 18500,
+    "trade": 5000,
+    "isNew": false,
+    "modelYear": 2011,
+    "regYear": 2026,
+    "financed": true
+   },
+   "expect": 810.25,
+   "parts": {
+    "excise": 573,
+    "sales": 168.75,
+    "registration": 46,
+    "title": 11,
+    "insurance": 1.5,
+    "tire": 0,
+    "lien": 10,
+    "ev": 0,
+    "total": 810.25
+   }
+  },
+  {
+   "zip": "73801",
+   "city": "Woodward",
+   "deal": {
+    "price": 31000,
+    "trade": 0,
+    "isNew": false,
+    "modelYear": 2024,
+    "regYear": 2026,
+    "financed": true,
+    "firstOkReg": true
+   },
+   "expect": 1496.6,
+   "parts": {
+    "excise": 979,
+    "sales": 387.5,
+    "registration": 96,
+    "title": 11,
+    "insurance": 1.5,
+    "tire": 11.6,
+    "lien": 10,
+    "ev": 0,
+    "total": 1496.6
+   }
+  },
+  {
+   "zip": "74501",
+   "city": "McAlester",
+   "deal": {
+    "price": 24000,
+    "trade": 3000,
+    "isNew": false,
+    "modelYear": 2022,
+    "regYear": 2026,
+    "financed": false
+   },
+   "expect": 1122,
+   "parts": {
+    "excise": 751,
+    "sales": 262.5,
+    "registration": 96,
+    "title": 11,
+    "insurance": 1.5,
+    "tire": 0,
+    "lien": 0,
+    "ev": 0,
+    "total": 1122
+   },
+   "official": {
+    "tool": "Service Oklahoma Tax Estimator",
+    "vin": "1C6SRFU98NN104411",
+    "excise": 751,
+    "sales": 262.5
+   }
+  }
+ ]
+}
