@@ -1,0 +1,290 @@
+{
+ "state": "KS",
+ "name": "Kansas",
+ "verified": "2026-12-15",
+ "method": "ks",
+ "tax": {
+  "state_rate": 6.5,
+  "local": "zips/KS.json (city + county of residence)",
+  "base": "price_after_rebates_minus_trade",
+  "notes": "Manufacturer cash rebates on new motor vehicles are excluded when shown as a deduction on the bill of sale (no sunset after 2022 SS HB2239). Trade-in reduces the base. Special district (CID/TDD/STAR) taxes not applied for registration-address tax."
+ },
+ "property_tax": {
+  "method": "K.S.A. 79-5105",
+  "assessment": 0.2,
+  "depr_per_year": 0.15,
+  "class_value": "value = MSRP x 0.85; classes 1-20 per table, class n>=21 midpoint = 2000n-19000",
+  "levy_year": 2026,
+  "levy": {
+   "Allen": 0.142286,
+   "Anderson": 0.121656,
+   "Atchison": 0.114394,
+   "Barber": 0.155607,
+   "Barton": 0.130971,
+   "Bourbon": 0.146989,
+   "Brown": 0.085669,
+   "Butler": 0.118982,
+   "Chase": 0.117804,
+   "Chautauqua": 0.127863,
+   "Cherokee": 0.085048,
+   "Cheyenne": 0.121427,
+   "Clark": 0.176396,
+   "Clay": 0.121487,
+   "Cloud": 0.144656,
+   "Coffey": 0.074931,
+   "Comanche": 0.204514,
+   "Cowley": 0.127157,
+   "Crawford": 0.113333,
+   "Decatur": 0.154837,
+   "Dickinson": 0.122745,
+   "Doniphan": 0.100133,
+   "Douglas": 0.10474,
+   "Edwards": 0.149069,
+   "Elk": 0.152083,
+   "Ellis": 0.091081,
+   "Ellsworth": 0.116693,
+   "Finney": 0.129735,
+   "Ford": 0.137857,
+   "Franklin": 0.113469,
+   "Geary": 0.113368,
+   "Gove": 0.139931,
+   "Graham": 0.144441,
+   "Grant": 0.108201,
+   "Gray": 0.115681,
+   "Greeley": 0.238465,
+   "Greenwood": 0.149779,
+   "Hamilton": 0.179042,
+   "Harper": 0.143436,
+   "Harvey": 0.135427,
+   "Haskell": 0.128515,
+   "Hodgeman": 0.166729,
+   "Jackson": 0.120084,
+   "Jefferson": 0.111124,
+   "Jewell": 0.13974,
+   "Johnson": 0.089771,
+   "Kearny": 0.163751,
+   "Kingman": 0.138176,
+   "Kiowa": 0.138573,
+   "Labette": 0.15876,
+   "Lane": 0.156649,
+   "Leavenworth": 0.101948,
+   "Lincoln": 0.133837,
+   "Linn": 0.079304,
+   "Logan": 0.136414,
+   "Lyon": 0.123104,
+   "Marion": 0.132743,
+   "Marshall": 0.109157,
+   "McPherson": 0.103268,
+   "Meade": 0.137583,
+   "Miami": 0.086265,
+   "Mitchell": 0.145899,
+   "Montgomery": 0.128981,
+   "Morris": 0.132212,
+   "Morton": 0.183439,
+   "Nemaha": 0.088832,
+   "Neosho": 0.140783,
+   "Ness": 0.141444,
+   "Norton": 0.135394,
+   "Osage": 0.117126,
+   "Osborne": 0.145483,
+   "Ottawa": 0.135258,
+   "Pawnee": 0.147423,
+   "Phillips": 0.165349,
+   "Pottawatomie": 0.076549,
+   "Pratt": 0.155658,
+   "Rawlins": 0.134717,
+   "Reno": 0.131971,
+   "Republic": 0.139244,
+   "Rice": 0.119708,
+   "Riley": 0.123179,
+   "Rooks": 0.130251,
+   "Rush": 0.166255,
+   "Russell": 0.141595,
+   "Saline": 0.106071,
+   "Scott": 0.131937,
+   "Sedgwick": 0.097436,
+   "Seward": 0.138302,
+   "Shawnee": 0.125055,
+   "Sheridan": 0.119545,
+   "Sherman": 0.135573,
+   "Smith": 0.152047,
+   "Stafford": 0.139091,
+   "Stanton": 0.209284,
+   "Stevens": 0.131957,
+   "Sumner": 0.133992,
+   "Thomas": 0.136615,
+   "Trego": 0.120269,
+   "Wabaunsee": 0.113839,
+   "Wallace": 0.170441,
+   "Washington": 0.096721,
+   "Wichita": 0.149613,
+   "Wilson": 0.118968,
+   "Woodson": 0.141293,
+   "Wyandotte": 0.134512
+  },
+  "minimum": 24,
+  "months": "prorated by months in registration period (last-name stagger); estimate uses 12",
+  "classes": [
+   [
+    1,
+    375,
+    749
+   ],
+   [
+    2,
+    1125,
+    1499
+   ],
+   [
+    3,
+    1875,
+    2249
+   ],
+   [
+    4,
+    2625,
+    2999
+   ],
+   [
+    5,
+    3375,
+    3749
+   ],
+   [
+    6,
+    4125,
+    4499
+   ],
+   [
+    7,
+    4875,
+    5249
+   ],
+   [
+    8,
+    5625,
+    5999
+   ],
+   [
+    9,
+    6500,
+    6999
+   ],
+   [
+    10,
+    7500,
+    7999
+   ],
+   [
+    11,
+    8500,
+    8999
+   ],
+   [
+    12,
+    9500,
+    9999
+   ],
+   [
+    13,
+    10500,
+    10999
+   ],
+   [
+    14,
+    11500,
+    11999
+   ],
+   [
+    15,
+    12500,
+    12999
+   ],
+   [
+    16,
+    13500,
+    13999
+   ],
+   [
+    17,
+    15000,
+    15999
+   ],
+   [
+    18,
+    17000,
+    17999
+   ],
+   [
+    19,
+    19000,
+    19999
+   ],
+   [
+    20,
+    21000,
+    22000
+   ]
+  ],
+  "verified_against": "KDOR Vehicle Property Tax Check (2023 Compass Latitude/Limited, Sedgwick/Johnson/Wyandotte/Douglas) matched to the cent"
+ },
+ "registration": {
+  "car_le4500": 30,
+  "car_gt4500": 40,
+  "truck_12m": 40,
+  "hybrid_car": 70,
+  "phev_car": 100,
+  "ev_car": 165,
+  "hybrid_phev_truck": 125,
+  "ev_truck": 200,
+  "surcharges": {
+   "highway_patrol": 2.0,
+   "law_enforcement_training": 1.25,
+   "modernization": 4.0,
+   "county_service": 5.0,
+   "transaction": 5.0,
+   "plate": 0.5
+  },
+  "title": 10,
+  "lien": 1.5,
+  "months": 12
+ },
+ "sources": [
+  {
+   "what": "Rebate exclusion, conditions",
+   "url": "https://ksrevenue.gov/taxnotices/notice24-01.pdf"
+  },
+  {
+   "what": "Motor vehicle sales tax guide (Pub KS-1526)",
+   "url": "https://ksrevenue.gov/pub1526.html"
+  },
+  {
+   "what": "SST rate & boundary files (local rates by address)",
+   "url": "https://www.streamlinedsalestax.org/Shared-Pages/rate-and-boundary-files"
+  },
+  {
+   "what": "MV property tax computation",
+   "url": "https://www.ksrevisor.gov/statutes/chapters/ch79/079_051_0005.html"
+  },
+  {
+   "what": "Class codes (2025 PVD guide)",
+   "url": "https://www.ksrevenue.gov/pdf/PVDClassCodePage.pdf"
+  },
+  {
+   "what": "2026 motor vehicle county average levies",
+   "url": "https://www.ksrevenue.gov/pdf/pvd2026mvlevy.pdf"
+  },
+  {
+   "what": "KDOR Vehicle Property Tax Check (verification)",
+   "url": "https://mvs.dmv.kdor.ks.gov/VehiclePropertyTaxLookup"
+  },
+  {
+   "what": "Registration fees and surcharges (Johnson County Treasurer)",
+   "url": "https://www.jocogov.org/department/treasury-taxation-and-vehicles/vehicle-registrations-and-titling/motor-vehicle-fees-and-payment-options"
+  },
+  {
+   "what": "TR-99 fee schedule 1/2026 (HB 2122 EV/hybrid)",
+   "url": "https://www.dgcoks.gov/sites/default/files/2026-03/12M%20Reg%20Truck%20%26%20Bus%20Reg%20Fees%202-16-26.pdf"
+  }
+ ]
+}

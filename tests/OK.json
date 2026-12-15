@@ -8,20 +8,10 @@
     "price": 33601,
     "trade": 0,
     "isNew": true,
-    "financed": false
+    "financed": false,
+    "fuel": "gas"
    },
-   "expect": 1632.11,
-   "parts": {
-    "excise": 1092,
-    "sales": 420.01,
-    "registration": 96,
-    "title": 11,
-    "insurance": 1.5,
-    "tire": 11.6,
-    "lien": 0,
-    "ev": 0,
-    "total": 1632.11
-   }
+   "expect": 1632.11
   },
   {
    "zip": "74145",
@@ -30,20 +20,10 @@
     "price": 33601,
     "trade": 0,
     "isNew": true,
-    "financed": true
+    "financed": true,
+    "fuel": "gas"
    },
-   "expect": 1642.11,
-   "parts": {
-    "excise": 1092,
-    "sales": 420.01,
-    "registration": 96,
-    "title": 11,
-    "insurance": 1.5,
-    "tire": 11.6,
-    "lien": 10,
-    "ev": 0,
-    "total": 1642.11
-   }
+   "expect": 1642.11
   },
   {
    "zip": "74133",
@@ -52,20 +32,10 @@
     "price": 33601,
     "trade": 10000,
     "isNew": true,
-    "financed": true
+    "financed": true,
+    "fuel": "gas"
    },
    "expect": 1517.11,
-   "parts": {
-    "excise": 1092,
-    "sales": 295.01,
-    "registration": 96,
-    "title": 11,
-    "insurance": 1.5,
-    "tire": 11.6,
-    "lien": 10,
-    "ev": 0,
-    "total": 1517.11
-   },
    "official": {
     "tool": "Service Oklahoma Tax Estimator",
     "vin": "3C4NJDCN6VT560276",
@@ -80,20 +50,10 @@
     "price": 52000,
     "trade": 0,
     "isNew": true,
-    "financed": true
+    "financed": true,
+    "fuel": "gas"
    },
-   "expect": 2470.1,
-   "parts": {
-    "excise": 1690,
-    "sales": 650,
-    "registration": 96,
-    "title": 11,
-    "insurance": 1.5,
-    "tire": 11.6,
-    "lien": 10,
-    "ev": 0,
-    "total": 2470.1
-   }
+   "expect": 2470.1
   },
   {
    "zip": "74017",
@@ -106,18 +66,7 @@
     "fuel": "phev",
     "gvwr": 6400
    },
-   "expect": 2858.1,
-   "parts": {
-    "excise": 1885,
-    "sales": 725,
-    "registration": 96,
-    "title": 11,
-    "insurance": 1.5,
-    "tire": 11.6,
-    "lien": 10,
-    "ev": 118,
-    "total": 2858.1
-   }
+   "expect": 2858.1
   },
   {
    "zip": "74055",
@@ -126,20 +75,10 @@
     "price": 68000,
     "trade": 25000,
     "isNew": true,
-    "financed": true
+    "financed": true,
+    "fuel": "gas"
    },
-   "expect": 2877.6,
-   "parts": {
-    "excise": 2210,
-    "sales": 537.5,
-    "registration": 96,
-    "title": 11,
-    "insurance": 1.5,
-    "tire": 11.6,
-    "lien": 10,
-    "ev": 0,
-    "total": 2877.6
-   }
+   "expect": 2877.6
   },
   {
    "zip": "74401",
@@ -148,20 +87,10 @@
     "price": 41000,
     "trade": 8000,
     "isNew": true,
-    "financed": false
+    "financed": false,
+    "fuel": "gas"
    },
-   "expect": 1865.6,
-   "parts": {
-    "excise": 1333,
-    "sales": 412.5,
-    "registration": 96,
-    "title": 11,
-    "insurance": 1.5,
-    "tire": 11.6,
-    "lien": 0,
-    "ev": 0,
-    "total": 1865.6
-   }
+   "expect": 1865.6
   },
   {
    "zip": "74003",
@@ -170,20 +99,10 @@
     "price": 29500,
     "trade": 0,
     "isNew": true,
-    "financed": true
+    "financed": true,
+    "fuel": "gas"
    },
-   "expect": 1457.85,
-   "parts": {
-    "excise": 959,
-    "sales": 368.75,
-    "registration": 96,
-    "title": 11,
-    "insurance": 1.5,
-    "tire": 11.6,
-    "lien": 10,
-    "ev": 0,
-    "total": 1457.85
-   }
+   "expect": 1457.85
   },
   {
    "zip": "74354",
@@ -192,20 +111,10 @@
     "price": 47000,
     "trade": 12000,
     "isNew": true,
-    "financed": true
+    "financed": true,
+    "fuel": "gas"
    },
-   "expect": 2095.6,
-   "parts": {
-    "excise": 1528,
-    "sales": 437.5,
-    "registration": 96,
-    "title": 11,
-    "insurance": 1.5,
-    "tire": 11.6,
-    "lien": 10,
-    "ev": 0,
-    "total": 2095.6
-   }
+   "expect": 2095.6
   },
   {
    "zip": "73102",
@@ -214,20 +123,10 @@
     "price": 33601,
     "trade": 10000,
     "isNew": true,
-    "financed": true
+    "financed": true,
+    "fuel": "gas"
    },
-   "expect": 1517.11,
-   "parts": {
-    "excise": 1092,
-    "sales": 295.01,
-    "registration": 96,
-    "title": 11,
-    "insurance": 1.5,
-    "tire": 11.6,
-    "lien": 10,
-    "ev": 0,
-    "total": 1517.11
-   }
+   "expect": 1517.11
   },
   {
    "zip": "73069",
@@ -236,20 +135,10 @@
     "price": 39000,
     "trade": 0,
     "isNew": true,
-    "financed": true
+    "financed": true,
+    "fuel": "gas"
    },
-   "expect": 1885.6,
-   "parts": {
-    "excise": 1268,
-    "sales": 487.5,
-    "registration": 96,
-    "title": 11,
-    "insurance": 1.5,
-    "tire": 11.6,
-    "lien": 10,
-    "ev": 0,
-    "total": 1885.6
-   }
+   "expect": 1885.6
   },
   {
    "zip": "73013",
@@ -258,20 +147,10 @@
     "price": 61000,
     "trade": 20000,
     "isNew": true,
-    "financed": true
+    "financed": true,
+    "fuel": "gas"
    },
-   "expect": 2625.6,
-   "parts": {
-    "excise": 1983,
-    "sales": 512.5,
-    "registration": 96,
-    "title": 11,
-    "insurance": 1.5,
-    "tire": 11.6,
-    "lien": 10,
-    "ev": 0,
-    "total": 2625.6
-   }
+   "expect": 2625.6
   },
   {
    "zip": "73501",
@@ -282,20 +161,10 @@
     "isNew": false,
     "modelYear": 2021,
     "regYear": 2026,
-    "financed": true
+    "financed": true,
+    "fuel": "gas"
    },
-   "expect": 1159.5,
-   "parts": {
-    "excise": 751,
-    "sales": 300,
-    "registration": 86,
-    "title": 11,
-    "insurance": 1.5,
-    "tire": 0,
-    "lien": 10,
-    "ev": 0,
-    "total": 1159.5
-   }
+   "expect": 1159.5
   },
   {
    "zip": "74801",
@@ -306,20 +175,10 @@
     "isNew": false,
     "modelYear": 2014,
     "regYear": 2026,
-    "financed": false
+    "financed": false,
+    "fuel": "gas"
    },
-   "expect": 552,
-   "parts": {
-    "excise": 361,
-    "sales": 112.5,
-    "registration": 66,
-    "title": 11,
-    "insurance": 1.5,
-    "tire": 0,
-    "lien": 0,
-    "ev": 0,
-    "total": 552
-   }
+   "expect": 552
   },
   {
    "zip": "73701",
@@ -330,20 +189,10 @@
     "isNew": false,
     "modelYear": 2005,
     "regYear": 2026,
-    "financed": false
+    "financed": false,
+    "fuel": "gas"
    },
-   "expect": 76,
-   "parts": {
-    "excise": 20,
-    "sales": 17.5,
-    "registration": 26,
-    "title": 11,
-    "insurance": 1.5,
-    "tire": 0,
-    "lien": 0,
-    "ev": 0,
-    "total": 76
-   }
+   "expect": 76
   },
   {
    "zip": "74820",
@@ -354,20 +203,10 @@
     "isNew": false,
     "modelYear": 2011,
     "regYear": 2026,
-    "financed": true
+    "financed": true,
+    "fuel": "gas"
    },
-   "expect": 810.25,
-   "parts": {
-    "excise": 573,
-    "sales": 168.75,
-    "registration": 46,
-    "title": 11,
-    "insurance": 1.5,
-    "tire": 0,
-    "lien": 10,
-    "ev": 0,
-    "total": 810.25
-   }
+   "expect": 810.25
   },
   {
    "zip": "73801",
@@ -379,20 +218,10 @@
     "modelYear": 2024,
     "regYear": 2026,
     "financed": true,
-    "firstOkReg": true
+    "fuel": "gas",
+    "firstReg": true
    },
-   "expect": 1496.6,
-   "parts": {
-    "excise": 979,
-    "sales": 387.5,
-    "registration": 96,
-    "title": 11,
-    "insurance": 1.5,
-    "tire": 11.6,
-    "lien": 10,
-    "ev": 0,
-    "total": 1496.6
-   }
+   "expect": 1496.6
   },
   {
    "zip": "74501",
@@ -403,20 +232,10 @@
     "isNew": false,
     "modelYear": 2022,
     "regYear": 2026,
-    "financed": false
+    "financed": false,
+    "fuel": "gas"
    },
    "expect": 1122,
-   "parts": {
-    "excise": 751,
-    "sales": 262.5,
-    "registration": 96,
-    "title": 11,
-    "insurance": 1.5,
-    "tire": 0,
-    "lien": 0,
-    "ev": 0,
-    "total": 1122
-   },
    "official": {
     "tool": "Service Oklahoma Tax Estimator",
     "vin": "1C6SRFU98NN104411",

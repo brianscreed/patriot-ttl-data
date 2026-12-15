@@ -1,0 +1,90 @@
+{
+ "state": "NM",
+ "name": "New Mexico",
+ "verified": "2026-12-15",
+ "method": "nm",
+ "tax": {
+  "rate": 4.0,
+  "base": "price_after_discounts_rebates_minus_trade",
+  "local": false,
+  "notes": "MVET 4% on price paid less trade-in; discounts/rebates at sale and guaranteed manufacturer rebates reduce it."
+ },
+ "fees": {
+  "passenger": {
+   "le2000": [
+    33.75,
+    26.25
+   ],
+   "2001_3000": [
+    48.75,
+    38.75
+   ],
+   "gt3000": [
+    70.0,
+    56.25
+   ]
+  },
+  "truck": [
+   [
+    4000,
+    40,
+    32
+   ],
+   [
+    6000,
+    55,
+    44
+   ],
+   [
+    8000,
+    69,
+    55.2
+   ],
+   [
+    10000,
+    84,
+    67.2
+   ],
+   [
+    12000,
+    99,
+    79.2
+   ],
+   [
+    14000,
+    113,
+    90.4
+   ],
+   [
+    16000,
+    128,
+    102.4
+   ]
+  ],
+  "per_registration": {
+   "admin": 2.0,
+   "mfra": 2.0,
+   "beautification": 0.5,
+   "tire": 1.5
+  },
+  "title": {
+   "transaction": 3.0,
+   "admin": 2.0
+  },
+  "age_break": "first five years vs 6th year and older"
+ },
+ "sources": [
+  {
+   "what": "MVET 4% less trade-in",
+   "url": "https://www.tax.newmexico.gov/businesses/2020/10/22/motor-vehicle-excise-tax/"
+  },
+  {
+   "what": "Price paid reduced by discounts/rebates; excise basics",
+   "url": "https://www.mvd.newmexico.gov/chapter-6-fees-penalties-and-excise-tax/"
+  },
+  {
+   "what": "MVD Master Fees Manual (rev. 8/24/26): registration tables and per-registration fees",
+   "url": "https://www.mvd.newmexico.gov/wp-content/uploads/2020/12/MVD-Fee-Manual-Revised-08_24_26Vehicles1.pdf"
+  }
+ ]
+}

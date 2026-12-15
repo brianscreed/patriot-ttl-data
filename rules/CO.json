@@ -1,0 +1,89 @@
+{
+ "state": "CO",
+ "name": "Colorado",
+ "verified": "2026-12-15",
+ "method": "co",
+ "tax": {
+  "state_rate": 2.9,
+  "local": "zips/CO.json \u2014 state + county + city + RTD/SCFD/other districts at the registration address, motor-vehicle rate type from CDOR SUTS lookup",
+  "base": "price_after_rebates_minus_trade",
+  "notes": "Out-of-state dealer purchase: use taxes paid to the county clerk at registration. SUTS 'Auto Alt Retail' motor-vehicle rates used (e.g., Lone Tree and some counties do not tax vehicles bought outside the jurisdiction)."
+ },
+ "fees": {
+  "sot_value": {
+   "passenger": 0.85,
+   "light_truck": 0.75
+  },
+  "sot_rates": [
+   0.021,
+   0.015,
+   0.012,
+   0.009,
+   0.0045,
+   0.0045,
+   0.0045,
+   0.0045,
+   0.0045
+  ],
+  "base_truck": {
+   "table": [
+    [
+     2000,
+     0
+    ],
+    [
+     3000,
+     10
+    ],
+    [
+     4000,
+     19
+    ],
+    [
+     4500,
+     22
+    ]
+   ],
+   "over": 33,
+   "per100": 2
+  },
+  "road_safety": [
+   12.3,
+   19.3,
+   24.3
+  ],
+  "bridge_safety": [
+   13.0,
+   18.0,
+   23.0
+  ],
+  "fixed": 22.7,
+  "fixed_notes": "Age-of-vehicle $12, clerk hire $4, EMS $2, insurance $0.50, POST $1, MIIDB $0.10, statewide/county emissions $1.20, tabs $1.14, county road & bridge \u2014 calibrated to CDOR myDMV Fee Estimator",
+  "plates": 7.38,
+  "emissions_area": 1.5,
+  "plugin_fee": 63.05,
+  "road_usage": {
+   "ev": 26,
+   "phev": 13
+  },
+  "title": 7.2
+ },
+ "sources": [
+  {
+   "what": "Motor vehicle sales/use tax topics (Jul 2026)",
+   "url": "https://tax.colorado.gov/sites/tax/files/documents/SUTT_Motor_Vehicle_Sales_Jul_2026.pdf"
+  },
+  {
+   "what": "SUTS rate lookup (CDOR)",
+   "url": "https://colorado.atr.avalara.com/"
+  },
+  {
+   "what": "SOT rates, FASTER fees, EV fees, age fee, common registration fees",
+   "url": "https://dmv.colorado.gov/taxes-and-fees"
+  },
+  {
+   "what": "myDMV Fee Estimator (calibration)",
+   "url": "https://mydmv.colorado.gov/?Link=FeeEstimator"
+  }
+ ]
+}

@@ -1,0 +1,91 @@
+{
+ "state": "MO",
+ "name": "Missouri",
+ "verified": "2026-12-15",
+ "method": "mo",
+ "tax": {
+  "state_rate": 4.225,
+  "local": "zips/MO.json \u2014 NON-MISSOURI DEALER rates (Patriot is an out-of-state dealer)",
+  "base": "price_minus_rebate_minus_trade",
+  "notes": "Tax due at titling on net price after rebate and trade-in (12 CSR 10-103.350). Local rate is the DOR chart's NON-MISSOURI DEALER row for the buyer's city or county; where fire/ambulance district variants differ, the base row is used."
+ },
+ "fees": {
+  "title": 8.5,
+  "title_processing": 9.0,
+  "registration_processing": 9.0,
+  "hp_table": [
+   [
+    11,
+    18.25
+   ],
+   [
+    23,
+    21.25
+   ],
+   [
+    35,
+    24.25
+   ],
+   [
+    47,
+    33.25
+   ],
+   [
+    59,
+    39.25
+   ],
+   [
+    71,
+    45.25
+   ],
+   [
+    999,
+    51.25
+   ]
+  ],
+  "taxable_hp": "(bore_in^2 x cylinders)/2.5",
+  "engine_hp_defaults": {
+   "I4_2.0": 17.5,
+   "I4_2.0_hybrid": 17.5,
+   "V6_3.6": 34.3,
+   "I6_3.0": 26.2,
+   "V8_5.7": 49.1,
+   "V8_6.4": 54.0,
+   "I6_6.7_diesel": 40.3
+  },
+  "truck_weight": {
+   "local_6000": 15.75,
+   "local_12000": 18.25,
+   "beyond_6000": 25.75,
+   "beyond_12000": 38.25,
+   "default": "beyond_12000"
+  },
+  "ev_decal": "Special fuel decal (EV/PHEV) bought separately by Jan 31, prorated \u2014 not included"
+ },
+ "sources": [
+  {
+   "what": "State 4.225% + local on price less trade-in; $8.50 title; $9 processing fees",
+   "url": "https://dor.mo.gov/motor-vehicle/titling-registration/buying-vehicle.html"
+  },
+  {
+   "what": "Net purchase price after rebate or trade-in",
+   "url": "https://dor.mo.gov/faq/motor-vehicle/titling-registration.html"
+  },
+  {
+   "what": "Rebate rule",
+   "url": "https://law.cornell.edu/regulations/missouri/12-CSR-10-103-350"
+  },
+  {
+   "what": "Motor Vehicle Sales Tax Rate Chart Oct\u2013Dec 2026 (incl. NON-MISSOURI DEALER rows)",
+   "url": "https://dor.mo.gov/forms/MV%20-%20Local%20Sales%20Tax.pdf"
+  },
+  {
+   "what": "Registration fees by taxable horsepower / truck weight",
+   "url": "https://dor.mo.gov/motor-vehicle/titling-registration/fees.html"
+  },
+  {
+   "what": "Official MV tax calculator (verification)",
+   "url": "https://sa.dor.mo.gov/mv/stc/"
+  }
+ ]
+}

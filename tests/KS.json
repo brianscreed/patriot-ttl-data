@@ -1,0 +1,65 @@
+{
+ "note": "Expected = engine/ttl.js + rules/KS.json + zips/KS.json as of 2026-12-15. Baseline deal: 2027 Compass $33,601 new, no trade (MSRP assumed = price). Ram deal: $52,000 after $3,000 rebate, $15,000 trade, financed, MSRP $58,000.",
+ "cases": [
+  {
+   "zip": "67202",
+   "option": "Wichita",
+   "deal": {
+    "price": 33601,
+    "rebate": 0,
+    "trade": 0,
+    "isNew": true,
+    "modelYear": 2027,
+    "regYear": 2026,
+    "financed": false,
+    "fuel": "gas",
+    "body": "car",
+    "weight": 3700,
+    "gvwr": 4950,
+    "msrp": 33601,
+    "hp": 17.5
+   },
+   "expect": 3142.95
+  },
+  {
+   "zip": "66061",
+   "option": "Olathe",
+   "deal": {
+    "price": 33601,
+    "rebate": 0,
+    "trade": 0,
+    "isNew": true,
+    "modelYear": 2027,
+    "regYear": 2026,
+    "financed": false,
+    "fuel": "gas",
+    "body": "car",
+    "weight": 3700,
+    "gvwr": 4950,
+    "msrp": 33601,
+    "hp": 17.5
+   },
+   "expect": 3762.11
+  },
+  {
+   "zip": "66044",
+   "option": "Lawrence",
+   "deal": {
+    "price": 52000,
+    "rebate": 3000,
+    "trade": 15000,
+    "isNew": true,
+    "modelYear": 2027,
+    "regYear": 2026,
+    "financed": true,
+    "fuel": "gas",
+    "body": "truck",
+    "weight": 5300,
+    "gvwr": 7100,
+    "msrp": 58000,
+    "hp": 49.1
+   },
+   "expect": 4555.2
+  }
+ ]
+}

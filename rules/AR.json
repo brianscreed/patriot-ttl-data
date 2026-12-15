@@ -1,0 +1,56 @@
+{
+ "state": "AR",
+ "name": "Arkansas",
+ "verified": "2026-12-15",
+ "method": "ar",
+ "tax": {
+  "state_rate": 6.5,
+  "texarkana_state_rate": 7.0,
+  "base": "price_including_rebates_minus_trade",
+  "used_tiers": {
+   "under": 4000,
+   "reduced_below": 10000,
+   "reduced_rate": 3.5
+  },
+  "local": "zips/AR.json (city + county of residence); each local tax capped at $25 per 1% = first $2,500",
+  "local_cap_base": 2500,
+  "notes": "Tax on total delivered price including rebates, less trade-in. New vehicles 6.5%. Used: <$4,000 no state tax; $4,000\u2013$9,999 3.5%."
+ },
+ "fees": {
+  "registration": {
+   "car_le3000": 17,
+   "car_3001_4500": 25,
+   "car_gt4500": 30,
+   "truck_half_3qtr_1ton": 21
+  },
+  "decal": 2.5,
+  "postage": 0.5,
+  "title": 10,
+  "lien": 0.5,
+  "ev": 200,
+  "phev": 100,
+  "hybrid": 50
+ },
+ "sources": [
+  {
+   "what": "6.5% (7% Texarkana), tax base incl. rebates, trade-in credit, local $25 per 1%",
+   "url": "https://dfa.arkansas.gov/office/vehicle-tag-renewal"
+  },
+  {
+   "what": "Local caps apply to motor vehicles",
+   "url": "https://www.dfa.arkansas.gov/office/taxes/excise-tax-administration/sales-use-tax/sales-and-use-tax-faqs/"
+  },
+  {
+   "what": "Registration fee schedule",
+   "url": "https://dfa.arkansas.gov/wp-content/uploads/schedule_fee1-1.pdf"
+  },
+  {
+   "what": "SST rate & boundary files (local rates)",
+   "url": "https://www.streamlinedsalestax.org/Shared-Pages/rate-and-boundary-files"
+  },
+  {
+   "what": "EV/PHEV/hybrid fees (A.C.A. 27-14-614)",
+   "url": "https://afdc.energy.gov/laws/12182"
+  }
+ ]
+}

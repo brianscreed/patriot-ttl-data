@@ -1,0 +1,26 @@
+# Shared helpers for building zips/<ST>.json from official source extracts (see build/README in CHANGELOG)
+import json, os
+RAW = os.environ.get('RAW', '/home/claude/raw')
+def census(state_fips):
+    """ZCTA->county and ZCTA->place overlaps (Census 2020 relationship files)."""
+    t = open(f'{RAW}/census_g2.txt').read() if os.path.exists(f'{RAW}/census_g2.txt') else ''
+    c, p = t.split('\n#P\n')
+    cz, pz, cname, pname = {}, {}, {}, {}
+    for l in c.split('\n')[1:]:
+        z, g, n, za, part = l.split('|')
+        if not g.startswith(state_fips): continue
+        cname[g[2:]] = n
+        cz.setdefault(z, []).append((g[2:], int(part) / max(1, int(za))))
+    for l in p.split('\n'):
+        if not l or '|' not in l: continue
+        z, g, n, cls, za, part = l.split('|')
+        if not g.startswith(state_fips): continue
+        pname[g[2:]] = (n, cls)
+        pz.setdefault(z, []).append((g[2:], int(part) / max(1, int(za))))
+    return cz, pz, cname, pname
+def clean_place(n):
+    for s in (' city and borough', ' city', ' town', ' village', ' CDP', ' borough'):
+        if n.endswith(s): return n[:-len(s)]
+    return n
+def dump(path, obj):
+    with open(path, 'w') as f: json.dump(obj, f, separators=(',', ':'), sort_keys=True)
