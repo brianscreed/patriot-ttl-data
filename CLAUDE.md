@@ -6,7 +6,8 @@ Estimated tax, title & registration (TT&L) data for the **Build My Deal** tool o
 As close to perfect as possible for nearly every US ZIP code (48 states + DC; Patriot sells everywhere), shown instantly on the site, with no per-lookup cost, rechecked monthly.
 
 ## How it fits together
-- Live tax logic: Motive analytics tag **11399 "PATRIOT BUILD MY DEAL"** (functions `taxes()`, `tax50()`, `taxAR()`, `okReg()`, tables `ST50`/`KS`/`MO`). Snapshot in `reference/`. Pull the live tag before editing; edit only the tax module. Brian approves before anything goes live. Never touch tag 11394 or any other tag.
+- Live on three stores: Tulsa tag 11399 (dealer 141), Pryor tag 11440 (dealer 144), McAlester tag 11441 (dealer 89); each loads its `site/` script from jsDelivr, and all read `version.json` for the data commit.
+- Original live tax logic: Motive analytics tag **11399 "PATRIOT BUILD MY DEAL"** (functions `taxes()`, `tax50()`, `taxAR()`, `okReg()`, tables `ST50`/`KS`/`MO`). Snapshot in `reference/`. Pull the live tag before editing; edit only the tax module. Brian approves before anything goes live. Never touch tag 11394 or any other tag.
 - Shopper ZIP -> city/state comes from api.zippopotam.us in `geo()`.
 - Data is served from this public repo through jsDelivr (`https://cdn.jsdelivr.net/gh/brianscreed/patriot-ttl-data@<tag>/...`). Load only the shopper's state, on demand, so vehicle pages stay fast. Use version tags so jsDelivr caching is predictable.
 

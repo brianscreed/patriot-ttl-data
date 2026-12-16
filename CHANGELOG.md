@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-15 — LIVE at Pryor and McAlester
+- Pryor tag 11440 (dealer 144) now loads `site/tag11440-pryor.js` and McAlester tag 11441 (dealer 89) loads `site/tag11441-mcalester.js`, both from jsDelivr @20405e1. They are the same TT&L change as Tulsa applied to each store's own 12/14 tag (store location, phone, shipping rules kept). Motive change set 4768584.
+- All three stores read the same `version.json`, so monthly data updates reach all three.
+- Rollback: point each tag at `reference/tag11440-pryor-live-2026-12-15.js` / `reference/tag11441-mcalester-live-2026-12-15.js` at the same commit.
+- Checked live: Pryor 74361 $1,422 on a $28,716 2026 Compass; McAlester 74501 $1,645 on a $33,672 2027 Compass; out-the-door updates; no console errors from the tags.
+
 ## 2026-12-15 — LIVE on gopatriottulsa.com
 - Motive tag 11399 now loads `site/tag11399-proposed.js` from jsDelivr @694fd919 (approved by Brian). Only tag 11399 changed (Motive change set 4768480).
 - Rollback: set tag 11399 script_src to `https://cdn.jsdelivr.net/gh/brianscreed/patriot-ttl-data@cb31a3e7f254942bb2b21072f048377a3df3d00c/reference/tag11399-live-2026-12-15.js` (the exact 12/14 tag).
