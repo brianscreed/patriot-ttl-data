@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-15 — LIVE on gopatriottulsa.com
+- Motive tag 11399 now loads `site/tag11399-proposed.js` from jsDelivr @694fd919 (approved by Brian). Only tag 11399 changed (Motive change set 4768480).
+- Rollback: set tag 11399 script_src to `https://cdn.jsdelivr.net/gh/brianscreed/patriot-ttl-data@cb31a3e7f254942bb2b21072f048377a3df3d00c/reference/tag11399-live-2026-12-15.js` (the exact 12/14 tag).
+- Checked live: VDP TT&L, Which City?, out-the-door, payments, SRP cards. No console errors from the tag.
+
 ## 2026-12-15 — Salt Lake City, all Arizona cities, small towns in big ZIPs
 - UT: vehicles are exempt from the resort community tax and Salt Lake City's capital city revitalization tax. Those places now use the Tax Commission "Resort Exempt" rate. SLC: 8.45% -> 7.45%, which matches the Utah MVP Fee Estimator ($2,503.26 tax).
 - AZ: every city re-read from the ADOR TPT rate table effective 12/1/2026 (use-tax codes 029 plus single-item 159/299/339/359/368/369/389/469/729/929).
