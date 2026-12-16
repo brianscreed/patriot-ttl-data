@@ -23,5 +23,16 @@ def clean_place(n):
     for s in (' city and borough', ' city', ' town', ' village', ' CDP', ' borough'):
         if n.endswith(s): return n[:-len(s)]
     return n
+def city_first(obj):
+    # 12/16/2026 (Brian): a ZIP's city options always come before "Outside City Limits", so the default (first) choice is the city.
+    z = obj.get('zips') if isinstance(obj, dict) else None
+    if isinstance(z, dict):
+        for k, os in z.items():
+            if isinstance(os, list) and len(os) > 1:
+                z[k] = [o for o in os if not str(o.get('n', '')).startswith('Outside City Limits')] + [o for o in os if str(o.get('n', '')).startswith('Outside City Limits')]
+    return obj
+
+
 def dump(path, obj):
+    obj = city_first(obj)
     with open(path, 'w') as f: json.dump(obj, f, separators=(',', ':'), sort_keys=True)

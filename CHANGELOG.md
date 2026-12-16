@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-16 — Kansas property tax age; city listed first
+- KS: vehicle property tax now uses KDOR's age (decal year - model year - 1). Checked against the KDOR Vehicle Property Tax Check on a used 2023 Compass Latitude (full 2026 year): Sedgwick $380.15 vs KDOR $379.02, Johnson $350.24 vs $345.16, Shawnee $487.90 vs $479.63 (was $47-$65 low). New and current-year units unchanged. Added 3 test cases.
+- All states: in every ZIP with more than one tax area, city choices now come before "Outside City Limits", so the default is the city (e.g. Topeka 66603 was defaulting to outside city limits: $3,467 vs $3,980). 1,867 ZIPs reordered; build/common.py dump() enforces it.
+- Official calculator comparison (12/16): OK, MO, AR, NE match to the cent; CO tax and ownership tax match; TX and LA match the fee schedules and rates.
+
 ## 2026-12-15 — LIVE at Pryor and McAlester
 - Pryor tag 11440 (dealer 144) now loads `site/tag11440-pryor.js` and McAlester tag 11441 (dealer 89) loads `site/tag11441-mcalester.js`, both from jsDelivr @20405e1. They are the same TT&L change as Tulsa applied to each store's own 12/14 tag (store location, phone, shipping rules kept). Motive change set 4768584.
 - All three stores read the same `version.json`, so monthly data updates reach all three.

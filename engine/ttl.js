@@ -44,7 +44,8 @@
       var v = d.msrp * 0.85, mid;
       if (v > 22000) mid = 2000 * (Math.ceil((v - 22000) / 2000) + 20) - 19000;
       else mid = (P.classes.filter(function (c) { return v <= c[2]; })[0] || P.classes[P.classes.length - 1])[1];
-      var age = Math.max(0, yr(d) - d.modelYear);
+      // KDOR Vehicle Property Tax Check (12/16/2026): a model year one behind the decal year is still age 0 (2023 model in 2026 = 2 years of depreciation).
+      var age = Math.max(0, yr(d) - d.modelYear - 1);
       var levy = o && P.levy[o.c] != null ? P.levy[o.c] : 0.12;
       x.property = r2(Math.max(P.minimum, mid * Math.pow(1 - P.depr_per_year, age) * P.assessment * levy) * mo);
     }

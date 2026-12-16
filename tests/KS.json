@@ -60,6 +60,69 @@
     "hp": 49.1
    },
    "expect": 4555.2
+  },
+  {
+   "zip": "67202",
+   "option": "Wichita",
+   "deal": {
+    "price": 30000,
+    "rebate": 0,
+    "trade": 0,
+    "isNew": false,
+    "modelYear": 2023,
+    "regYear": 2026,
+    "financed": false,
+    "fuel": "gas",
+    "body": "car",
+    "weight": 3650,
+    "gvwr": 4950,
+    "msrp": 32295,
+    "hp": 17.5
+   },
+   "expect": 2687.9,
+   "source": "Used 2023 Compass Latitude 4WD (MSRP 32,295). Property tax vs KDOR Vehicle Property Tax Check 12/16/2026 full 2026 year: KDOR $379.02, engine $380.15."
+  },
+  {
+   "zip": "66061",
+   "option": "Olathe",
+   "deal": {
+    "price": 30000,
+    "rebate": 0,
+    "trade": 0,
+    "isNew": false,
+    "modelYear": 2023,
+    "regYear": 2026,
+    "financed": false,
+    "fuel": "gas",
+    "body": "car",
+    "weight": 3650,
+    "gvwr": 4950,
+    "msrp": 32295,
+    "hp": 17.5
+   },
+   "expect": 3250.49,
+   "source": "Used 2023 Compass Latitude 4WD (MSRP 32,295). Property tax vs KDOR Vehicle Property Tax Check 12/16/2026 full 2026 year: KDOR $345.16, engine $350.24."
+  },
+  {
+   "zip": "66603",
+   "option": "Topeka",
+   "deal": {
+    "price": 30000,
+    "rebate": 0,
+    "trade": 0,
+    "isNew": false,
+    "modelYear": 2023,
+    "regYear": 2026,
+    "financed": false,
+    "fuel": "gas",
+    "body": "car",
+    "weight": 3650,
+    "gvwr": 4950,
+    "msrp": 32295,
+    "hp": 17.5
+   },
+   "expect": 3350.65,
+   "source": "Used 2023 Compass Latitude 4WD (MSRP 32,295). Property tax vs KDOR Vehicle Property Tax Check 12/16/2026 full 2026 year: KDOR $479.63, engine $487.9."
   }
  ]
 }
