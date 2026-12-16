@@ -9,3 +9,4 @@ States built: OK, TX, KS, MO, AR, CO, NM (groups 1-2); LA, MS, TN, KY, IL, IA, N
 - `version.json` (read from `@main`, jsDelivr caches it up to 12 hours) names the commit SHA the site loads data from. Files under `@<sha>` are cached as immutable.
 - To release: commit data, run `node tests/run.js`, then update `version.json` with the new SHA. (Git tags can't be pushed from the build environment, so releases are pinned by commit SHA.)
 - v1.0.0 = 4184394 (2026-12-15).
+- v1.0.1 = 25f5918 (2026-12-16): KS property tax age, city-first options.
