@@ -65,7 +65,7 @@
       '<div class="r2"><div><label>Cell phone</label><input class="p" type="tel" inputmode="tel" autocomplete="tel"></div><div><label>ZIP code</label><input class="z" inputmode="numeric" maxlength="5" autocomplete="postal-code"></div></div>'+
       '<label>Email</label><input class="e" type="email" autocomplete="email">'+
       '<div class="er"></div><button class="go">Customize My Experience</button>'+
-      '<div class="rp">A real person, not a bot, if you ever want help. No spam.</div>'+
+      '<div class="rp">No spam. We won\u2019t sell your info. You\u2019ll deal with a real person working right here in Tulsa, OK.</div>'+
       '<div class="ft">By tapping Customize My Experience, I agree to the <a href="/privacy-policy" target="_blank">Privacy Policy</a> and that Patriot Auto Group, and Patriot Auto Group dealers and/or their vendors may use the number provided to make telemarketing calls or texts via automated technology. Carrier charges may apply.</div>',
     function(sh,close){
       var c=getC()||{};['f','l','p','z','e'].forEach(function(k){var i=sh.querySelector('.'+k);if(i&&c[k])i.value=c[k];});
