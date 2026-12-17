@@ -178,17 +178,19 @@
   },true);
 
   /* ---------- once shipping is in the price box, the separate Estimate Shipping button goes away ---------- */
-  function shipDone(){
-    var f=[].slice.call(document.querySelectorAll('.ptrBD-fn[data-k="ship"]')).filter(function(x){return x.offsetParent!==null;})[0];
-    if(f)return !/figure now/i.test(f.textContent);
-    try{var v=sessionStorage.getItem('ptrGateV'),d=JSON.parse((v?sessionStorage.getItem('ptrBMDv'):localStorage.getItem('ptrBMD'))||'{}')||{};return !!(d.ship&&(d.slat!=null||d.lat!=null));}catch(e){return false;}
-  }
+  function bmd(){try{var v=sessionStorage.getItem('ptrGateV');return JSON.parse((v?sessionStorage.getItem('ptrBMDv'):localStorage.getItem('ptrBMD'))||'{}')||{};}catch(e){return {};}}
+  function boxDone(k){var f=[].slice.call(document.querySelectorAll('.ptrBD-fn[data-k="'+k+'"]')).filter(function(x){return x.offsetParent!==null;})[0];return f?!/figure now/i.test(f.textContent):null;}
+  function shipDone(){var b=boxDone('ship');if(b!==null)return b;var d=bmd();return !!(d.ship&&(d.slat!=null||d.lat!=null));}
+  function tradeDone(){var b=boxDone('trade');if(b!==null)return b;return !!bmd().trade;}
+  function pqDone(){try{return !!JSON.parse(localStorage.getItem('ptrPQ')||'null');}catch(e){return false;}}
+  /* once something is already in the price box (or done), the matching button lower on the page goes away */
   function shipBtn(){
-    var done=shipDone();
+    var vdp=location.pathname.indexOf('/inventory/')===0;
+    var R=[[/estimate shipping/i,shipDone()],[/value (your )?trade/i,vdp&&tradeDone()],[/get pre-?(qualified|approved)/i,vdp&&pqDone()]];
     [].slice.call(document.querySelectorAll('a,button')).forEach(function(b){
-      if(b.closest('.ptrQ-ov,.ptrQ-md,#ptrBD-sh,.ptrCX-ov'))return;
-      if(!/estimate shipping/i.test(b.textContent||''))return;
-      if(done)b.classList.add('ptrCX-hide');else b.classList.remove('ptrCX-hide');
+      if(b.closest('header,nav,footer,[role=menu],.ptrQ-ov,.ptrQ-md,#ptrBD-sh,#ptrBD-tov,.ptrCX-ov'))return;
+      var t=b.textContent||'';
+      for(var i=0;i<R.length;i++){if(R[i][0].test(t)){if(R[i][1])b.classList.add('ptrCX-hide');else b.classList.remove('ptrCX-hide');return;}}
     });
   }
 
