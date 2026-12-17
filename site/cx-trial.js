@@ -176,11 +176,26 @@
       if(!t)return;GATE.pass=1;try{t.click();}finally{GATE.pass=0;}},350);},GATE[k]);
   },true);
 
+  /* ---------- once shipping is in the price box, the separate Estimate Shipping button goes away ---------- */
+  function shipDone(){
+    var f=[].slice.call(document.querySelectorAll('.ptrBD-fn[data-k="ship"]')).filter(function(x){return x.offsetParent!==null;})[0];
+    if(f)return !/figure now/i.test(f.textContent);
+    try{var v=sessionStorage.getItem('ptrGateV'),d=JSON.parse((v?sessionStorage.getItem('ptrBMDv'):localStorage.getItem('ptrBMD'))||'{}')||{};return !!(d.ship&&(d.slat!=null||d.lat!=null));}catch(e){return false;}
+  }
+  function shipBtn(){
+    var done=shipDone();
+    [].slice.call(document.querySelectorAll('a,button')).forEach(function(b){
+      if(b.closest('.ptrQ-ov,.ptrQ-md,#ptrBD-sh,.ptrCX-ov'))return;
+      if(!/estimate shipping/i.test(b.textContent||''))return;
+      if(done)b.classList.add('ptrCX-hide');else b.classList.remove('ptrCX-hide');
+    });
+  }
+
   /* ---------- run ---------- */
   var busy=0;
   function tick(){if(busy)return;busy=1;try{
     [].slice.call(document.querySelectorAll('form')).forEach(fixForm);
-    personalize(false);chip();
+    personalize(false);chip();shipBtn();
   }finally{busy=0;}}
   var mo=new MutationObserver(function(){clearTimeout(tick.t);tick.t=setTimeout(tick,250);});
   function start(){mo.observe(document.body,{childList:true,subtree:true});tick();}
