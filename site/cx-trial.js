@@ -169,10 +169,12 @@
             ship:{title:'Customize Your Shipping Quote',btn:'Show My Shipping Quote',src:'CUSTOMIZE SHIPPING'}};
   window.addEventListener('click',function(e){
     if(getC()||!e.target.closest)return;
-    var b=e.target.closest('.ptrBD-fn[data-k="tax"],.ptrBD-fn[data-k="ship"],[data-g="tax"],[data-g="ship"]');if(!b||b.__ptrCXpass)return;
+    if(GATE.pass)return;var b=e.target.closest('.ptrBD-fn[data-k="tax"],.ptrBD-fn[data-k="ship"],[data-g="tax"],[data-g="ship"]');if(!b)return;
     var k=b.getAttribute('data-k')||b.getAttribute('data-g');if(!GATE[k])return;
     e.preventDefault();e.stopImmediatePropagation();
-    cxForm(function(){b.__ptrCXpass=1;b.click();b.__ptrCXpass=0;},GATE[k]);
+    var attr=b.hasAttribute('data-g')?'data-g':'data-k',sel=(attr==='data-k'?'.ptrBD-fn':'')+'['+attr+'="'+k+'"]';
+    cxForm(function(){setTimeout(function(){var t=[].slice.call(document.querySelectorAll(sel)).filter(function(x){return x.offsetParent!==null;})[0]||(b.isConnected?b:null);
+      if(!t)return;GATE.pass=1;try{t.click();}finally{GATE.pass=0;}},350);},GATE[k]);
   },true);
 
   /* ---------- run ---------- */
