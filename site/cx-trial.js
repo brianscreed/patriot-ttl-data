@@ -73,7 +73,7 @@
         var v=function(k){return sh.querySelector('.'+k).value.trim();},f=v('f'),l=v('l'),p=v('p').replace(/\D/g,'').slice(-10),z=v('z').replace(/\D/g,''),e=v('e'),er=sh.querySelector('.er'),m='';
         if(!f||!l)m='Enter your first and last name.';else if(p.length!==10)m='Enter a 10-digit cell phone number.';else if(z.length!==5)m='Enter a 5-digit ZIP code.';else if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e))m='Enter your email.';
         if(m){er.textContent=m;er.style.display='block';return;}
-        setC({f:f,l:l,p:p,e:e,z:z});ga('ptr_cx_save',{page:location.pathname});sendCX();close();personalize(true);if(after)after();
+        setC({f:f,l:l,p:p,e:e,z:z});ga('ptr_cx_save',{page:location.pathname});sendCX();close();[].slice.call(document.querySelectorAll('.ptrCX-chip')).forEach(function(x){x.remove();});personalize(true);if(after)after();
       };
     });
   }
@@ -111,7 +111,7 @@
     who.innerHTML='Sending as <b>'+esc(cap(c.f)+' '+cap(c.l))+'</b> \u00b7 '+esc(masked(c.p))+'<a>Not you?</a>';
     who.querySelector('a').onclick=function(e){e.preventDefault();clearC();location.reload();};
     fm.insertBefore(who,fm.firstChild);
-    [].slice.call(fm.querySelectorAll('h1,h2,h3,h4,h5,h6,p,div,span')).forEach(function(el){if(el.children.length===0&&/^how should we reach you\??$/i.test(el.textContent.trim()))el.classList.add('ptrCX-hide');});
+    [].slice.call(fm.querySelectorAll('*')).forEach(function(el){if(/^how should we reach you\??$/i.test(el.textContent.trim())&&![].some.call(el.children,function(k){return /how should we reach you/i.test(k.textContent);}))el.classList.add('ptrCX-hide');});
     var dlg=fm,h=null;for(var up=0;up<8&&dlg&&!h;up++){dlg=dlg.parentElement;h=dlg&&dlg.querySelector('h1,h2,h3,h4');}
     if(h&&!h.__ptrCX){h.__ptrCX=1;var t=h.textContent.trim();if(t&&t.indexOf(cap(c.f))<0)h.textContent=cap(c.f)+', '+t.charAt(0).toLowerCase()+t.slice(1);}
     ga('ptr_cx_prefill',{page:location.pathname});
@@ -130,7 +130,9 @@
     [/^get pre-?(qualified|approved)$/i,function(n){return n+', Get Pre-Qualified';}],
     [/^personalize my payment/i,function(n){return n+', Personalize Your Payment \u25B8';}],
     [/^show my payments/i,function(n){return n+'\u2019s Payments \u25B8';}],
-    [/^estimat\w* shipping to your home$/i,function(n){return n+', Estimate Shipping To Your Home';}]
+    [/^estimat\w* shipping to your home$/i,function(n){return n+', Estimate Shipping To Your Home';}],
+    [/^personalize\s*\u25B8?$/i,function(n){return n+', Personalize \u25B8';}],
+    [/^shop by payment$/i,function(n){return n+', Shop By Payment';}]
   ];
   function personalize(force){
     var n=nm();if(!n)return;
