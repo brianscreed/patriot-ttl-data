@@ -136,10 +136,11 @@
     [/^personalize\s*\u25B8?$/i,function(n){return n+', Personalize \u25B8';}],
     [/^shop by payment$/i,function(n){return n+', Shop By Payment';}]
   ];
+  var QUICK=/make an offer|value (your )?trade|availability|pre-?(qualified|approved)|personalize|show my payments|estimat\w* shipping|shop by payment/i;
   function personalize(force){
     var n=nm();if(!n)return;
     [].slice.call(document.querySelectorAll('a,button,[role=button]')).forEach(function(b){
-      if(b.closest('.ptrCX-ov'))return;
+      if(b.closest('.ptrCX-ov'))return;var bt=b.textContent;if(!bt||bt.length>80||!QUICK.test(bt)||bt.indexOf(n)>=0&&!/^\s*(make an offer|value|check|confirm|get pre|personalize|show my|estimat|shop by)/i.test(bt))return;
       var tw=document.createTreeWalker(b,NodeFilter.SHOW_TEXT,null),tn,list=[];while((tn=tw.nextNode()))list.push(tn);
       list.forEach(function(x){var t=x.textContent.trim();if(!t||t.indexOf(n)>=0)return;for(var i=0;i<MAP.length;i++){if(MAP[i][0].test(t)){x.textContent=MAP[i][1](n);break;}}});
     });
@@ -187,9 +188,10 @@
   function shipBtn(){
     var vdp=location.pathname.indexOf('/inventory/')===0;
     var R=[[/estimate shipping/i,shipDone()],[/value (your )?trade/i,vdp&&tradeDone()],[/get pre-?(qualified|approved)/i,vdp&&pqDone()]];
+    if(!/^\/(inventory|cars)\b/.test(location.pathname))return;
     [].slice.call(document.querySelectorAll('a,button')).forEach(function(b){
+      var t=b.textContent||'';if(t.length>80||!/estimate shipping|value (your )?trade|pre-?(qualified|approved)/i.test(t))return;
       if(b.closest('header,nav,footer,[role=menu],.ptrQ-ov,.ptrQ-md,#ptrBD-sh,#ptrBD-tov,.ptrCX-ov'))return;
-      var t=b.textContent||'';
       for(var i=0;i<R.length;i++){if(R[i][0].test(t)){if(R[i][1])b.classList.add('ptrCX-hide');else b.classList.remove('ptrCX-hide');return;}}
     });
   }
@@ -230,7 +232,7 @@
     [].slice.call(document.querySelectorAll('form')).forEach(fixForm);
     personalize(false);chip();shipBtn();
   }finally{busy=0;}}
-  var mo=new MutationObserver(function(){clearTimeout(tick.t);tick.t=setTimeout(tick,250);});
+  var mo=new MutationObserver(function(){clearTimeout(tick.t);tick.t=setTimeout(tick,500);});
   function start(){mo.observe(document.body,{childList:true,subtree:true});tick();}
   if(document.body)start();else document.addEventListener('DOMContentLoaded',start);
   window.ptrCX={open:cxForm,clear:function(){clearC();location.reload();},who:getC};
