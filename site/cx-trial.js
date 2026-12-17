@@ -61,7 +61,7 @@
     o=o||{};var T=o.title||'Customize Your Experience',B=o.btn||'Customize My Experience',SRC=o.src||'CUSTOMIZE MY EXPERIENCE';
     ga('ptr_cx_open',{page:location.pathname});
     sheet('<button class="ptrCX-x" aria-label="Close">×</button><h3>'+T+'</h3>'+
-      '<p class="s">Tell us who you are and we\u2019ll set the whole site up for you: your payments, your taxes, your delivery, your name on it. You\u2019ll only do this once. No spam. We won\u2019t sell your info. You\u2019ll only deal with a real person working right here in Oklahoma.</p>'+
+      '<p class="s">'+(o.intro||'Tell us who you are and we\u2019ll set the whole site up for you: your payments, your taxes, your delivery, your name on it. You\u2019ll only do this once. No spam. We won\u2019t sell your info. You\u2019ll only deal with a real person working right here in Oklahoma.')+'</p>'+
       '<div class="r2"><div><label>First name</label><input class="f" autocomplete="given-name"></div><div><label>Last name</label><input class="l" autocomplete="family-name"></div></div>'+
       '<div class="r2"><div><label>Cell phone</label><input class="p" type="tel" inputmode="tel" autocomplete="tel"></div><div><label>ZIP code</label><input class="z" inputmode="numeric" maxlength="5" autocomplete="postal-code"></div></div>'+
       '<label>Email</label><input class="e" type="email" autocomplete="email">'+
@@ -165,8 +165,8 @@
   }
 
   /* ---------- Build My Deal TT&L and Shipping: ask once, in the Customize look, then open what they tapped ---------- */
-  var GATE={tax:{title:'Customize Your Tag, Tax, and License',btn:'Show My Tag, Tax, and License',src:'CUSTOMIZE TT&L'},
-            ship:{title:'Customize Your Shipping Quote',btn:'Show My Shipping Quote',src:'CUSTOMIZE SHIPPING'}};
+  var GATE={tax:{title:'Customize Your Tag, Tax, and License',btn:'Show My Tag, Tax, and License',src:'CUSTOMIZE TT&L',intro:'You\u2019re one click away from customizing your TT&amp;L across every vehicle on our website. We won\u2019t sell your info. No spam. No games. No gimmicks.'},
+            ship:{title:'Customize Your Shipping Quote',btn:'Show My Shipping Quote',src:'CUSTOMIZE SHIPPING',intro:'You\u2019re one click away from customizing your shipping quote for every vehicle on our website. We won\u2019t sell your info. No spam. No games. No gimmicks.'}};
   window.addEventListener('click',function(e){
     if(getC()||!e.target.closest)return;
     if(GATE.pass)return;var b=e.target.closest('.ptrBD-fn[data-k="tax"],.ptrBD-fn[data-k="ship"],[data-g="tax"],[data-g="ship"]');if(!b)return;
