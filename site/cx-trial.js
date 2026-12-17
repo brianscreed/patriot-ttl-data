@@ -164,8 +164,8 @@
   }
 
   /* ---------- Build My Deal TT&L and Shipping: ask once, in the Customize look, then open what they tapped ---------- */
-  var GATE={tax:{title:'Customize Your Tag, Tax, and License',btn:'Show My Tag, Tax, and License',src:'CUSTOMIZE TT&L',intro:'You\u2019re one click away from customizing your TT&amp;L across every vehicle on our website. We won\u2019t sell your info. No spam. No games. No gimmicks.'},
-            ship:{title:'Customize Your Shipping Quote',btn:'Show My Shipping Quote',src:'CUSTOMIZE SHIPPING',intro:'You\u2019re one click away from customizing your shipping quote for every vehicle on our website. We won\u2019t sell your info. No spam. No games. No gimmicks.'}};
+  var GATE={tax:{title:'Customize Your Tag, Tax, and License',btn:'Show My Tag, Tax, and License',src:'CUSTOMIZE TT&L',intro:'You\u2019re one click away from customizing your TT&amp;L across every vehicle on our website.<br>You only have to do this once. We won\u2019t sell your info.<br><b>No spam. No games. No gimmicks.</b>'},
+            ship:{title:'Customize Your Shipping Quote',btn:'Show My Shipping Quote',src:'CUSTOMIZE SHIPPING',intro:'You\u2019re one click away from customizing your shipping quote for every vehicle on our website.<br>You only have to do this once. We won\u2019t sell your info.<br><b>No spam. No games. No gimmicks.</b>'}};
   window.addEventListener('click',function(e){
     if(getC()||!e.target.closest)return;
     if(GATE.pass)return;var b=e.target.closest('.ptrBD-fn[data-k="tax"],.ptrBD-fn[data-k="ship"],[data-g="tax"],[data-g="ship"]');if(!b)return;
