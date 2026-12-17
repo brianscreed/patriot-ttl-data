@@ -57,32 +57,33 @@
     var x=sh.querySelector('.ptrCX-x');if(x)x.onclick=close;
     bind(sh,close);var f=sh.querySelector('input');if(f&&window.innerWidth>767)f.focus();
   }
-  function cxForm(after){
+  function cxForm(after,o){
+    o=o||{};var T=o.title||'Customize Your Experience',B=o.btn||'Customize My Experience',SRC=o.src||'CUSTOMIZE MY EXPERIENCE';
     ga('ptr_cx_open',{page:location.pathname});
-    sheet('<button class="ptrCX-x" aria-label="Close">×</button><h3>Customize Your Experience</h3>'+
+    sheet('<button class="ptrCX-x" aria-label="Close">×</button><h3>'+T+'</h3>'+
       '<p class="s">Tell us who you are and we\u2019ll set the whole site up for you: your payments, your taxes, your delivery, your name on it. You\u2019ll only do this once. No spam. We won\u2019t sell your info. You\u2019ll only deal with a real person working right here in Oklahoma.</p>'+
       '<div class="r2"><div><label>First name</label><input class="f" autocomplete="given-name"></div><div><label>Last name</label><input class="l" autocomplete="family-name"></div></div>'+
       '<div class="r2"><div><label>Cell phone</label><input class="p" type="tel" inputmode="tel" autocomplete="tel"></div><div><label>ZIP code</label><input class="z" inputmode="numeric" maxlength="5" autocomplete="postal-code"></div></div>'+
       '<label>Email</label><input class="e" type="email" autocomplete="email">'+
-      '<div class="er"></div><button class="go">Customize My Experience</button>'+
+      '<div class="er"></div><button class="go">'+B+'</button>'+
       '<div class="rp">A real person answers every request.<br>Not a bot, not AI.<br>Someone on our team will get back to you personally.</div>'+
       
-      '<div class="ft">By tapping Customize My Experience, I agree to the <a href="/privacy-policy" target="_blank">Privacy Policy</a> and that Patriot Auto Group, and Patriot Auto Group dealers and/or their vendors may use the number provided to make telemarketing calls or texts via automated technology. Carrier charges may apply.</div>',
+      '<div class="ft">By tapping '+B+', I agree to the <a href="/privacy-policy" target="_blank">Privacy Policy</a> and that Patriot Auto Group, and Patriot Auto Group dealers and/or their vendors may use the number provided to make telemarketing calls or texts via automated technology. Carrier charges may apply.</div>',
     function(sh,close){
       var c=getC()||{};['f','l','p','z','e'].forEach(function(k){var i=sh.querySelector('.'+k);if(i&&c[k])i.value=c[k];});
       sh.querySelector('.go').onclick=function(){
         var v=function(k){return sh.querySelector('.'+k).value.trim();},f=v('f'),l=v('l'),p=v('p').replace(/\D/g,'').slice(-10),z=v('z').replace(/\D/g,''),e=v('e'),er=sh.querySelector('.er'),m='';
         if(!f||!l)m='Enter your first and last name.';else if(p.length!==10)m='Enter a 10-digit cell phone number.';else if(z.length!==5)m='Enter a 5-digit ZIP code.';else if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e))m='Enter your email.';
         if(m){er.textContent=m;er.style.display='block';return;}
-        setC({f:f,l:l,p:p,e:e,z:z});ga('ptr_cx_save',{page:location.pathname});sendCX();close();[].slice.call(document.querySelectorAll('.ptrCX-chip')).forEach(function(x){x.remove();});personalize(true);if(after)after();
+        setC({f:f,l:l,p:p,e:e,z:z});ga('ptr_cx_save',{page:location.pathname,src:SRC});sendCX(SRC);close();[].slice.call(document.querySelectorAll('.ptrCX-chip')).forEach(function(x){x.remove();});personalize(true);if(after)after();
       };
     });
   }
   /* sends the one lead through the same hidden Motive form Build My Deal uses */
-  function sendCX(){
+  function sendCX(src){
     var c=getC();if(!c)return;try{if(c.f==='Test Brian'&&c.l==='Test Creed'&&localStorage.getItem('ptrNoLead')==='1')return;}catch(e){}
     var veh=(location.pathname.indexOf('/inventory/')===0?(document.title||'').split(' at ')[0].replace(/[\u00ae\u2122]/g,'')+' | ':'');
-    var txt=('CUSTOMIZE MY EXPERIENCE | '+veh+'Page: '+location.pathname+' | ZIP '+c.z).slice(0,950);
+    var txt=((src||'CUSTOMIZE MY EXPERIENCE')+' | '+veh+'Page: '+location.pathname+' | ZIP '+c.z).slice(0,950);
     var fr=document.createElement('iframe');fr.setAttribute('aria-hidden','true');fr.tabIndex=-1;fr.style.cssText='position:fixed;left:-10000px;top:0;width:390px;height:900px;opacity:0;pointer-events:none;border:0';
     fr.src='/lf-wyd-deal-'+(window.matchMedia('(max-width: 767px)').matches?'m':'d')+'?embed=1';document.body.appendChild(fr);var n=0,clicked=0;
     var iv=setInterval(function(){n++;try{var d=fr.contentWindow.document,w=fr.contentWindow,fm=d.querySelector('main form')||d.querySelector('form');
@@ -162,6 +163,17 @@
       if(!chip.seen){chip.seen=1;ga('ptr_cx_chip_seen',{type:'vdp'});}
     });
   }
+
+  /* ---------- Build My Deal TT&L and Shipping: ask once, in the Customize look, then open what they tapped ---------- */
+  var GATE={tax:{title:'Customize Your Tag, Tax, and License',btn:'Show My Tag, Tax, and License',src:'CUSTOMIZE TT&L'},
+            ship:{title:'Customize Your Shipping Quote',btn:'Show My Shipping Quote',src:'CUSTOMIZE SHIPPING'}};
+  window.addEventListener('click',function(e){
+    if(getC()||!e.target.closest)return;
+    var b=e.target.closest('.ptrBD-fn[data-k="tax"],.ptrBD-fn[data-k="ship"],[data-g="tax"],[data-g="ship"]');if(!b||b.__ptrCXpass)return;
+    var k=b.getAttribute('data-k')||b.getAttribute('data-g');if(!GATE[k])return;
+    e.preventDefault();e.stopImmediatePropagation();
+    cxForm(function(){b.__ptrCXpass=1;b.click();b.__ptrCXpass=0;},GATE[k]);
+  },true);
 
   /* ---------- run ---------- */
   var busy=0;
