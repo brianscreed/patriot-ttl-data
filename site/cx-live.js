@@ -87,7 +87,7 @@
     var fr=document.createElement('iframe');fr.setAttribute('aria-hidden','true');fr.tabIndex=-1;fr.style.cssText='position:fixed;left:-10000px;top:0;width:390px;height:900px;opacity:0;pointer-events:none;border:0';
     fr.src='/lf-wyd-deal-'+(window.matchMedia('(max-width: 767px)').matches?'m':'d')+'?embed=1';document.body.appendChild(fr);var n=0,clicked=0;
     var iv=setInterval(function(){n++;try{var d=fr.contentWindow.document,w=fr.contentWindow,fm=d.querySelector('main form')||d.querySelector('form');
-      if(clicked){if(n>clicked+12){clearInterval(iv);fr.remove();ga('ptr_cx_lead',{});}return;}
+      if(clicked){if(n>clicked+12){clearInterval(iv);fr.remove();ga('ptr_cx_lead',{src:src||'CUSTOMIZE MY EXPERIENCE'});}return;}
       if(!fm||!fm.querySelector('input[type=tel]')){if(n>60){clearInterval(iv);fr.remove();}return;}
       var set=Object.getOwnPropertyDescriptor(w.HTMLInputElement.prototype,'value').set,V={'Vehicle':txt,'First Name':c.f,'Last Name':c.l,'Cell Phone':c.p,'Email':c.e,'ZIP Code':c.z};
       [].slice.call(fm.querySelectorAll('input')).forEach(function(i){if(i.type==='checkbox'||i.type==='hidden')return;var lb=lab(i,fm),val=V[lb];if(val==null)return;set.call(i,val);i.dispatchEvent(new w.Event('input',{bubbles:true}));i.dispatchEvent(new w.Event('change',{bubbles:true}));});
@@ -193,6 +193,36 @@
       for(var i=0;i<R.length;i++){if(R[i][0].test(t)){if(R[i][1])b.classList.add('ptrCX-hide');else b.classList.remove('ptrCX-hide');return;}}
     });
   }
+
+  /* ---------- GA: one clean "generate_lead" for every real lead (12/17/2026) ----------
+     Watches the events Motive and our scripts already send, turns each completed lead into one generate_lead
+     (deduped 10s), and skips Test Brian / Test Creed / 918-555-0142 so key events stay clean. */
+  var LEADMAP={complete_offer_form:'Make An Offer',complete_check_availability_form:'Check Availability',
+    complete_quick_qualify_form:'Pre-Qualify',complete_motive_trade_tool:'Value Your Trade',submit_contact_form:'Contact Us',
+    submit_custom_form:'Lead Form',submit_parts_inquiry:'Parts',complete_chat_lead_form:'Chat',complete_deal_builder:'Deal Builder',
+    'complete_non-credit_deal_tool':'Deal Builder',submit_photo_request:'Photo Request',ptr_cx_lead:'Customize Your Experience',
+    ptr_deal_lead:'Build My Deal',complete_credit_application:'Credit Application',submit_credit_application:'Credit Application',
+    asc_form_submission:'Form'};
+  var lastLead=0,dlI=0;
+  function isTest(){var c=getC();return !!(c&&((/^test brian$/i.test(c.f||'')&&/^test creed$/i.test(c.l||''))||c.p==='9185550142'));}
+  function leadSeen(name,p){
+    var now=Date.now();if(now-lastLead<10000)return;lastLead=now;
+    if(isTest())return;
+    var vin=(location.pathname.match(/([A-HJ-NPR-Z0-9]{17})$/i)||[])[1]||(p&&(p.vehicle_vin||p.item_id))||'';
+    try{window.gtag&&gtag('event','generate_lead',{form_name:name,lead_page:location.pathname.split('/')[1]||'home',vehicle_vin:vin,store:location.hostname.replace(/^www\./,'')});}catch(e){}
+  }
+  function scanDL(){
+    var dl=window.dataLayer;if(!dl||!dl.length)return;
+    if(dlI>dl.length)dlI=0;
+    for(;dlI<dl.length;dlI++){var a=dl[dlI],n=null,p=null;
+      try{if(a&&a[0]==='event'){n=a[1];p=a[2];}else if(a&&a.event){n=a.event;p=a;}}catch(e){}
+      if(!n||!LEADMAP[n])continue;
+      if(p&&p.submit_status&&p.submit_status!=='success')continue;
+      var nm=LEADMAP[n];if(n==='asc_form_submission'&&p&&p.form_type)nm=cap(String(p.form_type))+' Form';
+      leadSeen(nm,p);}
+  }
+  try{dlI=(window.dataLayer||[]).length;}catch(e){}
+  setInterval(scanDL,700);
 
   /* ---------- run ---------- */
   var busy=0;
