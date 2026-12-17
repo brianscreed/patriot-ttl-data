@@ -103,7 +103,7 @@
     var w=window,set=Object.getOwnPropertyDescriptor(w.HTMLInputElement.prototype,'value').set,hid=0;
     [].slice.call(fm.querySelectorAll('input')).forEach(function(i){
       if(i.type==='hidden')return;
-      if(i.type==='checkbox'){var t=(i.closest('label')||i.parentElement||{}).innerText||'';if(/telemarketing|automated technology/i.test(t)){if(!i.checked)i.click();var wr=i.closest('label')||i.parentElement;if(wr){wr.classList.add('ptrCX-hide');}}return;}
+      if(i.type==='checkbox'){var t=(i.closest('label')||i.parentElement||{}).innerText||'';if(/telemarketing|automated technology/i.test(t)){if(!i.checked)i.click();}return;}
       var k=CONTACT[lab(i,fm).toLowerCase()];if(!k||!c[k])return;
       set.call(i,c[k]);i.dispatchEvent(new w.Event('input',{bubbles:true}));i.dispatchEvent(new w.Event('change',{bubbles:true}));
       var x=i;while(x.parentElement&&x.parentElement!==fm&&x.parentElement.querySelectorAll('input,textarea,select').length===1)x=x.parentElement;x.classList.add('ptrCX-hide');hid++;
