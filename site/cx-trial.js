@@ -61,7 +61,7 @@
     o=o||{};var T=o.title||'Customize Your Experience',B=o.btn||'Customize My Experience',SRC=o.src||'CUSTOMIZE MY EXPERIENCE';
     ga('ptr_cx_open',{page:location.pathname});
     sheet('<button class="ptrCX-x" aria-label="Close">×</button><h3>'+T+'</h3>'+
-      '<p class="s">'+(o.intro||'You\u2019re one click away from a truly customized experience. We will display TT&amp;L and shipping <i>just for you</i>! You only have to do this once. We won\u2019t sell your info.<br><b>No spam. No games. No gimmicks.</b>')+'</p>'+
+      '<p class="s">'+(o.intro||'You\u2019re one click away from a truly customized experience. We will display TT&amp;L and shipping <i>just for you</i>!<br>You only have to do this once. We won\u2019t sell your info.<br><b>No spam. No games. No gimmicks.</b>')+'</p>'+
       '<div class="r2"><div><label>First name</label><input class="f" autocomplete="given-name"></div><div><label>Last name</label><input class="l" autocomplete="family-name"></div></div>'+
       '<div class="r2"><div><label>Cell phone</label><input class="p" type="tel" inputmode="tel" autocomplete="tel"></div><div><label>ZIP code</label><input class="z" inputmode="numeric" maxlength="5" autocomplete="postal-code"></div></div>'+
       '<label>Email</label><input class="e" type="email" autocomplete="email">'+
