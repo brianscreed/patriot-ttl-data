@@ -60,7 +60,7 @@
   function cxForm(after){
     ga('ptr_cx_open',{page:location.pathname});
     sheet('<button class="ptrCX-x" aria-label="Close">×</button><h3>Customize Your Experience</h3>'+
-      '<p class="s">Tell us who you are and we\u2019ll set the whole site up for you: your payments, your taxes, your delivery, your name on it. You\u2019ll only do this once. No spam. We won\u2019t sell your info. You\u2019ll deal with a real person working right here in Tulsa, OK.</p>'+
+      '<p class="s">Tell us who you are and we\u2019ll set the whole site up for you: your payments, your taxes, your delivery, your name on it. You\u2019ll only do this once. No spam. We won\u2019t sell your info. You\u2019ll only deal with a real person working right here in Oklahoma.</p>'+
       '<div class="r2"><div><label>First name</label><input class="f" autocomplete="given-name"></div><div><label>Last name</label><input class="l" autocomplete="family-name"></div></div>'+
       '<div class="r2"><div><label>Cell phone</label><input class="p" type="tel" inputmode="tel" autocomplete="tel"></div><div><label>ZIP code</label><input class="z" inputmode="numeric" maxlength="5" autocomplete="postal-code"></div></div>'+
       '<label>Email</label><input class="e" type="email" autocomplete="email">'+
