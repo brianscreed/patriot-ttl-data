@@ -1,0 +1,1596 @@
+(function(){
+/* PATRIOT CORE - built 12/14/2026 for McAlester from combined 11398; each module keeps its original tag id */
+if(window.__ptrBuilt_CORE)return;window.__ptrBuilt_CORE=1;
+/* [10890] */
+try{
+(function(){
+var TXT='<b>A real person answers every request.</b><br><b><i>Not a bot, not AI.</i></b><br>Someone on our team will get back to you personally.';
+var st=document.createElement('style');
+st.textContent='.ptr-trust{font-size:16px;line-height:1.45;color:#333;text-align:center;margin:12px 0 4px;padding:0 8px;width:100%}.ptr-trust b{color:#111;font-size:18px}@media (max-width:1023px){.ptr-trust{font-size:18px;line-height:1.45;color:#333;margin:16px 0 6px;padding:0 4px}.ptr-trust b{color:#111;font-size:21px}}';
+document.head.appendChild(st);
+function vis(e){return e&&e.offsetHeight>0;}
+function run(){
+ if(location.pathname.indexOf('/inventory/')!==0)return;
+ var b=[].slice.call(document.querySelectorAll('.ptr-ship-btn')).filter(function(x){return vis(x)&&!x.closest('[aria-label="Vehicle Card"]');})[0];
+ if(!b)return;
+ var ex=document.querySelector('.ptr-trust');
+ if(ex&&ex.previousElementSibling===b&&vis(ex))return;
+ if(ex)ex.remove();
+ var d=document.createElement('div');d.className='ptr-trust';d.innerHTML=TXT;
+ b.parentNode.insertBefore(d,b.nextSibling);
+}
+(window.ptrReg||function(f){(window.__ptrQ=window.__ptrQ||[]).push(f);})(run);
+})();
+
+}catch(e){try{console.warn('PTR module 10890',e)}catch(_){}}
+/* [10898] */
+try{
+(function(){
+var G='<svg viewBox="0 0 48 48" class="ptr5-g" aria-hidden="true"><path fill="#4285F4" d="M45 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8c-.5 2.7-2.1 5-4.4 6.6v5.5h7.1c4.2-3.9 6.5-9.6 6.5-16.1z"/><path fill="#34A853" d="M24 46c5.9 0 10.9-2 14.5-5.3l-7.1-5.5c-2 1.3-4.5 2.1-7.4 2.1-5.7 0-10.5-3.8-12.2-9H4.5v5.7C8.1 41.1 15.5 46 24 46z"/><path fill="#FBBC05" d="M11.8 28.3c-.4-1.3-.7-2.7-.7-4.3s.3-3 .7-4.3V14H4.5C3 17 2 20.4 2 24s1 7 2.5 10l7.3-5.7z"/><path fill="#EA4335" d="M24 10.7c3.2 0 6.1 1.1 8.4 3.3l6.3-6.3C34.9 4.2 29.9 2 24 2 15.5 2 8.1 6.9 4.5 14l7.3 5.7c1.7-5.2 6.5-9 12.2-9z"/></svg>';
+var STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#FBBC04" d="M12 1.8l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9l-6.4 3.5 1.4-7.1-5.3-5 7.2-.9z"/></svg>';
+var STARS='<span class="ptr5-s">'+STAR+STAR+STAR+STAR+STAR+'</span>';
+var css='.ptr5{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;box-sizing:border-box;width:100%;padding:10px 14px;margin:0 0 10px;background:#fff;border:2px solid #FBBC04;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.08);text-decoration:none!important;color:#111!important;font-family:inherit;line-height:1.15;text-align:center}'+
+'.ptr5:hover{box-shadow:0 3px 14px rgba(0,0,0,.14)}'+
+'.ptr5-g{width:24px;height:24px;flex:none}.ptr5-s{display:inline-flex;gap:1px}.ptr5-s svg{width:22px;height:22px}'+
+'.ptr5-t{font-size:18px;font-weight:800;letter-spacing:-.2px}.ptr5-t b{color:#c8102e}'+
+'.ptr5.sm{padding:8px 10px;gap:8px;margin:4px 0 12px}.ptr5.sm .ptr5-t{font-size:15.5px}.ptr5.sm .ptr5-s svg{width:18px;height:18px}.ptr5.sm .ptr5-g{width:20px;height:20px}'+
+'.ptr5.bn{max-width:1180px;margin:8px auto 16px;padding:14px 18px;background:#fffdf5}.ptr5.bn .ptr5-t{font-size:22px}.ptr5.bn .ptr5-s svg{width:26px;height:26px}.ptr5.bn .ptr5-g{width:28px;height:28px}'+
+'@media(max-width:600px){.ptr5.bn .ptr5-t{font-size:18px}.ptr5.bn .ptr5-s svg{width:20px;height:20px}}';
+var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+var css2;var APP='elfsight-app-fbc5278d-635c-4bf4-8685-075f1272f941';
+css2='.ptr5-ov{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:14px}.ptr5-md{position:relative;background:#fff;border-radius:14px;width:100%;max-width:1000px;max-height:90vh;overflow:auto;padding:44px 16px 16px;box-sizing:border-box}.ptr5-x{position:absolute;top:8px;right:10px;border:0;background:#f2f2f2;border-radius:50%;width:34px;height:34px;font-size:22px;line-height:34px;cursor:pointer;color:#333}.ptr5-ld{text-align:center;color:#777;padding:30px 0;font-size:14px}.ptr5-md [class*="HeaderWriteReviewButton"],.ptr5-md [class*="WriteReview"]{display:none!important}';
+var st2=document.createElement('style');st2.textContent=css2;document.head.appendChild(st2);
+function loadPlat(){if(document.querySelector('script[data-ptr-elf]'))return;var s=document.createElement('script');s.setAttribute('data-ptr-elf','1');s.src='https://elfsightcdn.com/platform.js';s.async=true;document.head.appendChild(s);}
+function openRv(e){if(e){e.preventDefault();e.stopPropagation();}
+  var o=document.createElement('div');o.className='ptr5-ov';
+  o.innerHTML='<div class="ptr5-md" role="dialog" aria-label="Google reviews"><button class="ptr5-x" aria-label="Close">\u00d7</button><div class="'+APP+'" data-elfsight-app-lazy></div><div class="ptr5-ld">Loading reviews\u2026</div></div>';
+  function close(){o.remove();document.removeEventListener('keydown',k);}
+  function k(ev){if(ev.key==='Escape')close();}
+  o.addEventListener('click',function(ev){if(ev.target===o||ev.target.className==='ptr5-x')close();});
+  document.addEventListener('keydown',k);
+  document.body.appendChild(o);loadPlat();
+  var t=setInterval(function(){var w=o.querySelector('.'+APP);if(!document.body.contains(o)){clearInterval(t);return;}if(w&&w.children.length){var l=o.querySelector('.ptr5-ld');if(l)l.remove();var as=w.querySelectorAll('a');for(var i=0;i<as.length;i++){if(/review us/i.test(as[i].textContent))as[i].style.display='none';else{as[i].removeAttribute('href');as[i].style.pointerEvents='none';}}}},300);
+}
+function el(cls){var st=/\bsm\b/.test(cls||'');var a=document.createElement(st?'div':'a');if(!st){a.href='#reviews';a.setAttribute('role','button');}else{a.style.cursor='default';a.style.boxShadow='none';}a.className='ptr5 '+(cls||'');a.setAttribute('aria-label','2,200+ 5-Star Google Reviews');a.innerHTML=G+STARS+'<span class="ptr5-t"><b>2,200+</b> 5-Star Google Reviews</span>';if(!st)a.addEventListener('click',openRv);return a;}
+function vis(e){return e&&e.offsetHeight>0;}
+function vdp(){
+  if(location.pathname.indexOf('/inventory/')!==0)return;
+  var host=[].slice.call(document.querySelectorAll('[class*="MultipleCTASection-module"][class*="multipleCTASe"]')).filter(vis)[0];
+  if(!host){var b=[].slice.call(document.querySelectorAll('.ptr-ship-btn')).filter(function(x){return vis(x)&&!x.closest('[aria-label="Vehicle Card"]');})[0];host=b&&b.parentNode;}
+  if(!host)return;
+  var f=host.firstElementChild;if(f&&f.classList.contains('ptr5'))return;
+  var old=document.querySelector('.ptr5.vdp');if(old)old.remove();
+  host.insertBefore(el('vdp'),host.firstChild);
+}
+function srp(){
+  var c=document.querySelector('[aria-label="Vehicle Card"]');if(!c)return;
+  var ctn=c;while(ctn.parentElement&&ctn.parentElement.children.length<3)ctn=ctn.parentElement;
+  var grid=ctn.parentElement;if(!grid)return;
+  var p=grid.previousElementSibling;if(p&&p.classList.contains('ptr5'))return;
+  var old=document.querySelector('.ptr5.bn.srp');if(old)old.remove();
+  grid.parentNode.insertBefore(el('bn srp'),grid);
+}
+var PAGES={'/pre-qualify':1,'/financing':1,'/trade-valuation':1,'/shipping-estimate':1};
+function page(){
+  var p=location.pathname.replace(/\/$/,'');if(!PAGES[p]||document.querySelector('.ptr5.pg'))return;
+  if(p==='/shipping-estimate'&&/embed=1/.test(location.search))return;
+  var h=document.querySelector('h1')||document.querySelector('main h2');if(!h)return;
+  var blk=h;while(blk.parentElement&&blk.parentElement.tagName!=='MAIN'&&blk.parentElement.getBoundingClientRect().width<window.innerWidth*0.9)blk=blk.parentElement;
+  while(blk.parentElement&&blk.parentElement.tagName!=='MAIN'&&/flex|grid/.test(getComputedStyle(blk.parentElement).display)&&getComputedStyle(blk.parentElement).flexDirection!=='column')blk=blk.parentElement;
+  var b=el('bn pg');if(/^\/(pre-qualify|financing)$/.test(p))blk.parentNode.insertBefore(b,blk);else blk.parentNode.insertBefore(b,blk.nextSibling);
+}
+
+var RV={"fin": [["Jamie Homsley", "Dec 2026", "Awesome people!!!! Worked some magic n got me in a good dependable ride within budget. Made my first time buying a newer ride at a dealership a great experience."], ["Kris Chunn", "Nov 2026", "Brett and gabriel are amazing people. They helped me to get my vehicle and I was able to get it. Just amazing and wonder people. Helpful as well."], ["Mariah Lynn", "Sep 2026", "They are easy to work with!! Got me in a car easy and fast!!!"]], "new": [["Shawnda Gray", "Nov 2026", "Cindy worked so hard on getting me my new car!!!!! I absolutely love it!!!!! Thank you Cindy"], ["Ian Cargill", "Nov 2026", "This is my second purchase of a Jeep JLU from Patriot CJDR Mcalester. From phone calls with Mr. Hilton to in person with Mr. Smith, Patriot CJDR Mcalester stands alone at the TOP in Eastern Oklahoma."], ["Jeffery Jones", "Nov 2026", "Cody was very helpful and a great salesman and helped through the entire buying process."]], "trade": [["Amanda Phillips", "Nov 2026", "They listen to what I wanted. They worked with me on what I had and gave me the best deal they could come up with. I love this jeep too."], ["Buckey Wilson", "Nov 2026", "We've bought a couple of vehicles from Wade at Patriot in McAlester, and it's been a pleasant, straightforward experience every time."]], "ship": [["David Hesse", "Nov 2026", "Man, was a great experience. Took a shot at driving 3 hours, uncertain if I would get a vehicle. My first nice vehicle. Thank you Zack and ShyAnn."], ["Viktor L", "Sep 2026", "Amazing customer service. They are very honest."]], "used": [["Amanda Mckay", "Dec 2026", "Excellent salesman! Cody Sherman went above and beyond to make sure we were pleased with 2023 Chevrolet Z71 Trail Boss."], ["Mary Allen", "Dec 2026", "Jerry Wayne did an exceptional job. Met all our concerns with competence and a helpful cheerful manner. Stoney got us through all the paperwork with exceptional expertise."], ["Aaron Johnson", "Nov 2026", "I was able to get into exactly what I needed and the process was professional and easy."]]};
+var rcss='.ptr5-rv{box-sizing:border-box;width:100%;margin:12px 0 2px;padding:12px 14px;background:#fafafa;border:1px solid #e6e6e6;border-radius:10px;font-family:inherit;text-align:left}.ptr5-rv .h{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:#777}.ptr5-rv .h b{font-size:14px;color:#222;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ptr5-rv .gs{display:inline-flex;align-items:center;gap:4px}.ptr5-rv .gs svg{width:14px;height:14px}.ptr5-rv .dr{display:inline-block;font-weight:800;font-size:10.5px;color:#fff;background:#f26522;border-radius:4px;padding:1px 5px;margin-right:6px}.ptr5-rv .st{display:inline-flex;gap:1px;margin:5px 0 3px}.ptr5-rv .st svg{width:15px;height:15px}.ptr5-rv p{margin:0;font-size:13.5px;line-height:1.45;color:#333}';
+var rst=document.createElement('style');rst.textContent=rcss;document.head.appendChild(rst);
+function rvCat(f){
+  var p=location.pathname;
+  if(/^\/shipping-estimate/.test(p))return 'ship';
+  var dlg=f.closest('dialog,[role=dialog],[aria-modal=true]')||f;
+  var hd=dlg.querySelector('h1,h2,h3,h4');var ht=((hd&&hd.textContent)||'')+' '+(f.getAttribute('aria-label')||'')+' '+((dlg.firstElementChild&&dlg.firstElementChild.className)||'');
+  if(/^\/(pre-qualify|financing)/.test(p)||/pre-?qual|financ|credit|approv/i.test(ht))return 'fin';
+  if(/^\/trade-valuation/.test(p)||/trade|worth|apprais/i.test(ht))return 'trade';
+  if(/ship|deliver/i.test(ht))return 'ship';
+  if(/^\/inventory\/new/i.test(p)||/^\/cars\/new/.test(p))return 'new';
+  return 'used';
+}
+function rvIdx(c){var k='ptrRv_'+c,n=RV[c].length,i;try{i=localStorage.getItem(k);}catch(e){}if(i===null||i===undefined||isNaN(+i)){i=Math.floor(Math.random()*n);try{localStorage.setItem(k,i);}catch(e){}}return (+i)%n;}
+function rvNext(c){try{var k='ptrRv_'+c;localStorage.setItem(k,(rvIdx(c)+1)%RV[c].length);}catch(e){}}
+function rvCard(f,anchor){
+  if(f.querySelector('.ptr5-rv'))return;
+  var c=rvCat(f),r=RV[c][rvIdx(c)];
+  var d=document.createElement('div');d.className='ptr5-rv';
+  d.innerHTML='<div class="h"><b>'+r[0]+'</b><span class="gs">'+G+' Google \u00b7 '+r[1]+'</span></div><div class="st">'+STAR+STAR+STAR+STAR+STAR+'</div><p>'+r[2]+'</p>';
+  anchor.parentNode.insertBefore(d,anchor.nextSibling);
+  if(!f.__ptrRv){f.__ptrRv=1;f.addEventListener('submit',function(){rvNext(c);},true);}
+}
+function forms(){
+  var fs=document.querySelectorAll('form');
+  for(var i=0;i<fs.length;i++){
+    var f=fs[i];if(f.querySelector('.ptr5'))continue;
+    if(f.closest('header')||f.getAttribute('role')==='search'||f.querySelector('input[type=search]'))continue;
+if(/search anything/i.test(f.textContent||'')||f.querySelector('[placeholder*="earch"]'))continue;
+if(!f.querySelector('input[type=email],input[type=tel],input[name*=phone i],input[name*=email i]')&&!f.closest('dialog,[role=dialog],[aria-modal=true]'))continue;
+    var sb=f.querySelector('button[type=submit],input[type=submit]');if(!sb||!vis(sb))continue;
+    var anchor=sb;while(anchor.parentElement&&anchor.parentElement!==f&&anchor.parentElement.children.length===1)anchor=anchor.parentElement;
+    anchor.parentNode.insertBefore(el('sm'),anchor);rvCard(f,anchor);
+  }
+}
+(window.ptrReg||function(f){(window.__ptrQ=window.__ptrQ||[]).push(f);})(function(){vdp();srp();page();forms();});
+})();
+
+}catch(e){try{console.warn('PTR module 10898',e)}catch(_){}}
+/* [10906] */
+try{
+(function(){
+var C='#D84022';
+var css='.ptr-sec.ptr-sec{background:#fff!important;border:2px solid '+C+'!important;box-shadow:none!important;color:'+C+'!important}'+
+'.ptr-sec.ptr-sec *{color:'+C+'!important}.ptr-sec.ptr-sec:hover{background:#fff4f1!important}'+
+'[aria-label="Vehicle Card CTAs"] .ptr-ship-btn.ptr-ship-btn{background:transparent!important;border:0!important;box-shadow:none!important;min-height:0!important;height:auto!important;padding:4px 0 0!important;gap:6px!important;justify-content:center!important;color:'+C+'!important}'+
+'[aria-label="Vehicle Card CTAs"] .ptr-ship-btn.ptr-ship-btn *{color:'+C+'!important;font-size:14px!important;font-weight:600!important;text-decoration:underline}';
+var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+function cta(){
+  if(location.pathname.indexOf('/inventory/')!==0)return;
+  var ss=document.querySelectorAll('[class*="MultipleCTASection-module"][class*="multipleCTASe"]');
+  for(var i=0;i<ss.length;i++){var s=ss[i];if(s.closest('[aria-label="Vehicle Card"]'))continue;
+    var bs=s.querySelectorAll(':scope > a, :scope > button');
+    for(var j=0;j<bs.length;j++){var b=bs[j];if(b.classList.contains('ptr5')||b.classList.contains('ptr-sec')||b.classList.contains('ptr-pri'))continue;
+      if(/availability/i.test(b.textContent))b.classList.add('ptr-pri');else b.classList.add('ptr-sec');}}
+  var m=document.querySelector('main');if(!m)return;
+  var pa=m.querySelectorAll('a,button');
+  for(var k=0;k<pa.length;k++){var x=pa[k];if(!x.classList.contains('ptr-sec')&&/^\s*Get Pre-Approved\s*$/i.test(x.textContent)&&!x.closest('[aria-label="Vehicle Card"]'))x.classList.add('ptr-sec');}
+}
+var KBB=/\s*Priced (?:below|under) (?:KBB|Kelley Blue Book)[^!.]*[!.]/gi;
+function desc(){
+  if(location.pathname.indexOf('/inventory/')!==0)return;
+  var hs=document.querySelectorAll('main h2,main h3,main h4'),root=null;
+  for(var q=0;q<hs.length;q++){if(/^\s*Description\s*$/.test(hs[q].textContent)){root=hs[q].closest('[class*="VDPCardBase-module"][class*="__card"]')||hs[q].parentElement.parentElement;break;}}
+  if(!root)return;
+  var L=root.textContent.length;if(root.__ptrL===L)return;
+  var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),n,list=[];
+  while((n=w.nextNode())){var v=n.nodeValue;if(v.indexOf('663-6343')>-1||/Priced (?:below|under) (?:KBB|Kelley)/i.test(v))list.push(n);}
+  for(var i=0;i<list.length;i++){var t=list[i];t.nodeValue=t.nodeValue.replace(/\(?918\)?[\s.-]?663[\s.-]?6343/g,'(918) 471-2073').replace(KBB,'');}
+  root.__ptrL=root.textContent.length;
+}
+
+var OFFER_SVG='<svg viewBox="0 0 24 24" width="1.2em" height="1.2em" aria-hidden="true" style="display:block"><path fill="currentColor" d="M21.41 11.58l-9-9A2 2 0 0 0 11 2H4a2 2 0 0 0-2 2v7c0 .55.22 1.05.59 1.42l9 9c.36.36.86.58 1.41.58s1.05-.22 1.41-.59l7-7c.37-.36.59-.86.59-1.41s-.23-1.06-.59-1.42zM5.5 7A1.5 1.5 0 1 1 7 5.5 1.5 1.5 0 0 1 5.5 7z"/></svg>';
+var css3='.ptr-offer-d svg path,.ptr-ship-btn svg path{fill:currentColor!important}@media(min-width:1024px){.ptr-call.ptr-call{display:none!important}}@media(max-width:1023px){.ptr-offer-d.ptr-offer-d{display:none!important}}'+
+'.ptr-pq{max-width:1180px;margin:28px auto 40px;padding:0 16px;font-family:inherit;color:#222}.ptr-pq h2{font-size:28px;font-weight:800;text-align:center;margin:0 0 18px}'+
+'.ptr-pq .st{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.ptr-pq .s{background:#fff;border:1px solid #e6e6e6;border-radius:12px;padding:18px 16px;box-shadow:0 2px 10px rgba(0,0,0,.05)}'+
+'.ptr-pq .n{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:#D84022;color:#fff;font-weight:800;margin-bottom:8px}'+
+'.ptr-pq .s b{display:block;font-size:17px;margin-bottom:4px}.ptr-pq .s span{font-size:14.5px;color:#555;line-height:1.45}'+
+'.ptr-pq .go{display:block;width:max-content;margin:22px auto 8px;padding:14px 26px;border:0;border-radius:8px;background:#D84022;color:#fff;font-weight:800;font-size:17px;cursor:pointer}'+
+'.ptr-pq .ph{text-align:center;font-size:14.5px;color:#555}.ptr-pq .ph a{color:#222;font-weight:700;text-decoration:none}'+
+'@media(max-width:700px){.ptr-pq .st{grid-template-columns:1fr}.ptr-pq h2{font-size:23px}}';
+var st3=document.createElement('style');st3.textContent=css3;document.head.appendChild(st3);
+function offer(){
+  if(location.pathname.indexOf('/inventory/')!==0)return;
+  var ss=document.querySelectorAll('[class*="MultipleCTASection-module"][class*="multipleCTASe"]');
+  for(var i=0;i<ss.length;i++){var s=ss[i];if(s.closest('[aria-label="Vehicle Card"]'))continue;
+    var bs=s.querySelectorAll(':scope > a, :scope > button'),call=null;
+    for(var j=0;j<bs.length;j++){var b=bs[j];
+      if(b.classList.contains('ptr-ship-btn')||b.classList.contains('ptr-offer-d')){b.classList.remove('ptr-call');continue;}
+      if(/^\s*Call Us\s*$/i.test(b.textContent)){b.classList.add('ptr-call');call=b;}}
+    if(!call||s.querySelector('.ptr-offer-d'))continue;
+    var c=call.cloneNode(true);
+    for(var a=c.attributes.length-1;a>=0;a--){var nm=c.attributes[a].name;if(nm!=='class')c.removeAttribute(nm);}
+    c.classList.remove('ptr-call');c.classList.remove('ptr-sec');c.classList.add('ptr-offer-d');
+    c.setAttribute('role','button');c.setAttribute('aria-label','Make an Offer');c.setAttribute('tabindex','0');
+    var ic=c.querySelector('i[data-icon]');if(ic){ic.removeAttribute('data-icon');ic.textContent='';ic.innerHTML=OFFER_SVG;ic.style.display='inline-flex';ic.style.alignItems='center';}
+    var lb=c.querySelector('span')||c.querySelector('p');if(lb)lb.textContent='Make an Offer';
+    c.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();location.href=location.pathname+'?open=offer';});
+    call.parentNode.insertBefore(c,call.nextSibling);
+  }
+}
+function pq(){
+  if(location.pathname.replace(/\/$/,'')!=='/pre-qualify'||document.querySelector('.ptr-pq'))return;
+  var pg=document.querySelector('[class*="PrequalifyPage-module"][class*="__page"]');if(!pg)return;
+  var d=document.createElement('section');d.className='ptr-pq';
+  d.innerHTML='<h2>How it works</h2><div class="st">'+
+   '<div class="s"><div class="n">1</div><b>Answer a few quick questions</b><span>It takes about 90 seconds.</span></div>'+
+   '<div class="s"><div class="n">2</div><b>Find out if you pre-qualify</b><span>No effect on your credit score.</span></div>'+
+   '<div class="s"><div class="n">3</div><b>Talk to a real person</b><span>Our finance team follows up with your options. No pressure, no obligation.</span></div>'+
+   '</div><button type="button" class="go">Get Pre-Qualified</button><div class="ph">Rather talk first? Call <a href="tel:9184712073">(918) 471-2073</a> Mon\u2013Sat, 9 AM\u20138 PM.</div>';
+  d.querySelector('.go').addEventListener('click',function(){
+    var t=[].slice.call(pg.querySelectorAll('button,a,[role=button],div')).filter(function(x){return /^\s*Get started/i.test(x.textContent)&&x.offsetHeight>0;});
+    t.sort(function(a,b){return a.textContent.length-b.textContent.length;});
+    if(t[0]){t[0].click();}else{window.scrollTo({top:0,behavior:'smooth'});}
+  });
+  pg.appendChild(d);
+}
+(window.ptrReg||function(f){(window.__ptrQ=window.__ptrQ||[]).push(f);})(function(){offer();cta();desc();pq();});
+})();
+
+}catch(e){try{console.warn('PTR module 10906',e)}catch(_){}}
+/* [10976] */
+try{
+(function(){
+var SH='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#0A3161" d="M12 1.5 21 4.2 20.3 12.8C19.8 17.6 16.3 20.6 12 22.5 7.7 20.6 4.2 17.6 3.7 12.8L3 4.2Z"/><path fill="#FBBC04" d="m12 6.2 1.3 2.7 3 .4-2.2 2.1.5 3-2.6-1.4-2.6 1.4.5-3-2.2-2.1 3-.4Z"/></svg>';
+var TR='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#C8102E" d="M1 6h13v9h1V9h4.2L23 12.6V17h-2a2.5 2.5 0 0 1-5 0H9a2.5 2.5 0 0 1-5 0H1Zm15.5 4.5V13h5l-2.5-2.5ZM6.5 15.8a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4Zm12 0a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4Z"/></svg>';
+var css='.ptr5.ptrB{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px!important;padding:0!important;border:0!important;box-shadow:none!important;background:transparent!important;max-width:1180px;margin:8px auto 16px!important;cursor:default}'+
+'.ptrB>*{margin:0!important;max-width:none!important;min-height:56px;box-sizing:border-box}'+
+'.ptrB .ptr5.bn{padding:10px 12px!important}.ptrB .ptr5.bn .ptr5-t{font-size:17px!important}'+
+'.ptrB-c{display:flex;align-items:center;justify-content:center;gap:9px;padding:10px 12px;background:#fff;border:2px solid #0A3161;border-radius:10px;color:#111!important;text-decoration:none!important;font:inherit;font-size:15px;font-weight:700;line-height:1.2;text-align:left;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.08)}'+
+'.ptrB-c.d{border-color:#C8102E}.ptrB-c svg{width:26px;height:26px;flex:none}.ptrB-c small{display:block;font-weight:500;font-size:12.5px;color:#444;margin-top:2px}.ptrB-c .i{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:50%;background:#0A3161;color:#fff;font-size:11px;font-weight:800;margin-left:4px;vertical-align:1px}'+
+'@media(max-width:820px){.ptr5.ptrB{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:0 2px 4px!important;margin:6px 0 12px!important}.ptrB>*{flex:0 0 84%;scroll-snap-align:start}.ptrB .ptr5.bn .ptr5-t{font-size:15px!important}}'+
+'.ptrB-ov{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:14px}'+
+'.ptrB-md{position:relative;background:#fff;border-radius:14px;max-width:460px;width:100%;max-height:90vh;overflow:auto;padding:22px 20px 18px;box-sizing:border-box;font-family:inherit;color:#111;border-top:6px solid #0A3161}'+
+'.ptrB-md h3{margin:0 0 4px;font-size:22px;color:#0A3161}.ptrB-md .q{margin:0 0 12px;font-weight:700;color:#C8102E}.ptrB-md ul{margin:0 0 12px;padding-left:20px}.ptrB-md li{margin:0 0 7px;line-height:1.4}'+
+'.ptrB-md .f{font-size:12.5px;color:#555;margin:0 0 14px;line-height:1.4}.ptrB-md .b{display:block;text-align:center;padding:12px;border-radius:8px;font-weight:700;text-decoration:none!important;margin-top:8px}.ptrB-md .b1{background:#C8102E;color:#fff!important}.ptrB-md .b2{background:#f1f3f7;color:#0A3161!important}'+
+'.ptrB-x{position:absolute;top:8px;right:10px;border:0;background:#f2f2f2;border-radius:50%;width:34px;height:34px;font-size:22px;line-height:34px;cursor:pointer;color:#333}';
+var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+function cond(){var u='';try{u=decodeURIComponent(location.href);}catch(e){u=location.href;}var p=location.pathname.toLowerCase();
+  var n=/"New":true/.test(u),us=/"(Used|Certified|CPO)":true/i.test(u);
+  if(n&&!us)return 'new';if(us&&!n)return 'used';
+  if(/(^|\/|-)new(-|\/|$)/.test(p)&&!/used|pre-owned/.test(p))return 'new';
+  if(/used|pre-owned|certified/.test(p))return 'used';return 'mix';}
+var Q={'new':'Included on every new vehicle.','used':'Included on every used vehicle under 75,000 miles.','mix':'Included on every new vehicle and every used vehicle under 75,000 miles.'};
+var L={'new':'Patriot Pledge included','used':'Patriot Pledge included','mix':'Patriot Pledge included'};
+var S={'new':'With every new vehicle','used':'With every used vehicle under 75K miles','mix':'New, and used under 75K miles'};
+function pop(e){if(e){e.preventDefault();e.stopPropagation();}var c=cond();
+  var o=document.createElement('div');o.className='ptrB-ov';
+  o.innerHTML='<div class="ptrB-md" role="dialog" aria-modal="true" aria-label="The Patriot Pledge"><button class="ptrB-x" aria-label="Close">&times;</button><h3>The Patriot Pledge</h3><p class="q">'+Q[c]+' Nothing to sign up for.</p><ul><li><b>Lifetime powertrain protection plan*</b></li><li><b>10 years</b> of 24/7/365 roadside assistance</li><li><b>1-year maintenance:</b> oil changes, tire rotations and inspections</li><li><b>12-month</b> interior/exterior protection</li><li><b>Delivery included</b> within 100 miles of our dealership</li></ul><p class="f">*Lifetime coverage stays in force when the BG Lifetime Protection Plan service schedule is followed. See the full Pledge for details.</p><a class="b b1" href="/the-patriot-pledge">See the Full Patriot Pledge</a><a class="b b2" href="/ship-your-vehicle-to-your-door">Patriot Delivers: We Deliver Nationwide</a></div>';
+  function close(){o.remove();document.removeEventListener('keydown',k);}function k(ev){if(ev.key==='Escape')close();}
+  o.addEventListener('click',function(ev){if(ev.target===o||ev.target.className==='ptrB-x')close();});document.addEventListener('keydown',k);document.body.appendChild(o);
+  var x=o.querySelector('.ptrB-x');if(x)x.focus();}
+function strip(){
+  var r=document.querySelector('.ptr5.bn.srp');if(!r)return;var c=cond();
+  var w=r.parentNode;
+  if(w&&w.classList&&w.classList.contains('ptrB')){if(w.getAttribute('data-c')!==c){var s=w.querySelector('.ptrB-p small');if(s)s.innerHTML=S[c];w.setAttribute('data-c',c);}return;}
+  w=document.createElement('div');w.className='ptr5 ptrB';w.setAttribute('data-c',c);
+  r.parentNode.insertBefore(w,r);w.appendChild(r);
+  var p=document.createElement('button');p.type='button';p.className='ptrB-c ptrB-p';p.setAttribute('aria-haspopup','dialog');
+  p.innerHTML=SH+'<span>'+L[c]+'<span class="i" aria-hidden="true">i</span><small>'+S[c]+'</small></span>';p.addEventListener('click',pop);w.appendChild(p);
+  var d=document.createElement('a');d.className='ptrB-c d';d.href='/ship-your-vehicle-to-your-door';
+  d.innerHTML=TR+'<span>We Deliver Nationwide<small>Delivery Included Within 100 Miles</small></span>';w.appendChild(d);
+}
+function ph(){var is=document.querySelectorAll('input[placeholder]');for(var i=0;i<is.length;i++){if(/^search\s+[\d,]+\s+results?/i.test(is[i].placeholder))is[i].placeholder='Search anything. Really.';}}
+function run(){try{strip();}catch(e){}try{ph();}catch(e){}}
+(window.ptrReg||function(f){(window.__ptrQ=window.__ptrQ||[]).push(f);})(run);
+if(document.readyState!=='loading')run();else document.addEventListener('DOMContentLoaded',run);
+})();
+
+}catch(e){try{console.warn('PTR module 10976',e)}catch(_){}}
+/* [10979] */
+try{
+(function(){
+var CSS=''+
+'html.ptr-uonly [class*="VehicleCard-module"][class*="__infoCtn"]>[class*="SideScroller-module"][class*="__slidesContainer"]{display:none!important}'+
+'html.ptr-uonly [class*="VehicleCard-module"][class*="__infoCtn"]{min-height:0!important;height:auto!important;padding-bottom:4px!important}'+
+'';
+var st=document.createElement('style');st.id='ptr-srp-compact';st.textContent=CSS;document.head.appendChild(st);
+var nav=null,raf=0;
+function navEl(){if(nav&&document.body.contains(nav))return nav;var c=document.querySelectorAll('[class*="NavBar-module"]');for(var i=0;i<c.length;i++){if(c[i].offsetHeight>30){nav=c[i];return nav;}}return null;}
+function uonly(){var u='';try{u=decodeURIComponent(location.href);}catch(e){u=location.href;}var used=/"Used":true/.test(u)||/\/used/i.test(location.pathname);var nw=/"New":true/.test(u);document.documentElement.classList.toggle('ptr-uonly',used&&!nw);}
+function upd(){raf=0;uonly();if(window.innerWidth<1024)return;var h=document.querySelector('[class*="Inventory-module"][class*="__vehiclesList"]>[class*="Inventory-module"][class*="__header"]');if(!h)return;var n=navEl();var nb=n?Math.max(0,Math.round(n.getBoundingClientRect().bottom)):56;var r=document.documentElement.style;r.setProperty('--ptr-nav',nb+'px');r.setProperty('--ptr-strip',(nb+h.offsetHeight)+'px');}
+function q(){if(!raf)raf=requestAnimationFrame(upd);}
+window.addEventListener('scroll',q,{passive:true});window.addEventListener('resize',q);
+(window.ptrReg||function(f){(window.__ptrQ=window.__ptrQ||[]).push(f);})(q);
+q();
+})();
+(function(){
+var G='<svg viewBox="0 0 48 48" width="16" height="16" aria-hidden="true"><path fill="#4285F4" d="M45 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8c-.5 2.7-2.1 5-4.4 6.6v5.5h7.1c4.2-3.9 6.5-9.6 6.5-16.1z"/><path fill="#34A853" d="M24 46c5.9 0 10.9-2 14.5-5.3l-7.1-5.5c-2 1.3-4.5 2.1-7.4 2.1-5.7 0-10.5-3.8-12.2-9H4.5v5.7C8.1 41.1 15.5 46 24 46z"/><path fill="#FBBC05" d="M11.8 28.3c-.4-1.3-.7-2.7-.7-4.3s.3-3 .7-4.3V14H4.5C3 17 2 20.4 2 24s1 7 2.5 10l7.3-5.7z"/><path fill="#EA4335" d="M24 10.7c3.2 0 6.1 1.1 8.4 3.3l6.3-6.3C34.9 4.2 29.9 2 24 2 15.5 2 8.1 6.9 4.5 14l7.3 5.7c1.7-5.2 6.5-9 12.2-9z"/></svg>';
+var ST='<span style="color:#FBBC04;letter-spacing:1px;font-size:14px">&#9733;&#9733;&#9733;&#9733;&#9733;</span>';
+var SH='<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="#0A3161" d="M12 1.5 21 4.2 20.3 12.8C19.8 17.6 16.3 20.6 12 22.5 7.7 20.6 4.2 17.6 3.7 12.8L3 4.2Z"/><path fill="#FBBC04" d="m12 6.2 1.3 2.7 3 .4-2.2 2.1.5 3-2.6-1.4-2.6 1.4.5-3-2.2-2.1 3-.4Z"/></svg>';
+var TR='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="#C8102E" d="M1 6h13v9h1V9h4.2L23 12.6V17h-2a2.5 2.5 0 0 1-5 0H9a2.5 2.5 0 0 1-5 0H1Zm15.5 4.5V13h5l-2.5-2.5ZM6.5 15.8a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4Zm12 0a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4Z"/></svg>';
+var CSS='#ptr-mini{position:fixed;left:0;right:0;top:56px;z-index:40;background:#fff;border-bottom:1px solid #e3e6ec;box-shadow:0 4px 10px -6px rgba(0,0,0,.25);transform:translateY(-120%);opacity:0;transition:transform .18s ease,opacity .18s ease;pointer-events:none}'+
+'#ptr-mini.on{transform:none;opacity:1;pointer-events:auto}'+
+'#ptr-mini .in{max-width:1180px;margin:0 auto;padding:6px 14px;display:flex;align-items:center;gap:10px;height:48px;box-sizing:border-box}'+
+'#ptr-mini form{flex:1 1 auto;display:flex;align-items:center;min-width:0;border:1px solid #cfd5df;border-radius:999px;padding:0 4px 0 12px;height:32px;background:#f7f8fa}'+
+'#ptr-mini input{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:14px;outline:0;color:#111}'+
+'#ptr-mini form button{border:0;background:#0A3161;color:#fff;border-radius:999px;height:24px;padding:0 12px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}'+
+'#ptr-mini .c{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:32px;height:auto;padding:2px 10px;border:1.5px solid #0A3161;border-radius:999px;background:#fff;color:#111!important;text-decoration:none!important;font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}'+
+'#ptr-mini .c.g{border-color:#FBBC04;background:#fffdf5}#ptr-mini .c.d{border-color:#C8102E}#ptr-mini .c b{color:#C8102E}#ptr-mini .t2{line-height:1.1;text-align:left}#ptr-mini .t2 small{display:block;font-size:10.5px;font-weight:600;color:#C8102E}'+
+'#ptr-mini .c.sp{border-color:#d84022;background:#fff8f6;color:#d84022!important}#ptr-mini .c.sp i{font-style:normal;font-weight:900;font-size:15px}#ptr-mini .c.sp.act{background:#d84022;color:#fff!important}'+'@media(min-width:1024px){html.ptr-mini-on [class*="Collection-module"][class*="__contentLeft"]{top:var(--ptr-mb,60px)!important;height:calc(100vh - var(--ptr-mb,60px))!important;max-height:calc(100vh - var(--ptr-mb,60px))!important;transition:top .18s ease}}'+'@media(max-width:1023px){#ptr-mini{display:none!important}}';
+function css(){if(!document.getElementById('ptr-mini-css')){var s=document.createElement('style');s.id='ptr-mini-css';s.textContent=CSS;document.head.appendChild(s);}}
+var bar=null,nav=null,raf=0;
+function navEl(){if(nav&&document.body.contains(nav))return nav;var c=document.querySelectorAll('[class*="NavBar-module"]');for(var i=0;i<c.length;i++){if(c[i].offsetHeight>30){nav=c[i];return nav;}}return null;}
+function big(){return document.querySelector('[class*="BigSearchBox-module"] textarea, [class*="BigSearchBox-module"] input');}
+function runSearch(v){var t=big();if(!t)return;window.scrollTo({top:0,behavior:'smooth'});var proto=t.tagName==='TEXTAREA'?HTMLTextAreaElement.prototype:HTMLInputElement.prototype;Object.getOwnPropertyDescriptor(proto,'value').set.call(t,v);t.dispatchEvent(new Event('input',{bubbles:true}));t.focus();setTimeout(function(){var f=t.closest('form');var b=f&&(f.querySelector('button[type=submit]')||f.querySelector('button[aria-label*="earch"]'));if(b){b.click();}else{t.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',code:'Enter',keyCode:13,which:13,bubbles:true}));}},60);}
+function build(){
+  if(bar&&document.body.contains(bar))return bar;css();
+  bar=document.createElement('div');bar.id='ptr-mini';bar.setAttribute('aria-hidden','true');
+  bar.innerHTML='<div class="in"><form role="search"><input type="search" placeholder="Search anything. Really." aria-label="Search inventory"><button type="submit">Search</button></form>'+
+  '<button type="button" class="c sp" aria-label="Shop by monthly payment"><i>$</i><span class="spl">Shop by Payment</span></button>'+'<button type="button" class="c p">'+SH+'<span>Patriot Pledge</span></button>'+
+  '<button type="button" class="c g">'+G+'<span><b>2,200+</b> 5<span style="color:#FBBC04;font-size:15px">&#9733;</span> Reviews</span></button>'+
+  '<a class="c d" href="/ship-your-vehicle-to-your-door">'+TR+'<span class="t2">We Deliver Nationwide<small>Delivery Included Within 100 Miles</small></span></a></div>';
+  bar.querySelector('form').addEventListener('submit',function(e){e.preventDefault();var v=bar.querySelector('input').value.trim();runSearch(v);});
+  bar.querySelector('.c.sp').addEventListener('click',function(){if(window.ptrShopPay)window.ptrShopPay();});
+  bar.querySelector('.c.p').addEventListener('click',function(){var b=document.querySelector('.ptrB .ptrB-p');if(b)b.click();});
+  bar.querySelector('.c.g').addEventListener('click',function(){var b=document.querySelector('.ptr5.bn.srp');if(b)b.click();});
+  document.body.appendChild(bar);return bar;
+}
+function upd(){raf=0;var strip=document.querySelector('.ptr5.ptrB');
+  if(window.innerWidth<1024||!strip||/^\/inventory\/[^\/]+-[A-HJ-NPR-Z0-9]{17}\/?$/i.test(location.pathname)){if(bar)bar.classList.remove('on');document.documentElement.classList.remove('ptr-mini-on');return;}
+  var b=build();var n=navEl();var nb=n?Math.max(0,Math.round(n.getBoundingClientRect().bottom)):56;b.style.top=nb+'px';
+  var show=strip.getBoundingClientRect().bottom<nb;
+  if(show!==b.classList.contains('on')){b.classList.toggle('on',show);b.setAttribute('aria-hidden',show?'false':'true');}
+  var de=document.documentElement;de.classList.toggle('ptr-mini-on',show);if(show)de.style.setProperty('--ptr-mb',(nb+b.offsetHeight)+'px');
+  var pm=window.ptrPayOn&&window.ptrPayOn(),sp=b.querySelector('.c.sp');if(sp){var tx=pm?'\u2264$'+pm.m.toLocaleString('en-US')+'/mo':'Shop by Payment';var l=sp.querySelector('.spl');if(l&&l.textContent!==tx)l.textContent=tx;sp.classList.toggle('act',!!pm);var cz=window.ptrIsCash&&window.ptrIsCash()?'none':'';if(sp.style.display!==cz)sp.style.display=cz;}
+}
+function q(){if(!raf)raf=requestAnimationFrame(upd);}
+window.addEventListener('scroll',q,{passive:true});window.addEventListener('resize',q);
+(window.ptrReg||function(f){(window.__ptrQ=window.__ptrQ||[]).push(f);})(q);
+q();
+})();
+(function(){
+var FI='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="#fff" d="M3 5h18v2l-7 7v5l-4 2v-7L3 7z"/></svg>';
+var CSS='@media(min-width:1024px){'+
+'[class*="AllFiltersDrawer-module"][class*="__mobileDrawer"] dialog{left:0!important;right:auto!important;margin-left:0!important;margin-right:auto!important}'+
+'#ptr-ftab{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:39;display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 8px;background:#0A3161;color:#fff;border:0;border-radius:0 10px 10px 0;box-shadow:2px 2px 10px rgba(0,0,0,.25);cursor:pointer;font:inherit;font-weight:800;font-size:13px;letter-spacing:2px}'+
+'#ptr-ftab span{writing-mode:vertical-rl;transform:rotate(180deg)}'+
+'#ptr-ftab:hover{background:#C8102E}'+
+'#ptr-mini .c.f{border-color:#0A3161;background:#0A3161;color:#fff!important}'+
+'}@media(max-width:1023px){#ptr-ftab{display:none!important}}';
+function css(){if(!document.getElementById('ptr-ftab-css')){var s=document.createElement('style');s.id='ptr-ftab-css';s.textContent=CSS;document.head.appendChild(s);}}
+function fbtn(){var b=document.querySelectorAll('[class*="BigSearchBox-module"] button');for(var i=0;i<b.length;i++){if(/^\s*Filters/.test(b[i].textContent||''))return b[i];}var a=document.querySelectorAll('button');for(var j=0;j<a.length;j++){if((a[j].textContent||'').trim()==='Filters'&&a[j].offsetParent!==null)return a[j];}return null;}
+function dlg(){return document.querySelector('[class*="AllFiltersDrawer-module"] dialog');}
+function openF(){var d=dlg();if(d&&d.open)return;var b=fbtn();if(b)b.click();setTimeout(watch,300);}
+var lt=null;
+function closeF(){var d=dlg();if(!d||!d.open)return;var sel=document.activeElement;if(sel&&d.contains(sel)&&/^(INPUT|SELECT|TEXTAREA)$/.test(sel.tagName)&&sel.type!=='checkbox'&&sel.type!=='radio'&&sel.type!=='range')return;var c=new Event('cancel',{cancelable:true});d.dispatchEvent(c);if(d.open){try{d.close();}catch(e){}}}
+function watch(){var d=dlg();if(!d||d.__ptrW)return;d.__ptrW=1;
+  d.addEventListener('mousemove',function(e){if(!d.open)return;var r=d.getBoundingClientRect();if(e.clientX>r.right+30){if(!lt)lt=setTimeout(function(){lt=null;closeF();},600);}else{clearTimeout(lt);lt=null;}});}
+function strip(){return document.querySelector('.ptr5.ptrB');}
+var tab=null,ht=null;
+function ensure(){
+  if(window.innerWidth<1024||!strip())return;
+  css();
+  var m=document.getElementById('ptr-mini');
+  if(m&&!m.querySelector('.c.f')){var b=document.createElement('button');b.type='button';b.className='c f';b.innerHTML=FI+'<span>Filters</span>';b.addEventListener('click',openF);var form=m.querySelector('form');if(form&&form.nextSibling)form.parentNode.insertBefore(b,form.nextSibling);else m.querySelector('.in').appendChild(b);}
+}
+var raf=0;function q(){if(!raf)raf=requestAnimationFrame(function(){raf=0;ensure();});}
+window.addEventListener('scroll',q,{passive:true});window.addEventListener('resize',q);
+(window.ptrReg||function(f){(window.__ptrQ=window.__ptrQ||[]).push(f);})(q);
+q();setTimeout(q,1500);
+})();
+
+}catch(e){try{console.warn('PTR module 10979',e)}catch(_){}}
+/* [10980] */
+try{
+(function(){
+var G='<svg viewBox="0 0 48 48" width="16" height="16" aria-hidden="true"><path fill="#4285F4" d="M45 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8c-.5 2.7-2.1 5-4.4 6.6v5.5h7.1c4.2-3.9 6.5-9.6 6.5-16.1z"/><path fill="#34A853" d="M24 46c5.9 0 10.9-2 14.5-5.3l-7.1-5.5c-2 1.3-4.5 2.1-7.4 2.1-5.7 0-10.5-3.8-12.2-9H4.5v5.7C8.1 41.1 15.5 46 24 46z"/><path fill="#FBBC05" d="M11.8 28.3c-.4-1.3-.7-2.7-.7-4.3s.3-3 .7-4.3V14H4.5C3 17 2 20.4 2 24s1 7 2.5 10l7.3-5.7z"/><path fill="#EA4335" d="M24 10.7c3.2 0 6.1 1.1 8.4 3.3l6.3-6.3C34.9 4.2 29.9 2 24 2 15.5 2 8.1 6.9 4.5 14l7.3 5.7c1.7-5.2 6.5-9 12.2-9z"/></svg>';
+var SH='<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="#0A3161" d="M12 1.5 21 4.2 20.3 12.8C19.8 17.6 16.3 20.6 12 22.5 7.7 20.6 4.2 17.6 3.7 12.8L3 4.2Z"/><path fill="#FBBC04" d="m12 6.2 1.3 2.7 3 .4-2.2 2.1.5 3-2.6-1.4-2.6 1.4.5-3-2.2-2.1 3-.4Z"/></svg>';
+var TR='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="#C8102E" d="M1 6h13v9h1V9h4.2L23 12.6V17h-2a2.5 2.5 0 0 1-5 0H9a2.5 2.5 0 0 1-5 0H1Zm15.5 4.5V13h5l-2.5-2.5ZM6.5 15.8a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4Zm12 0a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4Z"/></svg>';
+var MAXMI=74999;
+var CSS='#ptr-vmini{position:fixed;left:0;right:0;top:56px;z-index:40;background:#fff;border-bottom:1px solid #e3e6ec;box-shadow:0 4px 10px -6px rgba(0,0,0,.25);transform:translateY(-120%);opacity:0;transition:opacity .18s ease;pointer-events:none}'+
+'#ptr-vmini.on{transform:none;opacity:1;pointer-events:auto}'+
+'#ptr-vmini .in{max-width:1180px;margin:0 auto;padding:6px 14px;display:flex;align-items:center;justify-content:center;gap:14px;height:50px;box-sizing:border-box}'+
+'#ptr-vmini form{flex:1 1 auto;display:flex;align-items:center;min-width:0;border:1px solid #cfd5df;border-radius:999px;padding:0 4px 0 12px;height:32px;background:#f7f8fa}'+
+'#ptr-vmini input{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:14px;outline:0;color:#111}'+
+'#ptr-vmini form button{border:0;background:#0A3161;color:#fff;border-radius:999px;height:24px;padding:0 12px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}'+
+'#ptr-vmini .c{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:34px;height:auto;padding:3px 16px;border:1.5px solid #0A3161;border-radius:999px;background:#fff;color:#111!important;text-decoration:none!important;font:inherit;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}'+
+'#ptr-vmini .c.g{border-color:#FBBC04;background:#fffdf5}#ptr-vmini .c.d{border-color:#C8102E}#ptr-vmini .c b{color:#C8102E}#ptr-vmini .t2{line-height:1.15;text-align:left}#ptr-vmini .t2 small{display:block;font-size:11px;font-weight:600;color:#C8102E}'+
+'@media(min-width:1024px){html.ptr-vbar [class*="VDPHeader-module"][class*="__header"]{margin-bottom:52px!important}html.ptr-vbar [class*="SingleCTA-module"][class*="__stickyButtons"]{top:calc(var(--ptrvb,110px) + 12px)!important}}'+
+'@media(max-width:1023px){#ptr-vmini{display:none!important}}'+
+'.ptrV-ov{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:14px}'+
+'.ptrV-md{position:relative;background:#fff;border-radius:14px;max-width:460px;width:100%;max-height:90vh;overflow:auto;padding:22px 20px 18px;box-sizing:border-box;font-family:inherit;color:#111;border-top:6px solid #0A3161}'+
+'.ptrV-md h3{margin:0 0 4px;font-size:22px;color:#0A3161}.ptrV-md .q{margin:0 0 12px;font-weight:700;color:#C8102E}.ptrV-md ul{margin:0 0 12px;padding-left:20px}.ptrV-md li{margin:0 0 7px;line-height:1.4}'+
+'.ptrV-md .f{font-size:12.5px;color:#555;margin:0 0 14px;line-height:1.4}.ptrV-md .b{display:block;text-align:center;padding:12px;border-radius:8px;font-weight:700;text-decoration:none!important;margin-top:8px}.ptrV-md .b1{background:#C8102E;color:#fff!important}.ptrV-md .b2{background:#f1f3f7;color:#0A3161!important}'+
+'.ptrV-x{position:absolute;top:8px;right:10px;border:0;background:#f2f2f2;border-radius:50%;width:34px;height:34px;font-size:22px;line-height:34px;cursor:pointer;color:#333}';
+function css(){if(!document.getElementById('ptr-vmini-css')){var s=document.createElement('style');s.id='ptr-vmini-css';s.textContent=CSS;document.head.appendChild(s);}}
+function isVdp(){return /^\/inventory\/[^\/]+-[A-HJ-NPR-Z0-9]{17}\/?$/i.test(location.pathname);}
+function veh(){var s=document.querySelectorAll('script[type="application/ld+json"]');for(var i=0;i<s.length;i++){try{var o=JSON.parse(s[i].textContent);if(o&&o['@type']==='Vehicle')return o;}catch(e){}}return null;}
+function info(){var v=veh();var p=location.pathname;
+  var isNew=v?/New/i.test(String(v.itemCondition||'')):/^\/inventory\/New-/i.test(p);
+  var mi=null;if(v&&v.mileageFromOdometer){mi=parseInt(v.mileageFromOdometer.value,10);if(isNaN(mi))mi=null;}
+  var ok=isNew||(mi!==null&&mi<=MAXMI);
+  return {ok:ok,isNew:isNew,known:!!v};}
+function pop(isNew){
+  var o=document.createElement('div');o.className='ptrV-ov';
+  var q=isNew?'Included on every new vehicle.':'Included on this vehicle. Covers every used vehicle under 75,000 miles.';
+  o.innerHTML='<div class="ptrV-md" role="dialog" aria-modal="true" aria-label="The Patriot Pledge"><button class="ptrV-x" aria-label="Close">&times;</button><h3>The Patriot Pledge</h3><p class="q">'+q+' Nothing to sign up for.</p><ul><li><b>Lifetime powertrain protection plan*</b></li><li><b>10 years</b> of 24/7/365 roadside assistance</li><li><b>1-year maintenance:</b> oil changes, tire rotations and inspections</li><li><b>12-month</b> interior/exterior protection</li><li><b>Delivery included</b> within 100 miles of our dealership</li></ul><p class="f">*Lifetime coverage stays in force when the BG Lifetime Protection Plan service schedule is followed. See the full Pledge for details.</p><a class="b b1" href="/the-patriot-pledge">See the Full Patriot Pledge</a><a class="b b2" href="/ship-your-vehicle-to-your-door">Patriot Delivers: We Deliver Nationwide</a></div>';
+  function close(){o.remove();document.removeEventListener('keydown',k);}function k(ev){if(ev.key==='Escape')close();}
+  o.addEventListener('click',function(ev){if(ev.target===o||ev.target.className==='ptrV-x')close();});document.addEventListener('keydown',k);document.body.appendChild(o);
+  var x=o.querySelector('.ptrV-x');if(x)x.focus();}
+var bar=null,nav=null,raf=0,sig='';
+function navEl(){if(nav&&document.body.contains(nav))return nav;var c=document.querySelectorAll('[class*="NavBar-module"]');for(var i=0;i<c.length;i++){if(c[i].offsetHeight>30){nav=c[i];return nav;}}return null;}
+function build(f){
+  css();var s=location.pathname+'|'+f.ok+'|'+f.isNew;
+  if(bar&&document.body.contains(bar)&&sig===s)return bar;
+  if(!bar||!document.body.contains(bar)){bar=document.createElement('div');bar.id='ptr-vmini';bar.setAttribute('aria-hidden','true');document.body.appendChild(bar);}
+  sig=s;
+  var h='<div class="in">';
+  if(f.ok)h+='<button type="button" class="c p">'+SH+'<span>Patriot Pledge <i>Included</i></span></button>';
+  h+='<button type="button" class="c g">'+G+'<span><b>2,200+</b> 5<span style="color:#FBBC04;font-size:15px">&#9733;</span> Google Reviews</span></button>';
+  h+='<a class="c d" href="/ship-your-vehicle-to-your-door">'+TR+'<span class="t2">We Deliver Nationwide'+(f.ok?'<small>Delivery Included Within 100 Miles</small>':'')+'</span></a>';
+  h+='</div>';bar.innerHTML=h;
+  var p=bar.querySelector('.c.p');if(p)p.addEventListener('click',function(){pop(f.isNew);});
+  bar.querySelector('.c.g').addEventListener('click',function(){var a=document.querySelector('a.ptr5.vdp');if(a)a.click();else location.href='/car-delivery-reviews';});
+  return bar;}
+function upd(){raf=0;
+  if(window.innerWidth<1024||!isVdp()){if(bar)bar.classList.remove('on');document.documentElement.classList.remove('ptr-vbar');return;}
+  var f=info();if(!f.known&&!/^\/inventory\/New-/i.test(location.pathname)){if(bar)bar.classList.remove('on');return;}
+  var b=build(f);var n=navEl();var nb=n?Math.max(0,Math.round(n.getBoundingClientRect().bottom)):56;var hd=document.querySelector('[class*="VDPHeader-module"][class*="__header"]');var hb=hd?Math.round(hd.getBoundingClientRect().bottom):0;var tp=Math.max(nb,hb);b.style.top=tp+'px';document.documentElement.style.setProperty('--ptrvb',(tp+(b.offsetHeight||51))+'px');
+  var show=true;document.documentElement.classList.add('ptr-vbar');
+  if(show!==b.classList.contains('on')){b.classList.toggle('on',show);b.setAttribute('aria-hidden',show?'false':'true');}}
+function q(){if(!raf)raf=requestAnimationFrame(upd);}
+window.addEventListener('scroll',q,{passive:true});window.addEventListener('resize',q);
+(window.ptrReg||function(f){(window.__ptrQ=window.__ptrQ||[]).push(f);})(q);
+q();setTimeout(q,1500);
+})();
+
+}catch(e){try{console.warn('PTR module 10980',e)}catch(_){}}
+/* [10982] */
+try{
+(function(){
+var G='<svg viewBox="0 0 48 48" width="14" height="14" aria-hidden="true"><path fill="#4285F4" d="M45 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8c-.5 2.7-2.1 5-4.4 6.6v5.5h7.1c4.2-3.9 6.5-9.6 6.5-16.1z"/><path fill="#34A853" d="M24 46c5.9 0 10.9-2 14.5-5.3l-7.1-5.5c-2 1.3-4.5 2.1-7.4 2.1-5.7 0-10.5-3.8-12.2-9H4.5v5.7C8.1 41.1 15.5 46 24 46z"/><path fill="#FBBC05" d="M11.8 28.3c-.4-1.3-.7-2.7-.7-4.3s.3-3 .7-4.3V14H4.5C3 17 2 20.4 2 24s1 7 2.5 10l7.3-5.7z"/><path fill="#EA4335" d="M24 10.7c3.2 0 6.1 1.1 8.4 3.3l6.3-6.3C34.9 4.2 29.9 2 24 2 15.5 2 8.1 6.9 4.5 14l7.3 5.7c1.7-5.2 6.5-9 12.2-9z"/></svg>';
+var SH='<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="#0A3161" d="M12 1.5 21 4.2 20.3 12.8C19.8 17.6 16.3 20.6 12 22.5 7.7 20.6 4.2 17.6 3.7 12.8L3 4.2Z"/><path fill="#FBBC04" d="m12 6.2 1.3 2.7 3 .4-2.2 2.1.5 3-2.6-1.4-2.6 1.4.5-3-2.2-2.1 3-.4Z"/></svg>';
+var TR='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="#C8102E" d="M1 6h13v9h1V9h4.2L23 12.6V17h-2a2.5 2.5 0 0 1-5 0H9a2.5 2.5 0 0 1-5 0H1Zm15.5 4.5V13h5l-2.5-2.5ZM6.5 15.8a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4Zm12 0a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4Z"/></svg>';
+var MAXMI=74999;
+var CSS='#ptr-mbar{position:fixed;left:0;right:0;top:0;z-index:40;background:#fff;border-bottom:1px solid #e3e6ec;box-shadow:0 3px 8px -5px rgba(0,0,0,.3);display:none;padding:0 8px;box-sizing:border-box}'+
+'#ptr-mbar.on{display:flex}'+
+'#ptr-mrow{display:flex;order:5;flex:none;width:auto;max-width:100%;margin:0;box-sizing:border-box;padding:0 4px 0 12px;border-top:1px solid #eef0f4;background:transparent}'+
+'#ptr-mbar>*,#ptr-mrow>*{flex:1 1 auto;min-width:0;display:flex;align-items:center;justify-content:center;gap:4px;height:36px;padding:0 4px;border:0;border-right:1px solid #eef0f4;background:#fff;color:#111!important;text-decoration:none!important;font:inherit;font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent}'+
+'#ptr-mbar>*:last-child,#ptr-mrow>*:last-child{border-right:0}#ptr-mbar svg,#ptr-mrow svg{flex:none}#ptr-mbar b,#ptr-mrow b{color:#C8102E}#ptr-mbar .s,#ptr-mrow .s{color:#FBBC04}'+
+'@media(min-width:1024px){#ptr-mbar,#ptr-mrow{display:none!important}}'+
+'[class*="MobileStickyCTA-module"][class*="__mobileCTA"].ptr-hasrow{display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;align-items:stretch!important;height:auto!important;max-height:none!important;min-height:0!important;overflow:hidden!important}'+
+'.ptr-hasrow>[class*="MobileStickyCTA-module"][class*="__prices"]{flex:none!important;width:auto!important;height:auto!important}'+
+'.ptrM-ov{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:14px}'+
+'.ptrM-md{position:relative;background:#fff;border-radius:14px;max-width:460px;width:100%;max-height:90vh;overflow:auto;padding:22px 20px 18px;box-sizing:border-box;font-family:inherit;color:#111;border-top:6px solid #0A3161}'+
+'.ptrM-md h3{margin:0 0 4px;font-size:21px;color:#0A3161}.ptrM-md .q{margin:0 0 12px;font-weight:700;color:#C8102E}.ptrM-md ul{margin:0 0 12px;padding-left:20px}.ptrM-md li{margin:0 0 7px;line-height:1.4}'+
+'.ptrM-md .f{font-size:12.5px;color:#555;margin:0 0 14px;line-height:1.4}.ptrM-md .b{display:block;text-align:center;padding:12px;border-radius:8px;font-weight:700;text-decoration:none!important;margin-top:8px}.ptrM-md .b1{background:#C8102E;color:#fff!important}.ptrM-md .b2{background:#f1f3f7;color:#0A3161!important}'+
+'.ptrM-x{position:absolute;top:8px;right:10px;border:0;background:#f2f2f2;border-radius:50%;width:34px;height:34px;font-size:22px;line-height:34px;cursor:pointer;color:#333}';
+function css(){if(!document.getElementById('ptr-mbar-css')){var s=document.createElement('style');s.id='ptr-mbar-css';s.textContent=CSS;document.head.appendChild(s);}}
+function isVdp(){return /^\/inventory\/[^\/]+-[A-HJ-NPR-Z0-9]{17}\/?$/i.test(location.pathname);}
+function veh(){var s=document.querySelectorAll('script[type="application/ld+json"]');for(var i=0;i<s.length;i++){try{var o=JSON.parse(s[i].textContent);if(o&&o['@type']==='Vehicle')return o;}catch(e){}}return null;}
+function vinfo(){var v=veh();var isNew=v?/New/i.test(String(v.itemCondition||'')):/^\/inventory\/New-/i.test(location.pathname);
+  var mi=null;if(v&&v.mileageFromOdometer){mi=parseInt(v.mileageFromOdometer.value,10);if(isNaN(mi))mi=null;}
+  return {ok:isNew||(mi!==null&&mi<=MAXMI),isNew:isNew,known:!!v||isNew};}
+function pop(isNew){
+  var o=document.createElement('div');o.className='ptrM-ov';
+  var q=isNew?'Included on every new vehicle.':'Included on this vehicle. Covers every used vehicle under 75,000 miles.';
+  o.innerHTML='<div class="ptrM-md" role="dialog" aria-modal="true" aria-label="The Patriot Pledge"><button class="ptrM-x" aria-label="Close">&times;</button><h3>The Patriot Pledge</h3><p class="q">'+q+' Nothing to sign up for.</p><ul><li><b>Lifetime powertrain protection plan*</b></li><li><b>10 years</b> of 24/7/365 roadside assistance</li><li><b>1-year maintenance:</b> oil changes, tire rotations and inspections</li><li><b>12-month</b> interior/exterior protection</li><li><b>Delivery included</b> within 100 miles of our dealership</li></ul><p class="f">*Lifetime coverage stays in force when the BG Lifetime Protection Plan service schedule is followed. See the full Pledge for details.</p><a class="b b1" href="/the-patriot-pledge">See the Full Patriot Pledge</a><a class="b b2" href="/ship-your-vehicle-to-your-door">Patriot Delivers: We Deliver Nationwide</a></div>';
+  function close(){o.remove();document.removeEventListener('keydown',k);}function k(ev){if(ev.key==='Escape')close();}
+  o.addEventListener('click',function(ev){if(ev.target===o||ev.target.className==='ptrM-x')close();});document.addEventListener('keydown',k);document.body.appendChild(o);}
+var bar=null,nav=null,raf=0,sig='';
+function navEl(){if(nav&&document.body.contains(nav)&&nav.offsetHeight>30)return nav;nav=null;var c=document.querySelectorAll('[class*="NavBar-module"]');for(var i=0;i<c.length;i++){if(c[i].offsetHeight>30){nav=c[i];return nav;}}return null;}
+function fill(el,mode,f){
+  var s=mode+'|'+location.pathname+'|'+(f?f.ok+'|'+f.isNew:'');
+  if(el.getAttribute('data-sig')===s)return el;el.setAttribute('data-sig',s);var bar=el;
+  var showP=mode==='srp'||(f&&f.ok);
+  var h='';
+  if(showP)h+='<button type="button" class="p">'+SH+'<span>Patriot Pledge</span></button>';
+  h+='<button type="button" class="g">'+G+'<span><b>2,200+</b> 5<span class="s">&#9733;</span></span></button>';
+  h+='<a class="d" href="/ship-your-vehicle-to-your-door">'+TR+'<span>Nationwide Delivery</span></a>';
+  bar.innerHTML=h;
+  var p=bar.querySelector('.p');
+  if(p)p.addEventListener('click',function(){if(mode==='srp'){var b=document.querySelector('.ptrB .ptrB-p');if(b){b.click();return;}}pop(mode==='vdp'?f.isNew:true);});
+  bar.querySelector('.g').addEventListener('click',function(){var a=document.querySelector(mode==='vdp'?'a.ptr5.vdp':'.ptr5.bn.srp');if(a)a.click();else location.href='/car-delivery-reviews';});
+  return bar;}
+function build(mode,f){css();if(!bar||!document.body.contains(bar)){bar=document.createElement('div');bar.id='ptr-mbar';document.body.appendChild(bar);}return fill(bar,mode,f);}
+var row=null;
+function rowIn(cta,f){css();if(!row){row=document.createElement('div');row.id='ptr-mrow';}if(row.parentNode!==cta||cta.lastChild!==row){cta.appendChild(row);}cta.classList.add('ptr-hasrow');row.style.display='';fill(row,'vdp',f);}
+function hide(){if(bar)bar.classList.remove('on');if(row)row.style.display='none';}
+function locked(){var m=document.querySelectorAll('[class*="MobileMenu-module"][class*="__dialog"]');for(var i=0;i<m.length;i++){if(m[i].offsetHeight>100)return true;}return false;}
+function upd(){raf=0;
+  if(window.innerWidth>=1024){hide();return;}
+  if(locked()){if(bar)bar.classList.remove('on');return;}
+  var n=navEl();var nb=n?Math.max(0,Math.round(n.getBoundingClientRect().bottom)):0;
+  if(isVdp()){
+    var f=vinfo();if(!f.known){hide();return;}
+    var cta=document.querySelector('[class*="MobileStickyCTA-module"][class*="__mobileCTA"]');
+    if(cta){if(bar)bar.classList.remove('on');rowIn(cta,f);if(n&&getComputedStyle(cta).position==='sticky'){var tv=nb+'px';if(cta.style.top!==tv)cta.style.setProperty('top',tv,'important');}return;}
+    if(row)row.style.display='none';
+    var b=build('vdp',f);b.style.top=nb+'px';b.classList.toggle('on',window.scrollY>200);
+    return;}
+  var strip=document.querySelector('.ptr5.ptrB');
+  if(!strip){hide();return;}
+  var b2=build('srp',null);b2.style.top=nb+'px';
+  b2.classList.toggle('on',strip.getBoundingClientRect().bottom<nb+4);}
+function q(){if(!raf)raf=requestAnimationFrame(upd);}
+window.addEventListener('scroll',q,{passive:true});window.addEventListener('resize',q);
+(window.ptrReg||function(f){(window.__ptrQ=window.__ptrQ||[]).push(f);})(q);
+q();setTimeout(q,1500);
+try{new MutationObserver(q).observe(document.body,{attributes:true,attributeFilter:['style','class']});new MutationObserver(q).observe(document.documentElement,{attributes:true,attributeFilter:['style']});}catch(e){}
+})();
+
+}catch(e){try{console.warn('PTR module 10982',e)}catch(_){}}
+/* [10989] */
+try{
+(function(){
+var MINV=1e9;
+var CSS=
+/* #2 Ask AI: compact round icon */
+'[class*="FloatingChatButton-module"][class*="__floatingChatButton"]{width:auto!important;min-width:0!important;max-width:none!important;padding:0!important;border-radius:50%!important;background:transparent!important;box-shadow:none!important;border:0!important}'+
+'[class*="FloatingChatButton-module"][class*="__floatingChatButton"] [class*="__textCtn"]{display:none!important}'+
+'[class*="FloatingChatButton-module"][class*="__floatingChatButton"] [class*="__iconCtn"]{width:54px!important;height:54px!important;border-radius:50%!important;box-shadow:0 3px 12px rgba(0,0,0,.28)!important;margin:0!important}'+
+'[class*="FloatingChatButton-module"][class*="__floatingChatButton"] [class*="__iconCtn"] svg{width:28px!important;height:28px!important}'+
+'@media(max-width:1023px){[class*="FloatingChatButton-module"][class*="__floatingChatButton"] [class*="__iconCtn"]{width:46px!important;height:46px!important}[class*="FloatingChatButton-module"][class*="__floatingChatButton"] [class*="__iconCtn"] svg{width:24px!important;height:24px!important}}'+
+/* #3 mobile SRP: three trust boxes in one short row */
+'@media(max-width:820px){'+
+ 'html body .ptr5.ptrB.ptrB{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important;overflow:visible!important;margin:2px 0 8px!important;padding:0!important}'+
+ 'html body .ptr5.ptrB>.ptr5.bn,html body .ptr5.ptrB>.ptrB-c{grid-column:auto!important;flex:none!important;width:auto!important;min-width:0!important;min-height:0!important;height:auto!important;padding:7px 3px!important;margin:0!important;border-width:1.5px!important;border-radius:8px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;text-align:center!important;box-shadow:none!important;line-height:1.15!important}'+
+ 'html body .ptr5.ptrB>.ptr5.bn .ptr5-s{display:none!important}html body .ptr5.ptrB>.ptr5.bn .ptr5-g{width:16px!important;height:16px!important}'+
+ 'html body .ptr5.ptrB>.ptr5.bn .ptr5-t{font-size:11.5px!important;font-weight:800!important;letter-spacing:0!important}'+
+ 'html body .ptr5.ptrB>.ptrB-c{font-size:11.5px!important;font-weight:800!important}html body .ptr5.ptrB>.ptrB-c svg{width:17px!important;height:17px!important}html body .ptr5.ptrB>.ptrB-c small{display:none!important}html body .ptr5.ptrB>.ptrB-c .i{display:none!important}'+
+'}'+
+/* #6 SRP cards: no stretched dead space */
+'@media(min-width:821px){[class*="Inventory-module"][class*="__vehiclesListContent"]{align-items:start!important}}'+
+/* #7 VDP view counter card hidden until script decides */
+'[class*="ViewCountCard-module"][class*="__viewCount"]:not(.ptr-vc-ok){display:none!important}';
+CSS+='.ptr-mi{font-size:14px;font-weight:600;color:#555;margin:2px 0 6px;line-height:1.2}@media(max-width:820px){.ptr-mi{font-size:13.5px}}';var st=document.createElement('style');st.id='ptr-ux-css';st.textContent=CSS;document.head.appendChild(st);
+function vc(){
+  var c=document.querySelectorAll('[class*="ViewCountCard-module"][class*="__viewCount"]');
+  for(var i=0;i<c.length;i++){var n=parseInt((c[i].textContent.match(/(\d[\d,]*)/)||['','0'])[1].replace(/,/g,''),10);
+    var card=c[i].closest('[class*="VDPCard-module"][class*="__vdpCard"]')||c[i];
+    if(n>=MINV){c[i].classList.add('ptr-vc-ok');card.style.display='';}else{card.style.display='none';}}
+}
+var RX=/^\s*Make (?:us )?an Offer\s*$/i,NEW='Questions on Price?';RX=/(?!)/;
+function relabel(){
+  var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n,l=[];
+  var TX={'No trade-in required, but top dollar given each time':'No trade-in required, but we make a fair, competitive offer on every trade'};
+  while((n=w.nextNode())){if(RX.test(n.nodeValue)){if(!(n.parentElement&&n.parentElement.closest('[aria-label="Vehicle Card"],.ptrL-md')))l.push(n);}else{var tk=n.nodeValue.trim();if(TX[tk])n.nodeValue=n.nodeValue.replace(tk,TX[tk]);}}
+  for(var i=0;i<l.length;i++){l[i].nodeValue=NEW;var b=l[i].parentElement&&l[i].parentElement.closest('a,button');if(b&&RX.test(b.getAttribute('aria-label')||''))b.setAttribute('aria-label',NEW);}
+}
+var DM={'Make an offer for this vehicle':'Questions on price?','Your offer':'Have a price in mind? (optional)','Offer':'Your price','Submit offer':'Send','Your Offer ($) *':'Your Price ($) *','Send My Offer':'Send'};
+function dlg(){
+  var ds=document.querySelectorAll('dialog,[role=dialog]');
+  for(var i=0;i<ds.length;i++){var d=ds[i];if(!d.offsetHeight)continue;var tx=d.textContent;if(!/offer for this vehicle|Questions on price\?/i.test(tx))continue;
+    var w=document.createTreeWalker(d,NodeFilter.SHOW_TEXT),n,hit=0;
+    while((n=w.nextNode())){var k=n.nodeValue.trim();if(DM[k]){n.nodeValue=n.nodeValue.replace(k,DM[k]);hit=1;}}
+    var ins=d.querySelectorAll('input[placeholder="Offer"]');for(var j=0;j<ins.length;j++){ins[j].placeholder='Your price';hit=1;}
+  }
+}
+function vehOf(c){var k=Object.keys(c).find(function(x){return x.indexOf('__reactFiber')===0;});var f=k&&c[k],n=0;
+  while(f&&n<20){var p=f.memoizedProps;if(p&&p.vehicle&&typeof p.vehicle==='object'&&('odometer' in p.vehicle))return p.vehicle;f=f.return;n++;}return null;}
+function miles(){
+  var cs=document.querySelectorAll('[aria-label="Vehicle Card"]');
+  for(var i=0;i<cs.length;i++){var c=cs[i];var a=c.querySelector('a[href*="/inventory/"]');var href=a?a.getAttribute('href'):'';
+    var ex=c.querySelector('.ptr-mi');
+    var v=vehOf(c);if(!v)continue;var od=parseInt(v.odometer,10);var cond=String(v.car_condition||v.condition||'');
+    var isNew=/\/inventory\/New-/i.test(href)||/^new/i.test(cond);
+    var parts=[isNew?'New':'Used'];
+    if(!isNew&&od>0)parts.push(od.toLocaleString('en-US')+' miles');
+    if(v.stock_number)parts.push('Stock #'+v.stock_number);
+    var txt=parts.join(' \u00b7 ');
+    if(ex){if(ex.textContent!==txt)ex.textContent=txt;continue;}
+    var h=c.querySelector('h4,h3,h2');if(!h||!h.parentNode)continue;
+    var d=document.createElement('div');d.className='ptr-mi';d.textContent=txt;h.parentNode.insertBefore(d,h.nextSibling);}
+}
+function equal(){
+  var cs=[].slice.call(document.querySelectorAll('[aria-label="Vehicle Card"]'));var pcs=[];
+  for(var i=0;i<cs.length;i++){var pc=cs[i].querySelector('[class*="DetailedPricing-module"][class*="__card"]');pcs.push(pc);if(pc&&pc.__ptrEq){pc.style.minHeight='';pc.__ptrEq=0;}}
+  if(window.innerWidth<821)return;
+  var rows={};for(var j=0;j<cs.length;j++){if(!cs[j].offsetHeight)continue;var k=Math.round(cs[j].getBoundingClientRect().top+window.scrollY);(rows[k]=rows[k]||[]).push(j);}
+  for(var r in rows){var ix=rows[r];if(ix.length<2)continue;var hs=ix.map(function(x){return cs[x].offsetHeight;});var mn=Math.min.apply(null,hs);
+    var el=hs.filter(function(h){return h<=mn+130;});var tg=Math.max.apply(null,el);
+    for(var m=0;m<ix.length;m++){var h=hs[m],pc=pcs[ix[m]];if(pc&&h<tg&&h<=mn+130){pc.style.minHeight=(pc.offsetHeight+(tg-h))+'px';pc.__ptrEq=1;}}}
+}
+var t=0;function go(){t=0;try{vc();relabel();dlg();}catch(e){}try{miles();}catch(e){}try{equal();}catch(e){}}
+function q(){if(!t)t=setTimeout(go,300);}
+(window.ptrReg||function(f){(window.__ptrQ=window.__ptrQ||[]).push(f);})(q);
+/* page changes come from the shared PTR scheduler (tag 10925) */
+q();window.addEventListener('resize',q);setTimeout(q,1200);
+})();
+
+}catch(e){try{console.warn('PTR module 10989',e)}catch(_){}}
+/* [10994] */
+try{
+(function(){
+var MIN=50,W=['Popular!','Hot!','In High Demand!'],OFF=Math.floor(Math.random()*3);
+var CSS='.ptrHot{position:absolute;top:10px;left:10px;z-index:4;display:inline-flex;align-items:center;gap:5px;max-width:calc(100% - 20px);box-sizing:border-box;background:#C8102E;color:#fff!important;border-radius:999px;padding:5px 11px 5px 8px;font-family:inherit;font-size:13px;font-weight:800;line-height:1.15;box-shadow:0 2px 8px rgba(0,0,0,.3);pointer-events:none;white-space:nowrap}'+
+'.ptrHot.vp{z-index:1}@media(min-width:1024px){.ptrHot.vp{font-size:15px;padding:7px 15px 7px 11px;top:14px;left:14px}}.ptrHot .w{display:inline-block}.ptrHot .n{font-weight:600;overflow:hidden;text-overflow:ellipsis}'+
+'.ptrHot.v{position:relative;top:auto;left:auto;margin:0 0 12px;font-size:15px;padding:8px 15px 8px 11px;pointer-events:none}'+
+'@media(max-width:820px){.ptrHot{font-size:12px;padding:4px 9px 4px 7px;top:8px;left:8px}.ptrHot.v{font-size:14px;padding:7px 13px 7px 10px;margin:4px 0 10px}}';
+var st=document.createElement('style');st.id='ptr-hot-css';st.textContent=CSS;document.head.appendChild(st);
+var C={};
+function parse(s){var o={};String(s||'').split(',').forEach(function(p){var a=p.split(':');if(a.length===2){var n=parseInt(a[1],10);if(n>=MIN)o[a[0].toUpperCase()]=n;}});return o;}
+function topN(o,n){var r={};Object.keys(o).sort(function(x,y){return o[y]-o[x];}).slice(0,n).forEach(function(k){r[k]=o[k];});return r;}
+function get(k){var s=window[k]||'';if(!C[k]||C[k].s!==s)C[k]={s:s,m:topN(parse(s),k==='__ptrViewsNew'?40:35)};return C[k].m;}
+function map(){return {u:get('__ptrViews'),n:get('__ptrViewsNew')};}
+function isNewPath(u){return /\/inventory\/New-/i.test(String(u||''));}
+function look(m,v,nw){return nw?(m.n[v]||0):(m.u[v]||0);}
+function vinOf(u){var m=String(u||'').split('?')[0].match(/([A-HJ-NPR-Z0-9]{17})\/?$/i);return m?m[1].toUpperCase():null;}
+function fmt(n){return n.toLocaleString('en-US');}
+function badge(n,k,v,nw){var b=document.createElement('div');b.className='ptrHot'+(v?' v':'');b.setAttribute('data-k',k);
+  b.innerHTML='<span aria-hidden="true">&#128293;</span><span class="n">'+fmt(Math.floor(n/10)*10)+'+ recent views</span>';return b;}
+function srp(m){
+  var cs=document.querySelectorAll('[aria-label="Vehicle Card"]');
+  for(var i=0;i<cs.length;i++){var c=cs[i];var a=c.querySelector('a[href*="/inventory/"]');var v=a&&vinOf(a.getAttribute('href'));
+    var host=c.firstElementChild;if(!host)continue;var ex=host.querySelector(':scope > .ptrHot');
+    var nw=a&&isNewPath(a.getAttribute('href'));var n=v&&look(m,v,nw);
+    if(!n){if(ex)ex.remove();continue;}
+    if(ex&&ex.getAttribute('data-vin')===v)continue;if(ex)ex.remove();
+    if(getComputedStyle(host).position==='static')host.style.position='relative';
+    var b=badge(n,i,false,nw);b.setAttribute('data-vin',v);host.appendChild(b);}
+}
+function photoHost(){
+  var m=document.querySelector('main')||document.body;var es=m.querySelectorAll('span,p,div');
+  for(var i=0;i<es.length;i++){var e=es[i];if(e.children.length||!e.offsetHeight)continue;if(!/^\s*\d+\s*\/\s*\d+\s*$/.test(e.textContent))continue;
+    var h=e.offsetParent;while(h&&h.getBoundingClientRect().width<200)h=h.offsetParent;if(h&&h!==document.body&&h.getBoundingClientRect().height>120)return h;}
+  var im=m.querySelectorAll('img');for(var j=0;j<im.length;j++){var r=im[j].getBoundingClientRect();if(r.width>250&&r.height>150){var a=im[j].parentElement;while(a&&a!==m&&getComputedStyle(a).position==='static')a=a.parentElement;if(a&&a!==m)return a;}}
+  return null;}
+function vdp(m){
+  var v=vinOf(location.pathname);var old=document.querySelectorAll('.ptrHot.v,.ptrHot.vp');
+  var nw=isNewPath(location.pathname);var n=v&&look(m,v,nw);
+  if(!n||!/^\/inventory\//.test(location.pathname)){for(var j=0;j<old.length;j++)(old[j].closest('.ptrHot-wrap')||old[j]).remove();return;}
+  for(var k=0;k<old.length;k++){if(old[k].getAttribute('data-vin')!==v)(old[k].closest('.ptrHot-wrap')||old[k]).remove();}
+  if(document.querySelector('.ptrHot.v[data-vin="'+v+'"],.ptrHot.vp[data-vin="'+v+'"]'))return;
+  if(true){var ph=photoHost();if(ph){if(getComputedStyle(ph).position==='static')ph.style.position='relative';ph.style.isolation='isolate';var pb=badge(n,1,false,nw);pb.classList.add('vp');pb.setAttribute('data-vin',v);ph.appendChild(pb);return;}}
+  var anchor=null,vc=document.querySelector('[class*="ViewCountCard-module"]');
+  if(vc)anchor=vc.closest('[class*="VDPCard-module"][class*="__vdpCard"]')||vc;
+  if(!anchor){var ctn=document.querySelector('[class*="VehicleDetails-module"][class*="__vdpCardsCtn"]');if(ctn)anchor=ctn.firstElementChild;}
+  if(!anchor||!anchor.parentNode)return;
+  var wrap=document.createElement('div');wrap.className='ptrHot-wrap';wrap.style.cssText='display:block';
+  var b=badge(n,1,true,nw);b.setAttribute('data-vin',v);wrap.appendChild(b);
+  anchor.parentNode.insertBefore(wrap,anchor);
+}
+function clipV(){var bs=document.querySelectorAll('.ptrHot.vp');if(!bs.length)return;
+  var cover=0,els=document.querySelectorAll('[class*="MobileStickyCTA-module"][class*="__mobileCTA"],[class*="NavBar-module"],#ptr-vmini.on');
+  for(var i=0;i<els.length;i++){var e=els[i];if(!e.offsetHeight)continue;var cs=getComputedStyle(e);if(cs.position!=='fixed'&&cs.position!=='sticky')continue;var r=e.getBoundingClientRect();if(r.height>0&&r.height<260&&r.top>=-5&&r.top<200&&r.bottom>cover)cover=r.bottom;}
+  for(var j=0;j<bs.length;j++){var b=bs[j],br=b.getBoundingClientRect();var o=cover-br.top;
+    if(o<=0){b.style.clipPath='';b.style.webkitClipPath='';b.style.visibility='';}
+    else if(o>=br.height){b.style.visibility='hidden';}
+    else{var c='inset('+Math.ceil(o)+'px 0 0 0)';b.style.clipPath=c;b.style.webkitClipPath=c;b.style.visibility='';}}
+}
+var cr=0;function cq(){if(!cr)cr=requestAnimationFrame(function(){cr=0;clipV();});}
+window.addEventListener('scroll',cq,{passive:true});window.addEventListener('resize',cq);
+function go(){t=0;try{var m=map();if(!window.__ptrViews&&!window.__ptrViewsNew)return;srp(m);vdp(m);clipV();}catch(e){}}
+var t=0;function q(){if(!t)t=setTimeout(go,250);}
+(window.ptrReg||function(f){(window.__ptrQ=window.__ptrQ||[]).push(f);})(q);
+/* page changes come from the shared PTR scheduler (tag 10925) */
+q();setTimeout(q,1500);
+})();
+
+}catch(e){try{console.warn('PTR module 10994',e)}catch(_){}}
+/* [11355] */
+try{
+(function(){
+if(window.__ptrSrch)return;window.__ptrSrch=1;
+/* PTR Smart search routing (12/12/2026): "new X" -> New SRP, "used/pre-owned X" -> Used SRP,
+   and a plain search started from the New or Used SRP stays in New or Used. Specials words are left to tag 11342. */
+var prevPath=location.pathname,ctx='',lastQ='',since=0,done='';
+function ctxOf(p){if(p.indexOf('/cars/new-')===0)return 'new';if(p.indexOf('/cars/used-')===0)return 'used';return '';}
+ctx=ctxOf(prevPath);
+function parse(q){
+  var s=' '+String(q||'').toLowerCase().replace(/[^a-z0-9\-\s]+/g,' ').replace(/\s+/g,' ')+' ';
+  if(/ (special|specials|deal|deals) /.test(s))return null;
+  var cond='';
+  if(/ (used|pre-owned|pre owned|preowned|second hand) /.test(s))cond='used';
+  else if(/ (new|brand new) /.test(s))cond='new';
+  var rest=s.replace(/ (brand new|pre-owned|pre owned|preowned|second hand|used|new) /g,' ').replace(/ (brand new|pre-owned|pre owned|preowned|second hand|used|new) /g,' ').replace(/\s+/g,' ').trim();
+  return {cond:cond,rest:rest};
+}
+var SORTS={'new':['Savings','savings'],'used':['Price','price']};
+function target(cond,rest){var so=SORTS[cond];var f=encodeURIComponent(JSON.stringify({sortBy:{option:{label:so[0],value:so[1],type:'value'},direction:'desc'},appliedFilters:{}}));return '/cars/'+cond+'-inventory?'+(rest?'search='+encodeURIComponent(rest).replace(/%20/g,'+')+'&':'')+'filters='+f;}
+function go(u){try{var i=document.activeElement;if(i&&i.blur)i.blur();}catch(e){}
+  try{if(window.next&&window.next.router){window.next.router.replace(u);return;}}catch(e){}location.replace(u);}
+function tick(){
+  var p=location.pathname,q='';try{q=new URLSearchParams(location.search).get('search')||'';}catch(e){}
+  var arrived=false;
+  if(p!==prevPath){arrived=true;if(p!=='/inventory'){ctx=ctxOf(p);}else{/* keep ctx of page the search came from */}
+    if(prevPath!=='/inventory'&&p==='/inventory'){ctx=ctxOf(prevPath);}prevPath=p;}
+  if(!q){lastQ='';return;}
+  if(q!==lastQ){lastQ=q;since=Date.now();if(!arrived)return;}
+  var key=p+'|'+q;if(done===key)return;
+  var r=parse(q);if(!r)return;
+  var cur=ctxOf(p),inv=(p==='/inventory');
+  if(!inv&&!cur)return;
+  var want=r.cond;
+  if(inv&&!want)want=ctx;
+  if(!want)return;
+  if(!inv&&want===cur)return;
+  /* typing live in an SRP box: wait until the shopper pauses */
+  if(!arrived){var a=document.activeElement;var typing=a&&/^(INPUT|TEXTAREA)$/.test(a.tagName);if(Date.now()-since<(typing?1500:600))return;}
+  done=key;go(target(want,r.rest));
+}
+setInterval(tick,250);tick();
+})();
+
+}catch(e){try{console.warn('PTR module 11355',e)}catch(_){}}
+/* [11358] */
+try{
+(function(){if(window.__ptrSP)return;window.__ptrSP=1;
+var st=document.createElement('style');st.textContent='#ptrSP{display:flex;align-items:baseline;gap:6px;margin-top:2px;cursor:pointer;line-height:1.1}#ptrSP b{color:#d84022;font-weight:800;font-size:1.15rem}#ptrSP small{color:#d84022;font-size:.72rem;font-weight:600;text-decoration:underline;white-space:nowrap}';document.head.appendChild(st);
+function pay(p){var sp=(p.textContent.match(/\$[\d,]+/)||[''])[0],L=[].slice.call(document.querySelectorAll('[class*="__pricingDisplay"]')).filter(function(x){return !x.closest('[class*="PrintableVehicleCard"]')&&x.closest('[class*="VehicleDetails"]')&&x.getBoundingClientRect().height>0;});for(var i=0;i<L.length;i++){var pd=L[i],pm=(pd.textContent.replace(/\s/g,'').match(/PATRIOTPRICE(\$[\d,]+)/i)||[])[1];if(sp&&pm&&pm!==sp)continue;if(pd.classList.contains('ptrBD-cash')){var t=pd.querySelector('.ptrBD-tot'),mm=t&&t.textContent.match(/\$[\d,]+/g);return mm?'C'+mm[mm.length-1]:'';}var e=pd.querySelector('.ptrBD-pay')||pd.querySelector('.ptrP-lab');if(!e)return '';var m=e.textContent.replace(/\s/g,'').match(/\$[\d,]+\/mo/);return m?m[0]:'';}return '';}
+function run(){if(location.pathname.indexOf('/inventory/')!==0)return;var p=document.querySelector('[class*="MobileStickyCTA"][class$="__price"]');if(!p)return;var v=pay(p),x=document.getElementById('ptrSP');if(!v){if(x)x.remove();return;}
+if(!x||x.parentNode!==p){if(x)x.remove();x=document.createElement('div');x.id='ptrSP';x.setAttribute('role','button');x.onclick=function(){var pr=[].slice.call(document.querySelectorAll('.ptrBD-cash .ptrBD-pmr')).filter(function(z){return z.getBoundingClientRect().height>0;})[0];if(pr){pr.scrollIntoView({block:'center',behavior:'smooth'});return;}var b=document.querySelector('[class*="__pricingDisplay"] .ptrP-btn')||document.querySelector('.ptrP-btn');if(b)b.click();try{gtag('event','ptr_sticky_pay_click');}catch(e){}};p.appendChild(x);}
+var cs=v.charAt(0)==='C',h=cs?'<b>'+v.slice(1)+'</b><small>cash \u00b7 change</small>':'<b>'+v+'</b><small>est. \u00b7 change</small>';if(x.__h!==h){x.innerHTML=h;x.__h=h;}}
+if(window.ptrReg)window.ptrReg(run);else (window.__ptrQ=window.__ptrQ||[]).push(run);setInterval(function(){if(!document.hidden)run();},2500);run();})();
+
+}catch(e){try{console.warn('PTR module 11358',e)}catch(_){}}
+/* [10884] */
+try{
+(function(){
+  var USED=['Pre-Owned Under $25K','Pre-Owned Under $35K','Used Trucks','Used SUVs','Auto Gallery'];
+  var NEW=['New Vehicles Under $35K','Trucks','Ram 1500','Grand Cherokee','Wranglers/Gladiators','RAM 2500/3500'];
+  function run(){
+    var p=location.pathname.replace(/\/$/,''); var hide=null;
+    if(p==='/cars/new-inventory')hide=USED; else if(p==='/cars/used-inventory')hide=NEW;
+    var btns=document.querySelectorAll('[class*="QuickTags-module"] button');
+    for(var i=0;i<btns.length;i++){var b=btns[i],t=(b.textContent||'').trim();
+      var h=!!(hide&&hide.indexOf(t)>-1); b.style.display=h?'none':'';}
+  }
+  (window.ptrReg||function(f){(window.__ptrQ=window.__ptrQ||[]).push(f);})(run);
+})();
+
+}catch(e){try{console.warn('PTR module 10884',e)}catch(_){}}
+/* [10888] */
+try{
+(function(){
+  function num(s){return parseFloat(String(s).replace(/[^\d.]/g,''))||0;}
+  function run(){
+    var cards=document.querySelectorAll('[aria-label="Vehicle Card"]');
+    for(var i=0;i<cards.length;i++){var c=cards[i]; if(c.dataset.ptrNp||c.dataset.ptrNpc)continue;
+      var t=c.innerText||''; if(/\$/.test(t))c.dataset.ptrNpc='1'; if(!/Request More Photos/i.test(t))continue;
+      var pm=t.match(/PATRIOT PRICE\s*\$([\d,]+)/i)||t.match(/\$([\d,]{4,})/); var price=pm?num(pm[1]):0;
+      var mm=t.match(/([\d.]+)\s*(k)?\s*mi\b/i); var miles=mm?num(mm[1])*(mm[2]?1000:1):0;
+      if((price>0&&price<20000)||miles>150000){
+        var box=c.closest('[class*="VehicleCard-module"][class*="__ctn"]')||c;
+        box.style.setProperty('display','none','important'); c.dataset.ptrNp='1';}
+    }
+  }
+  (window.ptrReg||function(f){(window.__ptrQ=window.__ptrQ||[]).push(f);})(run);
+})();
+
+}catch(e){try{console.warn('PTR module 10888',e)}catch(_){}}
+
+/* [10889] */
+try{
+(function(){
+  var CSS='[class*="LogoLockup-module"][class*="__lockup"]{align-items:center;gap:10px}'+
+    '[class*="LogoLockup-module"][class*="__lockup"]>a:not([class*="CustomNavBadge"]):not([class*="OemBadge"]){order:1}'+
+    '[class*="LogoLockup-module"][class*="__lockup"]>[class*="OemBadge-module"]{order:2;padding-left:12px;border-left:1px solid rgba(0,0,0,.18)}'+
+    '[class*="LogoLockup-module"][class*="__lockup"]>[class*="CustomNavBadge-module"]{order:3}'+
+    '[class*="LogoLockup-module"] [class*="OemBadge-module"] img,[class*="LogoLockup-module"] [class*="CustomNavBadge-module"] img{height:28px !important;width:auto !important;max-width:120px;object-fit:contain}';
+  var MAKES={'Ram':1,'Jeep':1,'Dodge':1,'Chrysler':1};
+  function makeUrl(mk){return '/cars/new-inventory?filters='+encodeURIComponent(JSON.stringify({sortBy:{option:{label:'Most Popular',value:'view_count',type:'value'},direction:'desc'},appliedFilters:{make:{value:(function(){var o={};o[mk]=true;return o;})()}}}));}
+  CSS+='[class*="MegaMenuSectionGroup-module"][class*="__header"].ptr-mk{cursor:pointer}[class*="MegaMenuSectionGroup-module"][class*="__header"].ptr-mk:hover h5{text-decoration:underline}';
+  function mkHeads(){var h=document.querySelectorAll('[class*="MegaMenuSectionGroup-module"][class*="__header"]');for(var i=0;i<h.length;i++){var t=(h[i].textContent||'').trim();if(MAKES[t]&&!h[i].classList.contains('ptr-mk')){h[i].classList.add('ptr-mk');h[i].setAttribute('role','link');h[i].setAttribute('tabindex','0');h[i].setAttribute('aria-label','Shop new '+t);}}}
+  document.addEventListener('click',function(e){var h=e.target&&e.target.closest&&e.target.closest('[class*="MegaMenuSectionGroup-module"][class*="__header"].ptr-mk');if(h){e.preventDefault();e.stopPropagation();location.href=makeUrl((h.textContent||'').trim());}},true);
+  function css(){if(!document.getElementById('ptr-emb-css')){var s=document.createElement('style');s.id='ptr-emb-css';s.textContent=CSS;document.head.appendChild(s);}}
+  (window.ptrReg||function(f){(window.__ptrQ=window.__ptrQ||[]).push(f);})(function(){css();mkHeads();});
+})();
+}catch(e){try{console.warn('PTR module 10889',e)}catch(_){}}
+
+/* [SEO3 McAlester 12/16/2026] /pre-qualify H1, /directions map alt */
+try{(function(){var ST={};function meta(){if(location.pathname.indexOf('/inventory/')!==0)return;var c=document.querySelector('link[rel=canonical]');if(!c)return;var h='';try{h=new URL(c.href).host.replace(/^www\./,'');}catch(e){return;}var s=ST[h];if(!s)return;var sel=['meta[name=description]','meta[property="og:description"]','meta[name="twitter:description"]'];for(var i=0;i<sel.length;i++){var m=document.querySelector(sel[i]);if(!m)continue;var t=m.getAttribute('content')||'';var n=t.replace(/available only at Patriot Chrysler Dodge Jeep Ram of Tulsa in Tulsa, Oklahoma\./,'available at '+s[0]+' in '+s[1]+', Oklahoma. We can bring it to our Tulsa store or deliver it to you.');if(n!==t)m.setAttribute('content',n);}}function pq(){if(location.pathname.replace(/\/$/,'')!=='/pre-qualify')return;var m=document.querySelector('main');if(!m||m.querySelector('h1'))return;var hs=m.querySelectorAll('h2');for(var i=0;i<hs.length;i++){if(/pre-qualified/i.test(hs[i].textContent)){var h1=document.createElement('h1');h1.className=hs[i].className;while(hs[i].firstChild)h1.appendChild(hs[i].firstChild);hs[i].parentNode.replaceChild(h1,hs[i]);return;}}}function alt(){if(location.pathname.replace(/\/$/,'')!=='/directions')return;var im=document.querySelectorAll('main [class*="HoursAndMap-module"] img, main [class*="HoursAndMap-module"]~* img');for(var i=0;i<im.length;i++){if(!im[i].getAttribute('alt'))im[i].setAttribute('alt','Map to Patriot Chrysler Dodge Jeep Ram of McAlester, 916 S George Nigh Expy, McAlester, OK 74501');}}(window.ptrReg||function(f){(window.ptrQ_seo3=window.ptrQ_seo3||[]).push(f);})(function(){meta();pq();alt();});function run(){try{meta();pq();alt();}catch(e){}}run();var n=0,iv=setInterval(function(){run();if(++n>20)clearInterval(iv);},500);})();}catch(e){try{console.warn('PTR module SEO3',e)}catch(_){}}
+/* [10959] */
+try{
+(function(){
+function fix(){
+ try{
+  var p=location.pathname;
+  if(p==='/service'||p==='/service/'){
+   if(!document.querySelector('main h1')){
+    var m=document.querySelector('main');
+    if(m){var h=document.createElement('h1');h.id='ptr-svc-h1';h.textContent='Jeep, Ram, Dodge & Chrysler Service in McAlester, OK';
+     h.style.cssText='font-size:clamp(24px,4vw,34px);line-height:1.2;text-align:center;margin:18px 12px 6px';
+     var s=document.createElement('p');s.textContent='Factory-certified technicians and genuine Mopar parts at 916 S George Nigh Expy, serving McAlester, Krebs, Eufaula, Hartshorne, Stigler and Wilburton.';
+     s.style.cssText='text-align:center;max-width:760px;margin:0 auto 14px;padding:0 12px';
+     m.insertBefore(s,m.firstChild);m.insertBefore(h,m.firstChild);}
+   }
+  }
+  if(p.indexOf('/inventory/')===0){
+   document.querySelectorAll('.badge .content h1, .badge .content h2').forEach(function(el){
+    var d=document.createElement('div');var cs=getComputedStyle(el);
+    d.innerHTML=el.innerHTML;d.className=el.tagName==='H1'?'pp-h1':'pp-h2';
+    d.style.cssText='font-size:'+cs.fontSize+';font-weight:'+cs.fontWeight+';margin:'+cs.margin+';line-height:'+cs.lineHeight;
+    el.parentNode.replaceChild(d,el);
+   });
+  }
+ }catch(e){}
+}
+fix();
+var n=0,t=setInterval(function(){fix();if(++n>20)clearInterval(t)},500);
+window.addEventListener('popstate',function(){setTimeout(fix,600)});
+var ps=history.pushState;history.pushState=function(){var r=ps.apply(this,arguments);setTimeout(fix,600);setTimeout(fix,1500);return r};
+})();
+}catch(e){try{console.warn('PTR module 10959',e)}catch(_){}}
+
+/* [11105] */
+try{
+(function(){var C='#D84022';function paint(b){if(b.getAttribute('data-ptr-solid'))return;b.setAttribute('data-ptr-solid','1');b.style.setProperty('background',C,'important');b.style.setProperty('border-color',C,'important');b.style.setProperty('color','#fff','important');var k=b.querySelectorAll('*');for(var i=0;i<k.length;i++){if(k[i].tagName==='I'){k[i].style.setProperty('filter','brightness(0) invert(1)','important');continue;}k[i].style.setProperty('color','#fff','important');if(k[i].tagName==='svg'||k[i].tagName==='path')k[i].style.setProperty('fill','#fff','important');}}function run(){if(location.pathname.indexOf('/inventory/')!==0)return;var mobile=window.innerWidth<=767;var secs=[];var bs=document.querySelectorAll('button,a');for(var i=0;i<bs.length;i++){var b=bs[i];if(b.closest('[aria-label="Vehicle Card"]')||b.closest('dialog'))continue;var t=(b.textContent||'').trim();if(t==='Check Availability'&&mobile&&b.offsetHeight>0){b.style.setProperty('display','none','important');}if(t==='Call Us'||t==='Value Trade'||t==='Estimate Shipping To Your Home'){paint(b);if(secs.indexOf(b.parentElement)<0)secs.push(b.parentElement);}}secs.forEach(function(sec){var ch=sec.children,n=10;for(var j=0;j<ch.length;j++){var x=ch[j],tx=(x.textContent||'').trim();var o=n++;if(/5-Star Google/.test(tx))o=0;else if(tx==='Check Availability')o=1;else if(tx==='Call Us')o=2;else if(tx==='Value Trade')o=3;else if(tx==='Estimate Shipping To Your Home')o=4;x.style.order=o;}});}(window.ptrReg||function(f){(window.__ptrQ=window.__ptrQ||[]).push(f);})(run);setTimeout(run,1500);setTimeout(run,4000);})();
+}catch(e){try{console.warn('PTR module 11105',e)}catch(_){}}
+/* [11179] */
+try{
+(function(){if(window.__ptrC41)return;window.__ptrC41=1;function lab(p){if(p.closest('[class*="ColorDisplay"],[class*="colorInfo"],[class*="Color-module"]'))return true;var a=[p.previousElementSibling,p.parentElement&&p.parentElement.previousElementSibling,p.parentElement&&p.parentElement.parentElement&&p.parentElement.parentElement.previousElementSibling];for(var i=0;i<a.length;i++){if(a[i]&&/colou?r/i.test(a[i].textContent||''))return true;}var r=p.closest('li,tr,dl,[class*="detail"],[class*="Detail"],[class*="spec"],[class*="Spec"]');return !!(r&&/colou?r/i.test((r.textContent||'').replace(/'?41/g,'')));}function fix(){if(location.pathname.indexOf('/inventory/')!==0)return;var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);var t,hits=[];while((t=w.nextNode())){var v=t.nodeValue.trim();if(v==='41'||v==="'41")hits.push(t);}hits.forEach(function(t){var p=t.parentElement;if(p&&lab(p))t.nodeValue=t.nodeValue.replace(/'?41/,'41 (Green)');});}if(window.ptrReg)window.ptrReg(fix);else (window.__ptrQ=window.__ptrQ||[]).push(fix);setInterval(function(){if(!document.hidden)fix();},5000);fix();})();
+}catch(e){try{console.warn('PTR module 11179',e)}catch(_){}}
+/* [11314] */
+try{
+(function(){if(window.__ptr4x4)return;window.__ptr4x4=1;var M={},ssr=0;function vehOf(c){var k=Object.keys(c).find(function(x){return x.indexOf('__reactFiber')===0;});var f=k&&c[k],n=0;for(;f&&n<25;n++){var p=f.memoizedProps;if(p&&p.vehicle&&typeof p.vehicle==='object')return p.vehicle;f=f.return;}return null;}var TRK=/(F-?\d50|Silverado|Sierra|Ram\b|Tundra|Tacoma|Colorado|Canyon|Ranger|Frontier|Titan|Ridgeline|Maverick|Santa Cruz|Gladiator|Lightning|Cybertruck|Dakota|ProMaster|Transit|Express|Savana|Sprinter|Pickup|Truck)/i;function lbl(v,t){v=String(v||'').trim();if(/^(4WD|4X4|FOUR ?WHEEL|FourWheelDrive)/i.test(v))return '4x4';if(/^(AWD|ALL ?WHEEL|AllWheelDrive)/i.test(v))return 'AWD';if(/^(FWD|FRONT)/i.test(v))return 'FWD';if(/^(RWD|REAR|2WD|4X2|TWO)/i.test(v))return TRK.test(t||'')?'2WD':'RWD';return '';}function shortEng(t,mk,dz){t=String(t||'').trim();var d=(t.match(/(\d{1,2}\.\d)\s?L\b/i)||[])[1];dz=dz||/diesel/i.test(t);if(dz){var dn='';if(/cummins/i.test(t)||(/ram|dodge/i.test(mk)&&/^(6\.7|5\.9)$/.test(d||'')))dn='Cummins';else if(/duramax/i.test(t)||(/chevrolet|chevy|gmc/i.test(mk)&&/^(6\.6|3\.0)$/.test(d||'')))dn='Duramax';else if(/power ?stroke/i.test(t)||(/ford/i.test(mk)&&/^(6\.7|6\.4|6\.0|7\.3)$/.test(d||'')))dn='Powerstroke';else if(/ecodiesel/i.test(t)||(/ram|jeep/i.test(mk)&&d==='3.0'))dn='EcoDiesel';return [dn,d?d+'L':'','Diesel'].filter(function(s){return s;}).join(' ');}var nm=(t.match(/\b(HEMI|Hurricane|EcoBoost|Coyote)\b/i)||[])[1]||'';var c=(t.match(/\b([VIHW]\d{1,2})\b/)||[])[1];if(!c){var hu=(t.match(/Hurricane\s?(\d)\b/i)||[])[1];if(hu)c='I'+hu;}if(!c){var n=(t.match(/(\d{1,2})[- ]Cyl/i)||[])[1];if(n)c=n+'-Cyl';}var x='';if(/supercharg/i.test(t))x='Supercharged';else if(/turbo/i.test(t)&&!/ecoboost/i.test(nm))x='Turbo';var h=/hybrid/i.test(t)?'Hybrid':'';if(/electric/i.test(t)&&!d)return 'Electric';if(!d&&!c)return t;return [nm,d?d+'L':'',c||'',x,h].filter(function(s){return s;}).join(' ');}function addHits(o){try{var rs=o&&o.results?o.results:[o];rs.forEach(function(r){(r&&r.hits||[]).forEach(function(h){if(h&&h.stock_number)M[String(h.stock_number).trim()]=h.drivetrain||'';});});}catch(e){}}function eat(t){if(!t||t.indexOf('stock_number')<0)return;try{addHits(JSON.parse(t));}catch(e){}}try{var oo=XMLHttpRequest.prototype.open,os=XMLHttpRequest.prototype.send;XMLHttpRequest.prototype.open=function(m,u){this.__pu=String(u||'');return oo.apply(this,arguments);};XMLHttpRequest.prototype.send=function(){var x=this;if(/algolia/i.test(x.__pu))x.addEventListener('load',function(){try{eat(x.responseText);}catch(e){}});return os.apply(this,arguments);};}catch(e){}try{var of=window.fetch;window.fetch=function(u){var p=of.apply(this,arguments);try{var s=String(u&&u.url||u);if(/algolia/i.test(s))p.then(function(r){r.clone().text().then(eat);}).catch(function(){});}catch(e){}return p;};}catch(e){}function ld(){var ss=document.scripts;if(ss.length!==ssr){ssr=ss.length;var t='';for(var i=0;i<ss.length;i++){var s=ss[i];if(s.type==='application/ld+json'){try{var walk=function(x){if(Array.isArray(x))x.forEach(walk);else if(x&&typeof x==='object'){if(x.sku&&x.driveWheelConfiguration&&!(x.sku in M))M[String(x.sku).trim()]=String(x.driveWheelConfiguration).replace(/Configuration$/,'');for(var k in x)walk(x[k]);}};walk(JSON.parse(s.textContent));}catch(e){}}else if(!s.src&&s.textContent.indexOf('drivetrain')>-1)t+=s.textContent;}var ps=t.split('car_condition');for(var j=1;j<ps.length;j++){var a=ps[j].match(/stock_number\\*":\\*"([^"\\]+)/),d=ps[j].match(/drivetrain\\*":\\*"([^"\\]*)/);if(a&&!(a[1] in M))M[a[1]]=d?d[1]:'';}}}var PQ={};try{var SC=JSON.parse(sessionStorage.getItem('ptrDT')||'{}');for(var k0 in SC)if(!(k0 in M))M[k0]=SC[k0];}catch(e){}function q(st,card){if(!st||PQ[st]||!card)return;var a=card.querySelector('a[href*="/inventory/"]');if(!a)return;PQ[st]=1;setTimeout(function(){if(st in M)return;fetch(a.getAttribute('href'),{credentials:'same-origin'}).then(function(r){return r.text();}).then(function(t){var m=t.match(/drivetrain\\*":\\*"([^"\\]*)/)||t.match(/driveWheelConfiguration\\*":\\*"([A-Za-z]+)/);var v=m?m[1].replace(/Configuration$/,''):'';M[st]=v;try{var s=JSON.parse(sessionStorage.getItem('ptrDT')||'{}');s[st]=v;sessionStorage.setItem('ptrDT',JSON.stringify(s));}catch(e){}}).catch(function(){});},1500);}var DT=/^(4WD|4X4|AWD|FWD|RWD|2WD)$/i;function mk(src,cls,key,txt,ctn){var ex=ctn.querySelector('.'+cls);if(ex&&ex.getAttribute('data-k')===key)return;if(ex)ex.remove();var n=src.cloneNode(true);n.classList.remove('ptr-b-eng');n.classList.remove('ptr-b-dt');n.classList.add(cls);n.setAttribute('data-k',key);n.removeAttribute('style');var ic=n.querySelector('svg,i');if(ic&&(cls==='ptr-4x4'||cls==='ptr-col'))ic.remove();var tt=n.querySelector('[class*="__badgeTitle"]');if(!tt){tt=document.createElement('div');n.appendChild(tt);}tt.textContent=txt;ctn.appendChild(n);}function run(){ld();document.querySelectorAll('[aria-label="Vehicle Card"] [class*="CardBadges-module"][class*="__scrollerCtn"]').forEach(function(ctn){if(!ctn.querySelector('i[data-icon="refresh"],i[data-icon="star"]'))return;var card=ctn.closest('[aria-label="Vehicle Card"]');var h4=card&&card.querySelector('h4');var make=h4?h4.textContent:'';var fu=ctn.querySelector('i[data-icon="local_gas_station"]');var dz=!!(fu&&/diesel/i.test(fu.parentElement.textContent));if(fu){var en=fu.parentElement.nextElementSibling;if(en&&!en.classList.contains('ptr-4x4')&&!en.classList.contains('ptr-engs')&&!DT.test(en.textContent.trim())&&!en.classList.contains('ptr-b-eng'))en.classList.add('ptr-b-eng');}var nat=null;[].slice.call(ctn.children).forEach(function(b){if(b.classList.contains('ptr-4x4')||b.classList.contains('ptr-engs'))return;var tx=b.textContent.trim();if(/^3rd Row$/i.test(tx)&&!b.classList.contains('ptr-b-3r'))b.classList.add('ptr-b-3r');if(DT.test(tx)){if(!b.classList.contains('ptr-b-dt'))b.classList.add('ptr-b-dt');nat=tx;}});if(!ctn.querySelector('.ptr-b-eng')){[].slice.call(ctn.children).some(function(b){var tx=b.textContent.trim();if(b.classList.contains('ptr-4x4')||b.classList.contains('ptr-engs')||b.tagName==='A'||DT.test(tx)||/3rd Row/i.test(tx)||b.querySelector('[class*="__miles"]')||b.querySelector('i'))return false;if(/(\d\.\d ?L|\bV\d+\b|\bI\d\b|HEMI|Electric|Turbo|kW|Hybrid)/i.test(tx)){b.classList.add('ptr-b-eng');return true;}return false;});}var eb=ctn.querySelector('.ptr-b-eng');var se='';if(eb){var et=eb.textContent.trim();se=shortEng(et,make,dz);mk(eb,'ptr-engs',et+'|'+se,se,ctn);}if(fu){var ft=fu.parentElement.textContent.trim();var alt=/electric|hybrid|plug/i.test(ft)&&!/hybrid|electric/i.test(se);fu.parentElement.classList.toggle('ptr-b-dsl',(dz&&!eb)||alt);}try{var cv=vehOf(card),gc=cv&&String(cv.generic_exterior_color||'').trim();var cs0=eb||ctn.querySelector('.ptr-b-dt')||(ctn.querySelector('i[data-icon="numbers"]')||{}).parentElement;if(gc&&!/^(other|unknown|n\/a)$/i.test(gc)&&cs0)mk(cs0,'ptr-col',gc,gc,ctn);}catch(e){}var sb=ctn.querySelector('i[data-icon="numbers"]');var st=sb?sb.parentElement.textContent.trim():'';var L;if(nat!==null)L=lbl(nat,make);else if(st&&(st in M))L=lbl(M[st],make);else{q(st,card);return;}if(!L){var e2=ctn.querySelector('.ptr-4x4');if(e2)e2.remove();return;}var src=eb||ctn.querySelector('.ptr-b-dt')||(sb&&sb.parentElement);if(!src)return;mk(src,'ptr-4x4',st+L,L,ctn);});}if(window.ptrReg)window.ptrReg(run);else (window.__ptrQ=window.__ptrQ||[]).push(run);setInterval(function(){if(!document.hidden)run();},3000);run();})();
+}catch(e){try{console.warn('PTR module 11314',e)}catch(_){}}
+/* [11339] */
+try{
+(function(){if(window.__ptrUsedSort)return;window.__ptrUsedSort=1;var F='?filters='+encodeURIComponent(JSON.stringify({sortBy:{option:{label:'Price',value:'price',type:'value'},direction:'desc'},appliedFilters:{}}));var last='';
+function go(){var p=location.pathname.replace(/\/+$/,'');var k=p+location.search;if(k===last)return;last=k;if(p!=='/cars/used-inventory'||location.search)return;try{if(window.next&&window.next.router&&window.next.router.replace){window.next.router.replace(p+F);return;}}catch(e){}history.replaceState(null,'',p+F);location.reload();}
+/* clicks on a plain Used Inventory link go straight to the sorted URL (one page load instead of two) */
+document.addEventListener('click',function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target==='_blank')return;var u;try{u=new URL(a.href,location.href);}catch(x){return;}if(u.origin!==location.origin||u.pathname.replace(/\/+$/,'')!=='/cars/used-inventory'||u.search)return;try{if(window.next&&window.next.router&&window.next.router.push){e.preventDefault();window.next.router.push('/cars/used-inventory'+F);}}catch(x){}},true);
+setInterval(go,400);go();})();
+}catch(e){try{console.warn('PTR module 11339',e)}catch(_){}}
+/* [11340] */
+try{
+(function(){if(window.__ptrVminiPos)return;window.__ptrVminiPos=1;var q=false;
+function pos(){q=false;var b=document.getElementById('ptr-vmini');if(!b||!b.classList.contains('on'))return;var n=document.querySelector('nav[class*="GlassNavBar"]');var nb=n?Math.max(0,Math.round(n.getBoundingClientRect().bottom)):56;var hd=document.querySelector('[class*="VDPHeader-module"][class*="__header"]');var hb=hd?Math.round(hd.getBoundingClientRect().bottom):0;var tp=Math.max(nb,hb);if(b.style.top!==tp+'px'){b.style.top=tp+'px';document.documentElement.style.setProperty('--ptrvb',(tp+(b.offsetHeight||51))+'px');}}
+function req(){if(!q){q=true;requestAnimationFrame(pos);}}
+window.addEventListener('scroll',req,{passive:true});window.addEventListener('resize',req,{passive:true});window.addEventListener('wheel',req,{passive:true});if(window.ptrReg)window.ptrReg(req);else (window.__ptrQ=window.__ptrQ||[]).push(req);setInterval(function(){if(!document.hidden)req();},500);})();
+}catch(e){try{console.warn('PTR module 11340',e)}catch(_){}}
+/* [11351] */
+try{
+(function(){
+if(window.__ptrRC)return;window.__ptrRC=1;
+var st=document.createElement('style');
+st.textContent='[class*="SrpInventorySearch-module"][class*="__res"]{display:none!important}#ptr-rc{font-size:15px;font-weight:700;color:#222;margin:4px 0 8px;line-height:1.2}@media(max-width:820px){#ptr-rc{font-size:14px;margin:2px 2px 6px}}';
+document.head.appendChild(st);
+var moves=0;
+function go(){
+  var list=document.querySelector('[aria-label="Inventory List"]');
+  var ex=document.getElementById('ptr-rc');
+  var inp=document.querySelector('input[aria-label*=" results"]');
+  var m=inp&&(inp.getAttribute('aria-label')||'').match(/(\d[\d,]*)\s+results?/i);
+  if(!list||!m){if(ex)ex.remove();return;}
+  var n=parseInt(m[1].replace(/,/g,''),10);
+  var txt=n.toLocaleString('en-US')+(n===1?' vehicle':' vehicles');
+  var anchor=list;
+  for(var p=list.previousElementSibling;p;p=p.previousElementSibling){if(p.id==='ptr-rc')continue;if(/\bptr/.test(String(p.className))||/^ptr/.test(p.id||'')){anchor=p;}else break;}
+  if(!ex){ex=document.createElement('div');ex.id='ptr-rc';ex.setAttribute('aria-live','polite');}
+  if(ex.nextElementSibling!==anchor){if(moves>15)return;moves++;anchor.parentNode.insertBefore(ex,anchor);}
+  if(ex.textContent!==txt)ex.textContent=txt;
+  var h=document.querySelector('main h1')||list;var dl=Math.round(h.getBoundingClientRect().left-anchor.parentNode.getBoundingClientRect().left);var ml=(window.innerWidth>820&&dl>0&&dl<200)?dl+'px':'';if(ex.style.marginLeft!==ml)ex.style.marginLeft=ml;
+}
+var t=0;function q(){if(!t)t=setTimeout(function(){t=0;try{go();}catch(e){}},300);}
+try{new MutationObserver(q).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-label']});}catch(e){}
+q();setTimeout(q,1500);
+addEventListener('popstate',function(){moves=0;q();});
+})();
+
+}catch(e){try{console.warn('PTR module 11351',e)}catch(_){}}
+/* [11362] */
+try{
+(function(){if(window.__ptrOfTop)return;window.__ptrOfTop=1;
+/* PTR Make an Offer right under the price on the mobile VDP (12/13/2026).
+   Copies the existing Make an Offer card (VDP card 28732, used vehicles only) into the price box right below PATRIOT PRICE and hides the original card.
+   Build My Deal (11356) inserts its rows after this line. Rollback: disable this tag. */
+var st=document.createElement('style');st.textContent='li.ptr-offer-top{list-style:none;display:block;margin:8px 0 6px;padding:0}li.ptr-offer-top .ptr-offer{margin:0}@media (max-width:1024px){[class*="VDPCard"] .badge:has(>a.cta[href="/pre-qualify"]){display:none!important}}.ptr-offer-src-hid{display:none!important}';document.head.appendChild(st);
+window.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('.ptr-pq-cta');if(!a)return;ev.preventDefault();ev.stopPropagation();try{sessionStorage.setItem('ptrPQret',location.pathname+location.search);}catch(z){}try{gtag('event','ptr_vdp_preapproved_click',{});}catch(z){}try{if(window.next&&window.next.router){window.next.router.push('/pre-qualify');return;}}catch(z){}location.href='/pre-qualify';},true);
+function pqBtn(){var sh=[].slice.call(document.querySelectorAll('[class*="MultipleCTASection-module"] a')).filter(function(a){return /Estimate Shipping/i.test(a.textContent);});
+  sh.forEach(function(s){var ex=[].slice.call(s.parentNode.querySelectorAll(':scope > .ptr-pq-cta'));if(ex.length){ex.slice(1).forEach(function(x){x.remove();});if(s.nextElementSibling!==ex[0])s.parentNode.insertBefore(ex[0],s.nextSibling);return;}var c=s.cloneNode(true);c.classList.add('ptr-pq-cta');c.setAttribute('href','/pre-qualify');c.removeAttribute('target');c.setAttribute('aria-label','Get Pre-Approved');
+    var sp=c.querySelector('span');if(sp)sp.textContent='Get Pre-Approved';var ic=c.querySelector('i');if(ic)ic.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3zm-1.2 14.2-3.5-3.5 1.4-1.4 2.1 2.1 4.9-4.9 1.4 1.4-6.3 6.3z"/></svg>';
+    c.classList.remove('ccc-btn');
+    s.parentNode.insertBefore(c,s.nextSibling);});}
+function run(){if(location.pathname.indexOf('/inventory/')!==0)return;try{pqBtn();}catch(e){}
+  var src=[].slice.call(document.querySelectorAll('.ptr-offer')).filter(function(o){return !o.closest('li.ptr-offer-top');})[0];
+  if(!src)return;var card=src.closest('[class*="VDPCard-module"][class*="__vdpCard"]')||src.parentElement;
+  if(getComputedStyle(src).display==='none'&&!card.classList.contains('ptr-offer-src-hid'))return; /* new vehicles: the offer is hidden by design */
+  var boxes=[].slice.call(document.querySelectorAll('[class*="__pricingDisplay"]')).filter(function(b){return !b.closest('[class*="PrintableVehicleCard"]')&&b.getBoundingClientRect().height>0;});
+  var placed=false;
+  boxes.forEach(function(box){var kids=[].slice.call(box.children);var pp=kids.filter(function(li){return /PATRIOT PRICE/i.test(li.textContent||'')&&!li.classList.contains('ptrBD-li')&&!li.classList.contains('ptr-offer-top');})[0];if(!pp)return;
+    var top=box.querySelector(':scope > li.ptr-offer-top');
+    if(top&&top.previousElementSibling===pp){placed=true;return;}
+    if(top)top.remove();
+    var li=document.createElement('li');li.className='ptr-offer-top';li.innerHTML=src.outerHTML;pp.insertAdjacentElement('afterend',li);placed=true;});
+  if(placed&&!card.classList.contains('ptr-offer-src-hid'))card.classList.add('ptr-offer-src-hid');}
+if(window.ptrReg)window.ptrReg(run);else (window.__ptrQ=window.__ptrQ||[]).push(run);setInterval(function(){if(!document.hidden)run();},1500);run();})();
+
+}catch(e){try{console.warn('PTR module 11362',e)}catch(_){}}
+/* [new 12/14/2026] SEO: tracking pixels and other images with no alt attribute get alt="" (decorative) so Lighthouse/crawlers don't flag them */
+try{(function(){if(window.__ptrAlt)return;window.__ptrAlt=1;
+function fix(){try{var im=document.querySelectorAll('img:not([alt])');for(var i=0;i<im.length;i++){var g=im[i],w=g.getAttribute('width'),h=g.getAttribute('height');var px=g.parentNode===document.body||(w&&+w<=2)||(h&&+h<=2)||/(^|;)\s*(display\s*:\s*none|visibility\s*:\s*hidden)/i.test(g.getAttribute('style')||'')||((g.naturalWidth&&g.naturalWidth<=2));if(px)g.setAttribute('alt','');}}catch(e){}}
+fix();var tq=0;try{new MutationObserver(function(){if(!tq)tq=setTimeout(function(){tq=0;fix();},400);}).observe(document.documentElement,{childList:true,subtree:true});}catch(e){}
+document.addEventListener('DOMContentLoaded',fix);window.addEventListener('load',fix);})();}catch(e){}
+/* [11132] */
+try{
+(function(){if(window.__ptrLR)return;window.__ptrLR=1;var PATH={'pay':'/lf-vdp-ask-about-payments-','vdp-ca':'/lf-vdp-check-availability-','vdp-st':'/lf-vdp-confirm-availability-','vdp-qp':'/lf-vdp-questions-on-price-','srp-qp':'/lf-srp-questions-on-price-'};var TTL={'pay':'Ask About Payments','vdp-ca':'Check Availability','vdp-st':'Confirm Availability','vdp-qp':'Make an Offer','srp-qp':'Make an Offer'};var SUB={'pay':'Tell us how to reach you and a real person will go over payment options on this vehicle.','vdp-ca':'Tell us how to reach you and a real person will confirm this vehicle is here and ready.','vdp-st':'Tell us how to reach you and a real person will confirm this vehicle is here and ready.','vdp-qp':'Tell us your offer on this vehicle and a real person will get back to you.','srp-qp':'Tell us your offer on this vehicle and a real person will get back to you.'};var css='.ptrL-ov{position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:12px}'+'.ptrL-md{position:relative;background:#fff;border-radius:14px;width:100%;max-width:480px;max-height:92vh;overflow:auto;padding:22px 18px 18px;box-sizing:border-box;font-family:inherit;color:#222;box-shadow:0 10px 40px rgba(0,0,0,.35)}'+'.ptrL-x{position:absolute;top:8px;right:10px;width:36px;height:36px;border-radius:50%;border:0;background:#f1f1f1;font-size:24px;line-height:36px;cursor:pointer;color:#333}'+'.ptrL-md h3{margin:0 34px 4px 0;font-size:21px;line-height:1.2}.ptrL-md .v{font-weight:700;font-size:14px;color:#D84022;margin:0 0 6px}.ptrL-md .s{margin:0 0 8px;color:#555;font-size:14px}'+'.ptrL-ifr{width:100%;height:420px;border:0;display:block}.ptrL-done{text-align:center;padding:26px 6px 6px}.ptrL-done .ck{font-size:44px;color:#1a7f37;line-height:1}.ptrL-done b{display:block;font-size:20px;margin:10px 0 6px}'+'.ptrL-go{display:block;width:100%;margin-top:16px;padding:14px;border:0;border-radius:8px;background:#D84022;color:#fff;font-weight:800;font-size:16px;cursor:pointer}';var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);function mob(){return window.matchMedia('(max-width: 767px)').matches;}function clean(s){return (s||'').replace(/[®™]/g,'').replace(/\s+/g,' ').trim();}function vdpLabel(){var t=clean((document.title||'').split(' at ')[0]);var m=(document.body.innerText||'').match(/Stock #:?\s*([A-Z0-9-]+)/i);var seg=location.pathname.split('/').pop()||'';var vin=(seg.match(/([A-HJ-NPR-Z0-9]{17})$/i)||[])[1]||'';return t+(m?' | Stock '+m[1]:'')+(vin?' | VIN '+vin:'');}function cardLabel(card){var ln=card.querySelector('a[href*="/inventory/"]');var hd=card.querySelector('h2,h3,h4');var nm=clean((hd&&hd.innerText)||(ln&&(ln.getAttribute('aria-label')||ln.innerText))||'Vehicle').slice(0,90);var m=(card.innerText||'').match(/Stock #:?\s*([A-Z0-9-]+)/i);var vin=ln?((ln.getAttribute('href').match(/([A-HJ-NPR-Z0-9]{17})/i)||[])[1]||''):'';return nm+(m?' | Stock '+m[1]:'')+(vin?' | VIN '+vin:'');}function parseVD(h,n){var seg=(h||'').split('?')[0].split('/').pop()||'';var p=seg.split('-');var vin=(seg.match(/([A-HJ-NPR-Z0-9]{17})$/i)||[])[1]||'';if(vin)p.pop();var d={vin:vin,year:'',make:'',model:'',trim:''};if(/^\d{4}$/.test(p[1]||'')){d.year=p[1];d.make=(p[2]||'').replace(/_/g,' ');d.model=(p[3]||'').replace(/_/g,' ');d.trim=p.slice(4).join(' ').replace(/_/g,' ');}if(n&&d.year){var nn=String(n).replace(/[\u00ae\u2122]/g,'').replace(/\s+/g,' ').trim();var pre=(d.year+' '+d.make+' ').toLowerCase();if(nn.toLowerCase().indexOf(pre)===0){var rest=nn.slice(pre.length);var m=d.model;if(rest.toLowerCase().indexOf((m+'-').toLowerCase())===0){m=rest.split(' ')[0];}if(rest.toLowerCase().indexOf(m.toLowerCase())===0){d.model=rest.slice(0,m.length);d.trim=rest.slice(m.length).trim();}}}return d;}function ptrCss(fr,d){if(d.getElementById('ptrLcss'))return;var s=d.createElement('style');s.id='ptrLcss';s.textContent='html,body{height:auto!important;min-height:0!important;margin:0!important;padding:0!important;overflow:hidden!important;background:#fff!important}body *{visibility:hidden!important}main form,main form *{visibility:visible!important}main form{position:absolute!important;left:0!important;top:0!important;right:0!important;width:auto!important;max-width:none!important;margin:0!important;padding:4px 2px 8px!important;background:#fff!important;z-index:2147483647!important;height:auto!important;min-height:0!important}';(d.head||d.documentElement).appendChild(s);try{fr.setAttribute('scrolling','no');}catch(x){}}function cellNote(fr,d){if(d.__ptrCell)return;d.__ptrCell=1;var dw=fr.contentWindow;function go(e){try{var f=d.querySelector('main form')||d.querySelector('form');if(!f)return;if(e.type==='keydown'&&e.key!=='Enter')return;if(e.type!=='keydown'){var b=e.target.closest&&e.target.closest('button');if(!b||b.type!=='submit')return;}var ph=f.querySelector('input[type=tel]');var pv=ph?(ph.value||'').trim():'';if(!pv)return;var vi=null;[].slice.call(f.querySelectorAll('input')).forEach(function(i){var w=i;while(w.parentElement&&w.parentElement!==f&&w.parentElement.querySelectorAll('input,textarea,select').length===1)w=w.parentElement;var lt=(w.textContent||'').replace(/\*/g,'').trim();if(lt==='Vehicle')vi=i;});if(!vi)return;var base=(vi.value||'').replace(/ \| Cell phone: .*$/,'');var nv=base+' | Cell phone: '+pv+' (mobile)';if(vi.value!==nv){Object.getOwnPropertyDescriptor(dw.HTMLInputElement.prototype,'value').set.call(vi,nv);vi.dispatchEvent(new dw.Event('input',{bubbles:true}));vi.dispatchEvent(new dw.Event('change',{bubbles:true}));}}catch(x){}}['pointerdown','mousedown','touchstart','keydown'].forEach(function(t){d.addEventListener(t,go,true);});}function prep(fr,d,v,VD){ptrCss(fr,d);cellNote(fr,d);var f=d.querySelector('main form')||d.querySelector('form');if(!f)return;try{var b5=f.querySelector(':scope>.ptr5'),ff=f.querySelector(':scope>[class*="formFooter"]');if(b5&&ff&&(ff.compareDocumentPosition(b5)&2))ff.after(b5);}catch(x){}var dw=fr.contentWindow;[].slice.call(f.querySelectorAll('input')).forEach(function(i){if(i.type==='checkbox'||i.type==='hidden'||i.type==='radio')return;var w=i;while(w.parentElement&&w.parentElement!==f&&w.parentElement.querySelectorAll('input,textarea,select').length===1)w=w.parentElement;var lt=(w.innerText||w.textContent||'');var t=lt+' '+(i.placeholder||'');if(/contact preference/i.test(lt)){if(i.value!=='text'){Object.getOwnPropertyDescriptor(dw.HTMLInputElement.prototype,'value').set.call(i,'text');i.dispatchEvent(new dw.Event('input',{bubbles:true}));i.dispatchEvent(new dw.Event('change',{bubbles:true}));}w.style.setProperty('display','none','important');return;}if(/vehicle/i.test(t)){if(!i.value&&v){var val=/vin/i.test(lt)?VD.vin:/year/i.test(lt)?VD.year:/make/i.test(lt)?VD.make:/model/i.test(lt)?VD.model:/trim/i.test(lt)?VD.trim:v;Object.getOwnPropertyDescriptor(dw.HTMLInputElement.prototype,'value').set.call(i,val||'');i.dispatchEvent(new dw.Event('input',{bubbles:true}));i.dispatchEvent(new dw.Event('change',{bubbles:true}));}w.style.setProperty('display','none','important');}});try{var mb=0;[].forEach.call(f.children,function(c){if(c.offsetHeight){var r=c.getBoundingClientRect().bottom;if(r>mb)mb=r;}});var h=Math.min(Math.ceil(mb+12),1100);if(h>40&&Math.abs((parseInt(fr.style.height,10)||0)-h)>4)fr.style.height=h+'px';}catch(x){}}function open(key,v,VD){var dev=mob()?'m':'d';var o=document.createElement('div');o.className='ptrL-ov';var nm=v.split(' | ')[0];o.innerHTML='<div class="ptrL-md" role="dialog" aria-modal="true" aria-label="'+TTL[key]+'"><button class="ptrL-x" aria-label="Close">×</button><h3>'+TTL[key]+'</h3><p class="v">'+nm.replace(/</g,'')+'</p><p class="s">'+SUB[key]+'</p><iframe class="ptrL-ifr" src="'+PATH[key]+dev+'?embed=1"></iframe></div>';function close(){o.remove();document.removeEventListener('keydown',k);}function k(e){if(e.key==='Escape')close();}o.addEventListener('click',function(e){if(e.target===o||(e.target.className==='ptrL-x'))close();});document.addEventListener('keydown',k);document.body.appendChild(o);var fr=o.querySelector('iframe'),done=false;var iv=setInterval(function(){if(!document.body.contains(o)){clearInterval(iv);return;}try{var dd=fr.contentWindow.document;var t=(dd.body&&dd.body.innerText)||'';var hasForm=!!dd.querySelector('form input');if(hasForm){fr.dataset.loaded='1';prep(fr,dd,v,VD);if(key==='pay'){var sb=dd.querySelector('main form button[type=submit]');if(sb&&sb.textContent!=='Ask About Payments')sb.textContent='Ask About Payments';}}if(!hasForm&&fr.dataset.loaded){fr.dataset.miss=(+fr.dataset.miss||0)+1;}else{fr.dataset.miss=0;}if(!done&&dd.readyState==='complete'&&fr.dataset.loaded&&(+fr.dataset.miss>=2||/real person from our team will contact you/i.test(t))){done=true;clearInterval(iv);var md=o.querySelector('.ptrL-md');md.innerHTML='<button class="ptrL-x" aria-label="Close">×</button><div class="ptrL-done"><div class="ck">✓</div><b>Thank you!</b>A real person from our team will contact you shortly about the '+nm.replace(/</g,'')+'.</div><button type="button" class="ptrL-go">Done</button>';md.querySelector('.ptrL-go').addEventListener('click',close);}}catch(x){}},700);}document.addEventListener('click',function(e){var el=e.target.closest&&e.target.closest('a,button');if(!el)return;if(el.closest('.ptrL-md')||el.closest('.ptrQ-md')||el.closest('[role="dialog"]'))return;if(el.type==='submit'&&el.closest('form'))return;var txt=clean(el.innerText||el.textContent);var card=el.closest('[aria-label="Vehicle Card"]');var key=null;if(card){if(/^(Questions on Price\??|Make an Offer)$/i.test(txt))key='srp-qp';}else if(location.pathname.indexOf('/inventory/')===0){if(/^Check Availability$/i.test(txt))key='vdp-ca';else if(/^Confirm Availability$/i.test(txt))key='vdp-st';else if(/^(Questions on Price\??|Make (us )?an Offer)$/i.test(txt))key='vdp-qp';}if(!key)return;e.preventDefault();e.stopPropagation();if(e.stopImmediatePropagation)e.stopImmediatePropagation();var v,VD;if(card){var ln=card.querySelector('a[href*="/inventory/"]');v=cardLabel(card);VD=parseVD(ln?ln.getAttribute('href'):'',v.split(' | ')[0]);}else{v=vdpLabel();VD=parseVD(location.pathname,v.split(' | ')[0]);}open(key,v,VD);},true);
+/* 12/14/2026: Ask About Payments (units that show no payment) */
+window.ptrAskPay=function(el){var card=el&&el.closest&&el.closest('[aria-label="Vehicle Card"]'),v,VD;if(card){var ln=card.querySelector('a[href*="/inventory/"]');v=cardLabel(card);VD=parseVD(ln?ln.getAttribute('href'):'',v.split(' | ')[0]);}else{v=vdpLabel();VD=parseVD(location.pathname,v.split(' | ')[0]);}open('pay',v,VD);};})();
+}catch(e){try{console.warn('PTR module 11132',e)}catch(_){}}
+/* [11345] */
+try{
+(function(){if(window.__ptrMSC)return;window.__ptrMSC=1;
+var S={name:'Patriot Chrysler Dodge Jeep Ram of McAlester',url:'www.PatriotMac.com',close:{1:20,2:20,3:20,4:20,5:20,6:20},list:'/cars/new-specials',form:'/lf-vdp-manager-special-coupon',off:250};
+var FP='No cash value. Discount applies to vehicle purchase price only. Valid only for the named individual on the vehicle shown, through the expiration date and time. Named individual must be on the purchase agreement. Must be presented at time of purchase. Limit one per household. Not valid on prior sales. Vehicle subject to prior sale.';
+var K='ptrMSC1',V=null,busy=0;
+function mob(){return window.matchMedia('(max-width: 767px)').matches;}
+function money(n){return '$'+Math.round(n).toLocaleString('en-US');}
+function esc(s){return String(s||'').replace(/[<>&"]/g,function(c){return {'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c];});}
+function ct(d){var p={};new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',year:'numeric',month:'2-digit',day:'2-digit',weekday:'short'}).formatToParts(d).forEach(function(x){p[x.type]=x.value;});return p;}
+function expiry(){var p=ct(new Date());var y=+p.year,m=+p.month,d=+p.day;var dt=new Date(Date.UTC(y,m-1,d,12));var n=0,g=0;
+for(var i=0;i<14&&n<2;i++){dt=new Date(dt.getTime()+864e5);var mm=dt.getUTCMonth()+1,dd=dt.getUTCDate(),wd=dt.getUTCDay();if(mm===12&&dd===25)continue;if(!S.close[wd])continue;n++;}
+var mm2=dt.getUTCMonth()+1,dd2=dt.getUTCDate(),wd2=dt.getUTCDay();var h=(mm2===12&&dd2===24)?14:S.close[wd2];var hh=h>12?h-12:h;var ap=h>=12?'PM':'AM';
+function z(v){return (v<10?'0':'')+v;}return z(mm2)+'/'+z(dd2)+'/'+dt.getUTCFullYear()+' at '+hh+':00 '+ap;}
+/* specials from the vehicle's own data (Motive "collections" spx-YYYYMMDD stamp set each morning) - no page downloads */
+var SPXD=null,SPXT=0;function spxDays(){if(!SPXD||Date.now()-SPXT>60000){SPXT=Date.now();var f=function(o){return new Intl.DateTimeFormat('en-CA',{timeZone:'America/Chicago',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(Date.now()+o*864e5)).replace(/\D/g,'');};var h=+new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',hour:'numeric',hourCycle:'h23'}).format(new Date());SPXD={t:f(0),y:f(-1),early:h<3};}return SPXD;}
+function spxOn(v){if(!v)return false;var d=spxDays();return (v.collections||[]).some(function(c){var m=/^spx-(\d{8})m$/.exec(String(c));return !!m&&(m[1]===d.t||(d.early&&m[1]===d.y));});}
+function spxF(el,vin){var k=Object.keys(el).find(function(x){return x.indexOf('__reactFiber')===0;});var f=k&&el[k],n=0;for(;f&&n<30;n++){var p=f.memoizedProps;if(p&&p.vehicle&&typeof p.vehicle==='object'&&(!vin||String(p.vehicle.vin||'').toUpperCase()===vin))return p.vehicle;f=f.return;}return null;}
+var SPXC={};function spxVdp(vin){vin=String(vin||'').toUpperCase();if(SPXC[vin])return SPXC[vin];var els=document.querySelectorAll('[class*="PrintableVehicleCard"] img,[class*="PrintableVehicleCard"] picture,main img,main h1');for(var i=0;i<els.length&&i<80;i++){var v=spxF(els[i],vin);if(v){SPXC[vin]=v;return v;}}return null;}
+function vinOf(a){var m=(a||'').match(/([A-HJ-NPR-Z0-9]{17})(?:[/?#]|$)/i);return m?m[1].toUpperCase():null;}
+function load(){try{var c=JSON.parse(sessionStorage.getItem(K)||'null');if(c&&Date.now()-c.t<900000){V=c.v;return;}}catch(e){}
+if(busy)return;busy=1;var o={},pages=[S.list,S.list+'?page=2'];Promise.all(pages.map(function(u){return fetch(u,{credentials:'same-origin'}).then(function(r){return r.ok?r.text():'';}).catch(function(){return '';});})).then(function(hs){hs.forEach(function(h){var m,re=/"vin[^A-Za-z0-9]{1,8}([A-HJ-NPR-Z0-9]{17})/g;while((m=re.exec(h)))o[m[1]]=1;});V=o;try{sessionStorage.setItem(K,JSON.stringify({t:Date.now(),v:o}));}catch(e){}busy=0;run();});}
+function veh(){var t=(document.title||'').split(' at ')[0].replace(/[\u00ae\u2122]/g,'').replace(/ +/g,' ').trim();var b=document.body.innerText||'';var sm=b.match(/Stock #:? *([A-Z0-9-]+)/i);var vin=vinOf(location.pathname);
+var seg=location.pathname.split('/').pop()||'';var p=seg.split('-');var yr=p[1]||'',mk=(p[2]||'').replace(/_/g,' '),md=(p[3]||'').replace(/_/g,' ');var rest=t.toLowerCase().indexOf((yr+' '+mk+' '+md).toLowerCase())===0?t.slice((yr+' '+mk+' '+md).length).trim():'';
+var price=null;var leaf=[].slice.call(document.querySelectorAll('main *')).find(function(e){return e.children.length===0&&/^PATRIOT PRICE$/i.test((e.textContent||'').trim())&&e.offsetHeight>0&&!e.closest('[aria-label="Vehicle Card"]');});
+if(leaf){var r=leaf;for(var i=0;i<6&&r;i++){var mm=(r.innerText||'').match(/[$]([0-9][0-9,]{3,})/);if(mm){price=+mm[1].replace(/,/g,'');break;}r=r.parentElement;}}
+return {title:t,stock:sm?sm[1]:'',vin:vin,year:yr,make:mk,model:md,trim:rest,price:price};}
+var css='.qmsO{position:absolute;z-index:6;background:#33F533;color:#111;text-shadow:1px 1px 0 #8a8a8a;border-radius:10px;font-weight:800;line-height:1.2;box-shadow:0 3px 12px rgba(0,0,0,.35);cursor:pointer;font-family:Arial,Helvetica,sans-serif;left:14px;bottom:44px;padding:9px 14px;font-size:17px}.qmsO small{display:block;font-weight:600;margin-top:2px;font-size:12.5px}'+
+'.qmsBar{display:none}@media(max-width:767px){.qmsBar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:50;background:#33F533;color:#111;text-shadow:1px 1px 0 #8a8a8a;font-family:Arial,Helvetica,sans-serif;font-weight:800;font-size:15px;line-height:1.2;padding:9px 72px calc(9px + env(safe-area-inset-bottom)) 44px;box-shadow:0 -3px 12px rgba(0,0,0,.25);cursor:pointer;text-align:left}.qmsBar small{display:block;font-weight:600;font-size:10.5px;margin-top:2px;white-space:nowrap;letter-spacing:-.1px}body.qmsHasBar{padding-bottom:64px!important}}'+
+'@media(max-width:767px){.qmsO{left:8px;right:8px;bottom:46px;padding:7px 10px;font-size:15px;text-align:center}.qmsO small{font-size:11.5px}}'+
+'.qmsB{display:block;width:100%;box-sizing:border-box;padding:14px 10px;border:0;border-radius:8px;background:#33F533;color:#111;text-shadow:1px 1px 0 #8a8a8a;font-weight:800;font-size:16px;line-height:1.2;box-shadow:0 2px 8px rgba(0,0,0,.18);cursor:pointer;font-family:inherit}.qmsB small{display:block;font-weight:600;font-size:12.5px;margin-top:2px}.qmsLT{margin:6px 0 0;text-align:center;font-weight:700;font-size:13px;color:#1a7f37}'+
+'.qmsOv{position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:10px;font-family:Arial,Helvetica,sans-serif}.qmsOv *{font-family:Arial,Helvetica,sans-serif;box-sizing:border-box}'+
+'.qmsM{background:#fff;border-radius:14px;width:100%;max-width:420px;max-height:96vh;overflow:auto;padding:40px 16px 16px;position:relative;color:#111}'+
+'.qmsX{position:absolute;top:8px;right:8px;border:0;background:#f2f2f2;border-radius:50%;width:30px;height:30px;font-size:20px;line-height:30px;padding:0;color:#111;cursor:pointer}'+
+'.qmsM h2{font-size:26px;font-weight:800;color:#1a7f37;text-align:center;margin:-12px 0 4px;line-height:1.15}.qmsSub{text-align:center;font-size:15px;margin:0 0 12px;color:#333}'+
+'.qmsP{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 8px;padding:10px 12px;background:#f4f8f5;border-radius:8px}.qmsP s{color:#888;font-size:15px}.qmsP b{color:#1a7f37;font-size:24px}'+
+'.qmsIf{width:100%;height:380px;border:0;display:block}.qmsE{color:#1a7f37;font-weight:700;font-size:13px;text-align:center;margin:8px 0 0}'+
+'.qmsC{border:3px dashed #1a7f37;border-radius:12px;padding:14px 12px;text-align:center;margin:0 0 12px;background:#fff}.qmsC .lg{height:40px;max-width:180px;object-fit:contain;display:block;margin:0 auto 4px}.qmsC .st{font-size:14px;font-weight:700;color:#0A3161;margin:0 0 10px}'+
+'.qmsC .big{font-size:40px;font-weight:900;color:#1a7f37;line-height:1}.qmsC .ms{font-size:13px;font-weight:800;letter-spacing:2px;color:#1a7f37;margin:4px 0 12px}.qmsC .vh{font-weight:700;font-size:15px}.qmsC .vn{font-size:12px;color:#666;margin:2px 0 12px}'+
+'.qmsC .pr{font-size:15px;margin:0 0 10px}.qmsC .pr s{color:#888}.qmsC .pr b{color:#1a7f37;font-size:24px}.qmsC .ex{font-size:13px;line-height:1.5;color:#444}.qmsC .ex b{color:#1a7f37}.qmsC .ur{margin:10px 0 0;padding-top:8px;border-top:1px solid #e5e5e5;font-size:15px;font-weight:800;color:#0A3161}.qmsC .fp{margin:8px 0 0;font-size:10px;line-height:1.35;color:#777}'+
+'.qmsK{display:flex;gap:8px}.qmsK button,.qmsEm{flex:1;padding:12px;border-radius:8px;border:2px solid #1a7f37;background:#fff;color:#1a7f37;font-weight:800;font-size:15px;cursor:pointer}.qmsSv{display:block;width:100%;background:#33F533;color:#111;text-shadow:1px 1px 0 #8a8a8a;border:0;border-radius:8px;padding:13px;font-weight:800;font-size:17px;cursor:pointer}.qmsEm{display:block;width:100%;margin-top:8px}.qmsOr{text-align:center;font-size:12px;color:#777;margin-top:7px}'+
+'[class*="MobileStickyCTA-module"]{z-index:30!important}[class*="MobileNavBar-module"]{z-index:31!important}@media print{body>*:not(.qmsOv){display:none!important}.qmsOv{position:static;background:#fff;padding:0}.qmsM{max-height:none;overflow:visible;box-shadow:none}.qmsX,.qmsK,.qmsSv,.qmsEm,.qmsOr{display:none!important}}';
+function fx(e){if(e.closest&&e.closest('[class*="MobileStickyCTA-module"],[class*="MobileNavBar-module"],[class*="StickyCTA"]'))return true;while(e&&e!==document.body){if(getComputedStyle(e).position==='fixed')return true;e=e.parentElement;}return false;}
+function sty(){if(document.getElementById('qms-css'))return;var s=document.createElement('style');s.id='qms-css';s.textContent=css;document.head.appendChild(s);}
+function logo(){var im=[].slice.call(document.querySelectorAll('header img, nav img, img')).filter(function(i){return /patriot/i.test((i.alt||'')+i.src)&&i.offsetHeight>0;})[0];return im?im.src:'';}
+function setv(dw,i,val){Object.getOwnPropertyDescriptor(dw.HTMLInputElement.prototype,'value').set.call(i,val);i.dispatchEvent(new dw.Event('input',{bubbles:true}));i.dispatchEvent(new dw.Event('change',{bubbles:true}));}
+function prep(fr,d,v,ex,cap){if(!d.getElementById('qmsIcss')){var s=d.createElement('style');s.id='qmsIcss';s.textContent='html,body{height:auto!important;min-height:0!important;margin:0!important;padding:0!important;overflow:hidden!important;background:#fff!important}body *{visibility:hidden!important}main form,main form *{visibility:visible!important}main form{position:absolute!important;left:0!important;top:0!important;right:0!important;width:auto!important;max-width:none!important;margin:0!important;padding:4px 2px 8px!important;background:#fff!important;z-index:2147483647!important;display:block!important;height:auto!important;min-height:0!important}main form>*{margin:0 0 8px!important;height:auto!important}.ptr5-rv{display:none!important}';(d.head||d.documentElement).appendChild(s);try{fr.setAttribute('scrolling','no');}catch(e){}}
+var f=d.querySelector('main form')||d.querySelector('form');if(!f)return;var dw=fr.contentWindow;
+[].slice.call(f.querySelectorAll('input')).forEach(function(i){if(i.type==='checkbox'||i.type==='hidden'||i.type==='radio')return;var w=i;while(w.parentElement&&w.parentElement!==f&&w.parentElement.querySelectorAll('input,textarea,select').length===1)w=w.parentElement;var lt=((w.innerText||w.textContent||'')+' '+(i.placeholder||'')).replace(/[*]/g,'').trim();
+if(/^vehicle/i.test(lt)){var val=/vin/i.test(lt)?v.vin:/year/i.test(lt)?v.year:/make/i.test(lt)?v.make:/model/i.test(lt)?v.model:/trim/i.test(lt)?v.trim:(v.title+' | Stock '+v.stock+' | VIN '+v.vin+' | MANAGER SPECIAL $250 COUPON | Patriot Price '+money(v.price)+' | Coupon -$250 | Price with coupon '+money(v.price-S.off)+' plus TT&L | Expires '+ex);if(i.value!==val)setv(dw,i,val||'');w.style.setProperty('display','none','important');}
+else if(/first/i.test(lt))cap.first=i.value;else if(/last/i.test(lt))cap.last=i.value;else if(/mail/i.test(lt))cap.email=i.value;else if(i.type==='tel'||/phone|cell/i.test(lt))cap.phone=i.value;});
+try{var mb=0;[].forEach.call(f.children,function(c){if(c.offsetHeight){var r=c.getBoundingClientRect().bottom;if(r>mb)mb=r;}});var h=Math.min(Math.ceil(mb+12),900);if(h>40&&Math.abs((parseInt(fr.style.height,10)||0)-h)>4)fr.style.height=h+'px';}catch(e){}}
+function couponHtml(v,ex,nm,m){var L=logo();return '<div class="qmsC" id="qmsCoupon">'+(L?'<img class="lg" alt="" crossorigin="anonymous" src="'+esc(L)+'">':'')+'<div class="st">'+esc(S.name)+'</div><div class="big">$250 OFF</div><div class="ms">MANAGER&#39;S SPECIAL</div><div class="vh">'+esc(v.title)+' &middot; #'+esc(v.stock)+'</div><div class="vn">VIN '+esc(v.vin)+'</div><div class="pr"><s>'+money(v.price)+'</s>&nbsp; <b>'+money(v.price-S.off)+'</b> + TT&amp;L</div><div class="ex">'+esc(nm)+'<br><b>Expires '+esc(ex)+'</b></div><div class="ur">'+esc(S.url)+'</div><div class="fp">'+esc(FP)+'</div></div>'+
+(m?'<button type="button" class="qmsSv">&#11015; Save to Your Phone</button><button type="button" class="qmsEm">&#9993; Email Me</button><div class="qmsOr">or take a screenshot</div>':'<div class="qmsK"><button type="button" class="qp">&#128424; Print</button><button type="button" class="qe">&#9993; Email Me</button></div>');}
+function mailto(v,ex,nm,em){var b=S.name+' - $250 MANAGER\'S SPECIAL COUPON\n\n'+v.title+'\nStock #'+v.stock+'\nVIN '+v.vin+'\nPatriot Price: '+money(v.price)+'\nManager Special Coupon: -$250\nYour Price: '+money(v.price-S.off)+' + TT&L\n\nName: '+nm+'\nExpires '+ex+'\n\nShow this email at purchase.\n'+S.url+'\n\n'+FP;return 'mailto:'+encodeURIComponent(em||'')+'?subject='+encodeURIComponent('Your $250 Manager Special Coupon - '+v.title)+'&body='+encodeURIComponent(b);}
+function wrap(c,t,x,y,mw,lh){var w=t.split(' '),l='';for(var i=0;i<w.length;i++){var tt=l?l+' '+w[i]:w[i];if(c.measureText(tt).width>mw&&l){c.fillText(l,x,y);y+=lh;l=w[i];}else l=tt;}if(l){c.fillText(l,x,y);y+=lh;}return y;}
+function draw(v,ex,nm,img){var W=1080,H=1500,cv=document.createElement('canvas');cv.width=W;cv.height=H;var c=cv.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,W,H);c.setLineDash([24,14]);c.lineWidth=8;c.strokeStyle='#1a7f37';c.strokeRect(30,30,W-60,H-60);c.setLineDash([]);c.textAlign='center';var y=90;
+if(img){try{var ih=110,iw=img.naturalWidth*ih/img.naturalHeight;if(iw>460){iw=460;ih=img.naturalHeight*iw/img.naturalWidth;}c.drawImage(img,(W-iw)/2,y,iw,ih);y+=ih+50;}catch(e){y+=10;}}else y+=20;
+c.fillStyle='#0A3161';c.font='bold 38px Arial';c.fillText(S.name,W/2,y);y+=120;c.fillStyle='#1a7f37';c.font='900 120px Arial';c.fillText('$250 OFF',W/2,y);y+=60;c.fillStyle='#1a7f37';c.font='800 36px Arial';c.fillText("MANAGER'S SPECIAL",W/2,y);y+=90;
+c.fillStyle='#111';c.font='bold 42px Arial';y=wrap(c,v.title+' \u00b7 #'+v.stock,W/2,y,W-140,52);c.fillStyle='#666';c.font='32px Arial';c.fillText('VIN '+v.vin,W/2,y);y+=100;
+c.font='38px Arial';c.fillStyle='#888';var a=money(v.price),bb=money(v.price-S.off);c.textAlign='right';c.fillText(a,W/2-20,y);var aw=c.measureText(a).width;c.fillRect(W/2-20-aw,y-13,aw,3);c.textAlign='left';c.fillStyle='#1a7f37';c.font='bold 64px Arial';c.fillText(bb,W/2+10,y);var bw=c.measureText(bb).width;c.fillStyle='#111';c.font='36px Arial';c.fillText(' + TT&L',W/2+10+bw,y);c.textAlign='center';y+=90;
+c.fillStyle='#444';c.font='36px Arial';c.fillText(nm,W/2,y);y+=52;c.fillStyle='#1a7f37';c.font='bold 38px Arial';c.fillText('Expires '+ex,W/2,y);y+=60;c.fillStyle='#e5e5e5';c.fillRect(100,y,W-200,3);y+=62;c.fillStyle='#0A3161';c.font='800 42px Arial';c.fillText(S.url,W/2,y);y+=60;c.fillStyle='#777';c.font='26px Arial';wrap(c,FP,W/2,y,W-160,36);return cv;}
+function save(v,ex,nm,btn){btn.textContent='Preparing...';function go(img){var cv=draw(v,ex,nm,img),fn='Patriot-250-Coupon-'+v.stock+'.png';var done=function(){btn.innerHTML='&#11015; Save to Your Phone';};var dl=function(){try{var u=cv.toDataURL('image/png');var a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();}catch(e){}done();};
+try{cv.toBlob(function(bl){if(!bl){dl();return;}var file=null;try{file=new File([bl],fn,{type:'image/png'});}catch(e){}if(file&&navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:'$250 Manager Special Coupon'}).then(done,function(){done();});}else{var u=URL.createObjectURL(bl);var a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u);},4000);done();}},'image/png');}catch(e){draw(v,ex,nm,null).toBlob?go(null):dl();}}
+var L=logo();if(!L){go(null);return;}var im=new Image();im.crossOrigin='anonymous';im.onload=function(){try{var t=document.createElement('canvas');t.width=1;t.height=1;var tc=t.getContext('2d');tc.drawImage(im,0,0);tc.getImageData(0,0,1,1);go(im);}catch(e){go(null);}};im.onerror=function(){go(null);};im.src=L+(L.indexOf('?')<0?'?':'&')+'cors=1';}
+function open(){var v=veh();if(!v.price||!v.vin)return;var ex=expiry(),m=mob(),cap={};sty();var o=document.createElement('div');o.className='qmsOv';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','$250 Manager Special Coupon');
+o.innerHTML='<div class="qmsM"><button type="button" class="qmsX" aria-label="Close">&times;</button><h2>$250 Off This Vehicle</h2><div class="qmsSub"><b><i>It&#39;s added on top of any other offers you qualify for.</i></b></div><div class="qmsP"><s>'+money(v.price)+'</s><b>'+money(v.price-S.off)+'</b></div><iframe class="qmsIf" title="Claim form" src="'+S.form+'?embed=1"></iframe><div class="qmsE">Limited Time Offer &middot; Expires '+esc(ex)+'</div></div>';
+function close(){clearInterval(iv);o.remove();document.removeEventListener('keydown',k);}function k(e){if(e.key==='Escape')close();}
+o.addEventListener('click',function(e){if(e.target===o||(e.target.classList&&e.target.classList.contains('qmsX')))close();});document.addEventListener('keydown',k);document.body.appendChild(o);
+var fr=o.querySelector('iframe'),fin=false;var iv=setInterval(function(){if(!document.body.contains(o)){clearInterval(iv);return;}try{var dd=fr.contentWindow.document;var t=(dd.body&&dd.body.innerText)||'';var has=!!dd.querySelector('form input');if(has){fr.dataset.ld='1';prep(fr,dd,v,ex,cap);}fr.dataset.miss=(!has&&fr.dataset.ld)?(+fr.dataset.miss||0)+1:0;
+if(!fin&&dd.readyState==='complete'&&fr.dataset.ld&&(+fr.dataset.miss>=2||/coupon is ready/i.test(t))){fin=true;clearInterval(iv);var nm=((cap.first||'')+' '+(cap.last||'')).trim();var md=o.querySelector('.qmsM');md.innerHTML='<button type="button" class="qmsX" aria-label="Close">&times;</button>'+couponHtml(v,ex,nm,m);
+var p=md.querySelector('.qp');if(p)p.addEventListener('click',function(){window.print();});var e1=md.querySelector('.qe')||md.querySelector('.qmsEm');if(e1)e1.addEventListener('click',function(){location.href=mailto(v,ex,nm,cap.email);});var sv=md.querySelector('.qmsSv');if(sv)sv.addEventListener('click',function(){save(v,ex,nm,sv);});try{window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'ptr_manager_special_coupon',vin:v.vin,stock:v.stock});}catch(e){}}}catch(e){}},700);}
+function nobar(){var b=document.querySelector('.qmsBar');if(b){b.remove();document.body.classList.remove('qmsHasBar');}}
+function run(){var path=location.pathname;if(path.indexOf('/inventory/New-')!==0){nobar();return;}var vin=vinOf(path);if(!vin){nobar();return;}var vv=spxVdp(vin);if(!vv)return;if(!(vv.car_condition==='New'&&spxOn(vv))){nobar();return;}if(window.__qmsVin&&window.__qmsVin!==vin){nobar();}window.__qmsVin=vin;sty();var ex=expiry();
+[].forEach.call(document.querySelectorAll('[class*="VehicleCarousel-module"][class*="__wrapper"]'),function(w){if(w.closest('[aria-label="Vehicle Card"]')||w.offsetHeight<80)return;if(w.querySelector(':scope>.qmsO'))return;var b=document.createElement('div');b.className='qmsO';b.setAttribute('role','button');b.innerHTML='&#127991; Claim $250 Off This Vehicle<small>Limited Time Offer &middot; Expires '+esc(ex)+'</small>';b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();open();});w.appendChild(b);});
+if(!document.querySelector('.qmsBar')){var sb=document.createElement('div');sb.className='qmsBar';sb.setAttribute('role','button');sb.innerHTML='&#127991; Claim $250 Off This Vehicle<small>Limited Time Offer &middot; Expires '+esc(ex)+'</small>';sb.addEventListener('click',function(e){e.preventDefault();open();});document.body.appendChild(sb);document.body.classList.add('qmsHasBar');}
+if(!document.querySelector('.qmsB')){var leaf=[].slice.call(document.querySelectorAll('main *')).find(function(e){return e.children.length===0&&/^Other Offers You May Qualify For/.test((e.textContent||'').trim())&&e.offsetHeight>0&&!e.closest('[aria-label="Vehicle Card"]')&&!fx(e);});var n=null;
+if(leaf){n=leaf;while(n.parentElement&&!/PATRIOT PRICE/.test(n.parentElement.textContent))n=n.parentElement;var pv=n.previousElementSibling;if(pv&&pv.tagName==='HR')n=pv;}else{var pl=[].slice.call(document.querySelectorAll('main *')).find(function(e){return e.children.length===0&&/^PATRIOT PRICE$/i.test((e.textContent||'').trim())&&e.offsetHeight>0&&!e.closest('[aria-label="Vehicle Card"]')&&!fx(e);});if(pl){n=pl;for(var i=0;i<3&&n.parentElement;i++)n=n.parentElement;n=n.nextElementSibling;}}
+if(n&&n.parentNode&&!fx(n)){var x=document.createElement(n.parentElement.tagName==='UL'?'li':'div');x.style.cssText='list-style:none;display:block;width:100%;margin:12px 0 10px';x.innerHTML='<button class="qmsB" type="button">&#127991; Claim $250 Manager Special Discount<small>Claim Your Coupon &middot; Limited Time Offer</small></button><div class="qmsLT">Expires '+esc(ex)+'</div>';x.querySelector('button').addEventListener('click',function(e){e.preventDefault();e.stopPropagation();open();});n.parentNode.insertBefore(x,n);}}}
+if(window.ptrReg)window.ptrReg(run);else (window.__ptrQ=window.__ptrQ||[]).push(run);setInterval(function(){if(!document.hidden)run();},3000);run();})();
+
+}catch(e){try{console.warn('PTR module 11345',e)}catch(_){}}
+/* [11341] */
+try{
+(function(){if(window.__ptrMS)return;window.__ptrMS=1;
+var K='ptrMS2',V=null,busy=0;
+var css='.ptrMS{position:absolute;bottom:0;right:0;width:165px;height:165px;overflow:hidden;z-index:5;pointer-events:none}'+
+'.ptrMS span{position:absolute;display:block;width:250px;right:-65px;bottom:52px;transform:rotate(-45deg);background:#33F533;color:#111;text-align:center;font:900 12px/1 Arial,Helvetica,sans-serif;letter-spacing:.3px;padding:6px 0;text-shadow:1px 1px 0 #8a8a8a;box-shadow:0 -2px 6px rgba(0,0,0,.35);text-transform:uppercase;white-space:nowrap}'+
+'.ptrMS.v{width:240px;height:240px}.ptrMS.v span{width:360px;right:-90px;bottom:76px;font-size:17px;padding:8px 0;text-shadow:1.5px 1.5px 0 #8a8a8a}'+
+'@media(max-width:820px){.ptrMS.v{width:165px;height:165px}.ptrMS.v span{width:250px;right:-65px;bottom:52px;font-size:12px;padding:6px 0}}'+
+'.ptr-msw [class*="CarouselChrome-module"][class*="__count"]:not([class*="Ctn"]){position:absolute!important;top:12px!important;right:12px!important;bottom:auto!important;left:auto!important;margin:0!important}';
+function sty(){if(document.getElementById('ptr-ms-css'))return;var s=document.createElement('style');s.id='ptr-ms-css';s.textContent=css;document.head.appendChild(s);}
+function load(){try{var c=JSON.parse(sessionStorage.getItem(K)||'null');if(c&&Date.now()-c.t<1800000){V=c.v;return;}}catch(e){}
+if(busy)return;busy=1;fetch('/cars/used-specials',{credentials:'same-origin'}).then(function(r){return r.text()}).then(function(h){var m,re=/"vin[^A-Za-z0-9]{1,8}([A-HJ-NPR-Z0-9]{17})/g,o={};while((m=re.exec(h)))o[m[1]]=1;V=o;try{sessionStorage.setItem(K,JSON.stringify({t:Date.now(),v:o}))}catch(e){}busy=0;run();}).catch(function(){busy=0;});}
+/* specials from the vehicle's own data (Motive "collections" spx-YYYYMMDD stamp set each morning) - no page downloads */
+var SPXD=null,SPXT=0;function spxDays(){if(!SPXD||Date.now()-SPXT>60000){SPXT=Date.now();var f=function(o){return new Intl.DateTimeFormat('en-CA',{timeZone:'America/Chicago',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(Date.now()+o*864e5)).replace(/\D/g,'');};var h=+new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',hour:'numeric',hourCycle:'h23'}).format(new Date());SPXD={t:f(0),y:f(-1),early:h<3};}return SPXD;}
+function spxOn(v){if(!v)return false;var d=spxDays();return (v.collections||[]).some(function(c){var m=/^spx-(\d{8})m$/.exec(String(c));return !!m&&(m[1]===d.t||(d.early&&m[1]===d.y));});}
+function spxF(el,vin){var k=Object.keys(el).find(function(x){return x.indexOf('__reactFiber')===0;});var f=k&&el[k],n=0;for(;f&&n<30;n++){var p=f.memoizedProps;if(p&&p.vehicle&&typeof p.vehicle==='object'&&(!vin||String(p.vehicle.vin||'').toUpperCase()===vin))return p.vehicle;f=f.return;}return null;}
+var SPXC={};function spxVdp(vin){vin=String(vin||'').toUpperCase();if(SPXC[vin])return SPXC[vin];var els=document.querySelectorAll('[class*="PrintableVehicleCard"] img,[class*="PrintableVehicleCard"] picture,main img,main h1');for(var i=0;i<els.length&&i<80;i++){var v=spxF(els[i],vin);if(v){SPXC[vin]=v;return v;}}return null;}
+
+function vinOf(a){var m=(a||'').match(/([A-HJ-NPR-Z0-9]{17})(?:[/?#]|$)/);return m?m[1]:null}
+function add(w,vdp){if(!w)return;if(w.querySelector(':scope>.ptrMS'))return;var d=document.createElement('div');d.className='ptrMS'+(vdp?' v':'');d.setAttribute('aria-label',"Manager's Special");d.innerHTML='<span>Manager&#8217;s Special</span>';w.appendChild(d);w.classList.add('ptr-msw');}
+function rem(w){if(!w)return;var x=w.querySelector(':scope>.ptrMS');if(x)x.remove();w.classList.remove('ptr-msw');}
+function run(){var cards=document.querySelectorAll('[aria-label="Vehicle Card"]');var isV=location.pathname.indexOf('/inventory/')===0;if(!cards.length&&!isV)return;sty();
+[].forEach.call(cards,function(c){var a=c.querySelector('a[href*="/inventory/"]');var v=a&&vinOf(a.getAttribute('href'));var w=c.querySelector('[class*="VehicleCarousel-module"][class*="__wrapper"]');var vv=spxF(c,null);if(!vv)return;if(vv.car_condition==='Used'&&spxOn(vv))add(w,0);else rem(w);});
+if(isV){var v=vinOf(location.pathname),vv=v&&spxVdp(v),ok=!!(vv&&vv.car_condition==='Used'&&spxOn(vv));if(v&&!vv)return;[].forEach.call(document.querySelectorAll('[class*="VehicleCarousel-module"][class*="__wrapper"]'),function(w){if(w.closest('[aria-label="Vehicle Card"]'))return;if(ok)add(w,1);else rem(w);});}}
+if(window.ptrReg)window.ptrReg(run);else (window.__ptrQ=window.__ptrQ||[]).push(run);setInterval(function(){if(!document.hidden)run();},3000);run();})();
+}catch(e){try{console.warn('PTR module 11341',e)}catch(_){}}
+/* [11342] */
+try{
+(function(){if(window.__ptrSpS)return;window.__ptrSpS=1;
+var last='',since=0,done='';
+function dest(q){var s=q.toLowerCase().replace(/[^a-z]+/g,' ').trim();
+var m=s.match(/^(new |used |pre owned |preowned )?(manager s |managers |manager |manager s|managers|manager)?(special|specials|deal|deals)?$/);
+if(!m||(!m[2]&&!m[3]))return null;
+if(m[2]&&!m[3]&&s.indexOf('manager')<0)return null;
+if(m[2])return '/cars/used-specials';
+if(m[1]&&m[1].indexOf('new')===0)return '/cars/new-specials';
+if(m[1])return '/cars/used-specials';
+return '/cars/new-and-used-vehicle-specials';}
+function go(p){try{if(window.next&&window.next.router){window.next.router.push(p);return;}}catch(e){}location.href=p;}
+function tick(){var q='';try{q=new URLSearchParams(location.search).get('search')||'';}catch(e){}
+if(!q){last='';return;}
+if(q!==last){last=q;since=Date.now();return;}
+if(Date.now()-since<900)return;
+var d=dest(q);if(!d)return;var key=location.pathname+'|'+q;if(done===key)return;done=key;
+try{var i=document.activeElement;if(i&&i.blur)i.blur();}catch(e){}
+go(d);}
+setInterval(tick,300);})();
+}catch(e){try{console.warn('PTR module 11342',e)}catch(_){}}
+/* [11360] */
+try{
+(function(){if(window.__ptrS2)return;window.__ptrS2=1;
+/* PTR Search helpers (12/13/2026): 1) shopper words -> real filters (minivan, sedan, SUV, truck, cargo van, hybrid/4xe, diesel, under $25k)
+   2) no-results page: close matches + "text me when one comes in" (asks contact once, uses saved contact if given)  3) "Shop by monthly payment" on SRPs */
+function srp(){var p=location.pathname;return p==='/inventory'||/^\/cars\/(new|used)-inventory$/.test(p)||/^\/cars\/[a-z0-9-]+$/.test(p);}
+function qs(k){try{return new URLSearchParams(location.search).get(k)||'';}catch(e){return '';}}
+function filt(){try{return JSON.parse(qs('filters')||'{}')||{};}catch(e){return {};}}
+function go(u){try{if(window.next&&window.next.router){window.next.router.replace(u);return;}}catch(e){}location.replace(u);}
+function url(search,F,pp){var p=pp||location.pathname;if(!/^\/(inventory|cars\/[^/]+)$/.test(p))p='/inventory';return p+'?'+(search?'search='+encodeURIComponent(search).replace(/%20/g,'+')+'&':'')+'filters='+encodeURIComponent(JSON.stringify(F));}
+var SYN=[[/\b(mini ?vans?)\b/,'body_subtype','4D Passenger Van'],[/\bcargo vans?\b/,'body_subtype','3D Cargo Van'],[/\b(passenger vans?|vans?)\b/,'category','Van'],[/\b(sedans?)\b/,'category','Sedan'],[/\b(coupes?)\b/,'category','Coupe'],[/\b(suvs?|sport utility)\b/,'category','SUV'],[/\b(trucks?|pickups?|pick ups?)\b/,'category','Truck'],[/\b(4xe|hybrids?|plug ?in|phev)\b/,'fuel_type','Hybrid'],[/\b(diesels?|cummins|ecodiesel)\b/,'fuel_type','Diesel'],[/\b(electric|ev)\b/,'fuel_type','Electric']];
+var last='';
+function words(){if(!srp())return;var s=qs('search');if(!s)return;var k=location.pathname+'|'+s;if(k===last)return;last=k;
+  var t=' '+s.toLowerCase().replace(/\+/g,' ').replace(/[^a-z0-9$ ,.]/g,' ').replace(/\s+/g,' ')+' ',F=filt(),A=F.appliedFilters||{},hit=0;
+  SYN.forEach(function(r){var m=t.match(r[0]);if(m){t=t.replace(r[0],' ');A[r[1]]=A[r[1]]||{value:{}};A[r[1]].value[r[2]]=true;hit=1;}});
+  /* monthly payment searches: "payment under $500", "used truck under 400 a month", "$450/mo" -> filter on the actual card payment */
+  if(/\b(payments?|monthly|a month|per month|month|mo|mnth)\b/.test(t)){var nm=t.match(/\$?\s*(\d{2,4})\s*(?:a|per)?\s*(?:mo|month|monthly|mnth)\b/)||t.match(/\b(?:payments?|monthly)\s*(?:of|under|below|less than|at|around|about|max|up to|is)?\s*\$?\s*(\d{2,4})(?![\d,])/)||t.match(/\b(?:under|below|less than|max|up to|around|about)\s*\$?\s*(\d{2,4})(?![\d,]|\s*k\b)/);if(nm){var mm=+nm[1];if(mm>=50&&mm<=3000){var cp=capFor(mm);A.price={value:[0,cp]};try{sessionStorage.setItem('ptrPayMax',JSON.stringify({m:mm,cap:cp,t:Date.now()}));}catch(e){}t=t.replace(nm[0],' ').replace(/\b(payments?|monthly|a month|per month|month|mo|mnth|under|below|less than|max|up to|around|about|at|of|with|or less)\b/g,' ');hit=1;}}}
+  var pm=t.match(/\b(under|below|less than|max|up to)\s*\$?\s*(\d+(?:[.,]\d+)?)\s*(k|thousand)?\b/);if(pm){var n=parseFloat(pm[2].replace(/,/g,''));if(pm[3]||n<1000)n*=1000;if(n>=3000&&n<=500000){A.price={value:[0,Math.round(n)]};t=t.replace(pm[0],' ');hit=1;}}
+  var pp='';if(hit){if(/\b(used|pre ?owned|preowned)\b/.test(t)){pp='/cars/used-inventory';t=t.replace(/\b(used|pre ?owned|preowned)\b/g,' ');}else if(/\bnew\b/.test(t)){pp='/cars/new-inventory';t=t.replace(/\bnew\b/g,' ');}}
+  if(!hit)return;F.appliedFilters=A;var rest=t.replace(/\b(a|an|the|for|cars?|vehicles?|ones?)\b/g,' ').replace(/\s+/g,' ').trim();try{if(window.gtag)gtag('event','ptr_search_words',{q:s});}catch(e){}go(url(rest,F,pp));}
+/* ===== No results ===== */
+var ALT={sxt:'GT','300':'Charger',hornet:'Compass','power wagon':'2500','4xe':''};
+function noRes(){if(!srp())return;var main=document.querySelector('main');if(!main)return;var box=document.getElementById('ptrNR');
+  if(main.querySelector('[aria-label="Vehicle Card"]')){if(box)box.remove();return;}if(box)return; /* cheap check first: cards on the page = nothing to do */
+  if(!/don.t have any vehicles that match|no results found|(^|[^\d,])0 vehicles/i.test(main.textContent||''))return;var s=qs('search'),F=filt(),A=F.appliedFilters||{};
+  var sug=[],ql=s.toLowerCase();
+  Object.keys(ALT).forEach(function(k){if(ql.indexOf(k)>-1){var r=ql.replace(k,ALT[k]).replace(/\s+/g,' ').trim();if(r)sug.push([r,'Try '+r.replace(/\b\w/g,function(c){return c.toUpperCase();})]);}});
+  var w=ql.split(/\s+/).filter(Boolean);if(w.length>1)sug.push([w.slice(0,w.length-1).join(' '),'Try '+w.slice(0,w.length-1).join(' ')]);if(w.length>2)sug.push([w.slice(0,2).join(' '),'Try '+w.slice(0,2).join(' ')]);
+  var seen={},chips=sug.filter(function(x){if(seen[x[0]])return false;seen[x[0]]=1;return true;}).slice(0,3).map(function(x){return '<a class="c" href="'+url(x[0],{appliedFilters:{}}).replace(/"/g,'&quot;')+'">'+esc(x[1])+'</a>';}).join('');
+  if(Object.keys(A).length)chips+='<a class="c" href="'+url(s,{appliedFilters:{}}).replace(/"/g,'&quot;')+'">Clear filters</a>';
+  chips+='<a class="c" href="/cars/new-inventory">All new</a><a class="c" href="/cars/used-inventory">All used</a>';
+  box=document.createElement('div');box.id='ptrNR';box.innerHTML='<div class="h">No exact match right now. Close matches:</div><form class="sf"><input class="si" placeholder="Search again" value="'+esc(s)+'"><button>Search</button></form><div class="cs">'+chips+'</div><div class="al"><b>Want it when it comes in?</b><div class="t">We\u2019ll text you the day a '+esc(s||'match')+' hits our lot.</div><button type="button" class="ab">Text me when one comes in</button></div>';
+  var anchor=main.querySelector('[class*="NoResults"],[class*="noResults"],[class*="emptyState"]')||main.firstElementChild;anchor.parentNode.insertBefore(box,anchor);
+  box.querySelector('.sf').onsubmit=function(e){e.preventDefault();var v=box.querySelector('.si').value.trim();if(v)go(url(v,{appliedFilters:{}}));};
+  box.querySelector('.ab').onclick=function(){alertForm(s,box.querySelector('.al'));};}
+function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function saved(){try{var v=sessionStorage.getItem('ptrGateV');return (JSON.parse((v?sessionStorage.getItem('ptrBMDv'):localStorage.getItem('ptrBMD'))||'{}')||{}).c||null;}catch(e){return null;}}
+function alertForm(q,el){var c=saved();var TC='<div class="tc">By tapping Text Me, I agree to the <a href="/privacy-policy" target="_blank">Privacy Policy</a> and that Patriot Auto Group, and Patriot Auto Group dealers and/or their vendors may use the number provided to make telemarketing calls or texts via automated technology. Carrier charges may apply.</div>';
+  if(c){send(q,c);el.innerHTML='<b>\u2713 You\u2019re on the list.</b><div class="t">We\u2019ll text '+esc(c.f)+' when a '+esc(q)+' comes in.</div>';return;}
+  el.innerHTML='<b>Text me when one comes in</b><div class="r"><input class="f" placeholder="First name" autocomplete="given-name"><input class="l" placeholder="Last name" autocomplete="family-name"></div><div class="r"><input class="p" type="tel" placeholder="Cell phone" autocomplete="tel"><input class="e" type="email" placeholder="Email" autocomplete="email"></div><div class="er"></div><button type="button" class="ab">Text Me</button>'+TC;
+  el.querySelector('.ab').onclick=function(){var g=function(k){return el.querySelector(k).value.trim();},p=g('.p').replace(/\D/g,'').replace(/^1(?=\d{10}$)/,''),c={f:g('.f'),l:g('.l'),p:p,e:g('.e')},er=el.querySelector('.er');
+    if(!c.f||!c.l){er.textContent='Enter your first and last name.';return;}if(p.length!==10){er.textContent='Enter a 10-digit cell phone number.';return;}if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(c.e)){er.textContent='Enter your email.';return;}
+    try{var v=sessionStorage.getItem('ptrGateV'),S=v?sessionStorage:localStorage,K=v?'ptrBMDv':'ptrBMD',d=JSON.parse(S.getItem(K)||'{}')||{};d.c=c;S.setItem(K,JSON.stringify(d));}catch(x){}
+    send(q,c);el.innerHTML='<b>\u2713 You\u2019re on the list.</b><div class="t">We\u2019ll text you when a '+esc(q)+' comes in.</div>';};}
+function send(q,c){try{if(sessionStorage.getItem('ptrGateV'))return;if(c.f==='Test Brian'&&c.l==='Test Creed'&&localStorage.getItem('ptrNoLead')==='1')return;if(window.gtag)gtag('event','ptr_inventory_alert',{q:q});}catch(x){}
+  var fr=document.createElement('iframe');fr.style.cssText='position:fixed;left:-10000px;top:0;width:390px;height:900px;opacity:0;pointer-events:none;border:0';fr.src='/lf-wyd-deal-'+(window.matchMedia('(max-width: 767px)').matches?'m':'d')+'?embed=1';document.body.appendChild(fr);var n=0,clicked=0;
+  var iv=setInterval(function(){n++;try{var d=fr.contentWindow.document,w=fr.contentWindow,f=d.querySelector('main form')||d.querySelector('form');if(clicked){if(n>clicked+12){clearInterval(iv);fr.remove();}return;}if(!f||!f.querySelector('input[type=tel]')){if(n>60){clearInterval(iv);fr.remove();}return;}
+    var set=Object.getOwnPropertyDescriptor(w.HTMLInputElement.prototype,'value').set,V={'Vehicle':('INVENTORY ALERT: text when one comes in | wants: '+q+' | from search page').slice(0,950),'First Name':c.f,'Last Name':c.l,'Cell Phone':c.p,'Email':c.e};
+    [].slice.call(f.querySelectorAll('input')).forEach(function(i){if(i.type==='checkbox'||i.type==='hidden')return;var x=i;while(x.parentElement&&x.parentElement!==f&&x.parentElement.querySelectorAll('input,textarea,select').length===1)x=x.parentElement;var lb=(x.innerText||'').replace(/\*/g,'').replace(/\s+/g,' ').trim()||i.placeholder||'';var val=V[lb];if(val==null)return;set.call(i,val);i.dispatchEvent(new w.Event('input',{bubbles:true}));i.dispatchEvent(new w.Event('change',{bubbles:true}));});
+    var b=f.querySelector('button[type=submit]');if(b){b.click();clicked=n;}}catch(e){if(n>60){clearInterval(iv);fr.remove();}}},500);}
+/* ===== Shop by monthly payment: filters on the ACTUAL payment each card shows (pay tag 11354) =====
+   1) Motive price filter = the most a payment could buy (best rate, longest term) so the list starts small
+   2) every card whose shown $/mo is over the budget (or shows no payment) is hidden */
+var TIERS=['Excellent','Very Good','Good','Fair','Rebuilding'],APRB=[5.99,6.99,10.24,11.74,18];
+function payP(){var d={t:0,m:'%',v:20};try{var s=JSON.parse(localStorage.getItem('ptrPay')||'null');if(s&&s.t>=0&&s.t<5)d=s;}catch(e){}return d;}
+function capFor(m){var P=payP(),apr=APRB[P.t],n=P.t===4?72:84,r=apr/1200,pv=m*(1-Math.pow(1+r,-n))/r,mx=P.m==='%'?pv/(1-P.v/100):pv+P.v;return Math.ceil(mx/500)*500;}
+function pmS(){try{return JSON.parse(sessionStorage.getItem('ptrPayMax')||'null');}catch(e){return null;}}
+function capNow(){var A=filt().appliedFilters||{};return A.price&&A.price.value?+A.price.value[1]:0;}
+function pmOn(){var s=pmS();if(!s)return null;if(!/^\/(inventory|cars\/[^/]+)$/.test(location.pathname))return null;if(capNow()!==s.cap){if(Date.now()-(s.t||0)>8000){try{sessionStorage.removeItem('ptrPayMax');}catch(e){}}return null;}return s;}
+/* phones: payment search lives in the trust bar (#ptr-mbar, tag 10982) as a "$ Payment" button that opens a sheet */
+function isMob(){return false;} /* 12/13: Brian prefers the in-page bar on phones too */
+function applyPay(m){var mx=capFor(m);var F=filt(),A=F.appliedFilters||{};A.price={value:[0,mx]};F.appliedFilters=A;try{sessionStorage.setItem('ptrPayMax',JSON.stringify({m:m,cap:mx,t:Date.now()}));if(window.gtag)gtag('event','ptr_shop_by_payment',{mo:m,max:mx});}catch(e){}go(url(qs('search'),F));}
+function clearPay(){pmClear();}
+function mpay(){var mb=document.getElementById('ptr-mbar');if(true){var ox=document.getElementById('ptrMP');if(ox)ox.remove();if(mb)mb.classList.remove('ptr-has-mp');return;}var on=/^\/(inventory|cars\/[^/]+)$/.test(location.pathname);var x=document.getElementById('ptrMP');
+  if(!mb||!on){if(x)x.remove();if(mb)mb.classList.remove('ptr-has-mp');return;}if(!mb.classList.contains('ptr-has-mp'))mb.classList.add('ptr-has-mp');
+  if(!x||x.parentNode!==mb){if(x)x.remove();x=document.createElement('button');x.type='button';x.id='ptrMP';x.setAttribute('aria-label','Shop by monthly payment');x.onclick=sheet;mb.appendChild(x);}
+  var s=pmOn();var h=s?'<b>\u2264$'+s.m.toLocaleString('en-US')+'/mo</b>':'<span class="i">$</span>Payment';if(x.__h!==h){x.__h=h;x.innerHTML=h;}}
+function sheet(){var s=pmOn(),P=payP();var o=document.createElement('div');o.id='ptrPS';
+  o.innerHTML='<div class="md" role="dialog" aria-label="Shop by monthly payment"><button type="button" class="x" aria-label="Close">\u00d7</button><b class="h">Shop by monthly payment</b><div class="r"><span>$</span><input inputmode="numeric" class="pm" placeholder="450" value="'+(s?s.m:'')+'" aria-label="Monthly payment"><span>/mo</span></div><button type="button" class="go">Show Vehicles</button>'+(s?'<button type="button" class="cl">Clear payment filter</button>':'')+'<div class="n">Uses your '+TIERS[P.t]+' credit and '+(P.m==='%'?P.v+'%':'$'+(+P.v).toLocaleString('en-US'))+' down. Change it with \u201cChange My Payment\u201d on any vehicle.</div></div>';
+  document.body.appendChild(o);var close=function(){o.remove();};o.onclick=function(e){if(e.target===o)close();};o.querySelector('.x').onclick=close;
+  var inp=o.querySelector('.pm');setTimeout(function(){try{inp.focus();}catch(e){}},50);
+  o.querySelector('.go').onclick=function(){var m=+inp.value.replace(/\D/g,'');if(!m)return;close();applyPay(m);};inp.onkeydown=function(e){if(e.key==='Enter')o.querySelector('.go').click();};
+  var cl=o.querySelector('.cl');if(cl)cl.onclick=function(){close();clearPay();};}
+window.ptrShopPay=sheet;window.ptrPayOn=function(){return pmOn();};
+window.ptrShopPay=sheet;window.ptrPayOn=function(){return pmOn();};
+function isCash(){try{var v=sessionStorage.getItem('ptrGateV'),d=JSON.parse((v?sessionStorage.getItem('ptrBMDv'):localStorage.getItem('ptrBMD'))||'{}')||{};return !!d.cash;}catch(e){return false;}}
+window.ptrIsCash=isCash;
+/* 12/14/2026: "I'm Paying Cash" (Build My Deal) turns off shop by payment and clears a payment search */
+function cashBar(){var c=document.getElementById('ptrCash'),de=document.documentElement,okp=/^\/(inventory|cars\/[^/]+)$/.test(location.pathname);if(!okp||!isCash()){if(c)c.remove();de.classList.remove('ptr-cash-on');return false;}
+  var s=pmS();if(s){try{sessionStorage.removeItem('ptrPayMax');}catch(e){}if(capNow()===s.cap){clearPay();return true;}}
+  var ob=document.getElementById('ptrPB');if(ob)ob.remove();var oa=document.getElementById('ptrPBa');if(oa)oa.remove();de.classList.remove('ptr-pb-on');de.classList.remove('ptr-pb-dk');
+  var main=document.querySelector('main');if(!main)return true;var sx3=window.matchMedia('(min-width: 1024px)').matches?main.querySelector('.ptr5.ptrB'):null;if(c&&c.isConnected){var okc=sx3?(LAY==='d'&&!!document.querySelector('[class*="Collection-module"][class*="searchAndSortAndCallo"]')?c.nextElementSibling===sx3:c.parentNode===sx3):(!c.classList.contains('afS')&&!c.classList.contains('afD'));if(okc)return true;c.remove();c=null;}var host=main.querySelector('[class*="QuickTags-module"]');if(host&&!host.offsetHeight)host=null;var lst=host?null:main.querySelector('#inventory-results');if(!host&&!lst)return true;
+  c=document.createElement('div');c.id='ptrCash';c.innerHTML='<span>Paying Cash</span><button type="button">Switch To Finance</button>';
+  c.querySelector('button').onclick=function(){if(window.ptrSetCash)window.ptrSetCash(false);else{try{var v=sessionStorage.getItem('ptrGateV'),S=v?sessionStorage:localStorage,k=v?'ptrBMDv':'ptrBMD',d=JSON.parse(S.getItem(k)||'{}')||{};delete d.cash;S.setItem(k,JSON.stringify(d));}catch(e){}}c.remove();de.classList.remove('ptr-cash-on');try{if(window.gtag)gtag('event','ptr_deal_set',{step:'pay_method',method:'finance',src:'srp_cash_bar'});}catch(e){}tick();};
+  var sx2=window.matchMedia('(min-width: 1024px)').matches?main.querySelector('.ptr5.ptrB'):null;de.classList.toggle('ptr-pb-strip',!!sx2);if(sx2&&LAY==='d'&&!!document.querySelector('[class*="Collection-module"][class*="searchAndSortAndCallo"]')){c.classList.add('afD');sx2.parentNode.insertBefore(c,sx2);}else if(sx2){c.classList.add('afS');sx2.appendChild(c);}else if(host)host.parentNode.insertBefore(c,host.nextSibling);else lst.insertBefore(c,lst.firstChild);de.classList.add('ptr-cash-on');return true;}
+/* 12/14/2026: desktop SRP layout D (search + payment left, trust cards right) on Collection pages */
+var LAY='d';
+function lay(){var de=document.documentElement,dk=window.matchMedia('(min-width: 1024px)').matches,on=!!(dk&&LAY&&!!document.querySelector('[class*="Collection-module"][class*="searchAndSortAndCallo"]')&&document.querySelector('.ptr5.ptrB>#ptrPB,.ptr5.ptrB>#ptrCash,#ptrPB.afD,#ptrCash.afD'));de.classList.toggle('ptr-lay-d',on);}
+function bar(){if(cashBar())return;var okp=/^\/(inventory|cars\/[^/]+)$/.test(location.pathname);document.documentElement.classList.toggle('ptr-pb-on',okp&&!!document.getElementById('ptrPB'));if(!okp){var ob0=document.getElementById('ptrPB');if(ob0)ob0.remove();var oa0=document.getElementById('ptrPBa');if(oa0)oa0.remove();document.documentElement.classList.remove('ptr-pb-dk');return;}if(!okp||qs('search')&&document.getElementById('ptrNR'))return;if(isMob()){var ob=document.getElementById('ptrPB');if(ob)ob.remove();return;}var b=document.getElementById('ptrPB');var main=document.querySelector('main');if(!main)return;
+  var host=main.querySelector('[class*="QuickTags-module"]');if(host&&!host.offsetHeight)host=null;var lst=host?null:main.querySelector('#inventory-results');if(!host&&!lst)return;var dk=window.matchMedia('(min-width: 1024px)').matches,sx=dk?main.querySelector('.ptr5.ptrB'):null,LD=!!sx&&LAY==='d'&&!!document.querySelector('[class*="Collection-module"][class*="searchAndSortAndCallo"]');if(b&&b.isConnected&&((sx&&(LD?b.nextElementSibling!==sx:b.parentNode!==sx))||(!sx&&b.classList.contains('afS')))){b.remove();var oa1=document.getElementById('ptrPBa');if(oa1)oa1.remove();b=null;}
+  if(b&&b.isConnected&&(b.offsetHeight||bar.n>4)){paint(b);return;}if(b){bar.n=(bar.n||0)+1;b.remove();var oa=document.getElementById('ptrPBa');if(oa)oa.remove();}
+  b=document.createElement('div');b.id='ptrPB';b.innerHTML='<span class="t">Shop By Payment</span><i class="br"></i><span class="d">$</span><input inputmode="numeric" class="pm" placeholder="450" aria-label="Monthly payment"><span class="d">/mo</span><button type="button" class="go">Show Vehicles</button><button type="button" class="ptrP-ed pp">Personalize \u25b8</button><button type="button" class="csh"><span class="l">I\u2019m Paying Cash</span><span class="s">Pay Cash</span></button><button type="button" class="clr" aria-label="Clear payment filter">\u2715</button>';
+  var a=document.createElement('div');a.id='ptrPBa';
+  document.documentElement.classList.toggle('ptr-pb-strip',!!sx);if(LD){b.classList.add('afD');sx.parentNode.insertBefore(a,sx);sx.parentNode.insertBefore(b,sx);}else if(sx){b.classList.add('afS');sx.appendChild(a);sx.appendChild(b);}else if(host){host.parentNode.insertBefore(b,host.nextSibling);host.parentNode.insertBefore(a,b);}else{lst.insertBefore(b,lst.firstChild);lst.insertBefore(a,b);}
+  var run=function(){var m=+b.querySelector('.pm').value.replace(/\D/g,'');if(!m)return;var mx=capFor(m);
+    var F=filt(),A=F.appliedFilters||{};A.price={value:[0,mx]};F.appliedFilters=A;try{sessionStorage.setItem('ptrPayMax',JSON.stringify({m:m,cap:mx,t:Date.now()}));if(window.gtag)gtag('event','ptr_shop_by_payment',{mo:m,max:mx});}catch(e){}try{b.querySelector('.pm').blur();}catch(e){}go(url(qs('search'),F));};
+  b.querySelector('.go').onclick=run;b.querySelector('.pm').onkeydown=function(e){if(e.key==='Enter')run();};
+  b.querySelector('.csh').onclick=function(){if(window.ptrSetCash)window.ptrSetCash(true);try{if(window.gtag)gtag('event','ptr_deal_set',{step:'pay_method',method:'cash',src:'srp_payment_bar'});}catch(e){}tick();};
+  b.querySelector('.clr').onclick=function(){b.querySelector('.pm').value='';pmClear();};
+  document.documentElement.classList.add('ptr-pb-on');paint(b);dock();}
+/* phones: once the bar scrolls out of view it docks to the bottom of the screen (the spot the lead bar used) */
+var dq=0;function dock(){dq=0;var b=document.getElementById('ptrPB'),a=document.getElementById('ptrPBa');if(!b||!a)return;
+  var mob=window.matchMedia('(max-width: 1023px)').matches,past=mob;
+  if(past&&!b.classList.contains('dock')){b.classList.add('dock');document.documentElement.classList.add('ptr-pb-dk');}
+  else if(!past&&b.classList.contains('dock')){b.classList.remove('dock');document.documentElement.classList.remove('ptr-pb-dk');}}
+window.addEventListener('scroll',function(){if(!dq){dq=1;requestAnimationFrame(dock);}},{passive:true});
+function paint(b){var s=pmOn(),pm=b.querySelector('.pm'),ch=b.querySelector('.csh');if(ch){var cd=window.ptrSetCash?'':'none';if(ch.style.display!==cd)ch.style.display=cd;}if(s&&!pm.value&&document.activeElement!==pm)pm.value=s.m;b.classList.toggle('act',!!s);}
+/* 12/14/2026: payment search recovery - closest matches, empty-state box, clean clear, re-cap when credit/down changes */
+function pmUnhide(){[].forEach.call(document.querySelectorAll('[data-ptrpm]'),function(w){w.removeAttribute('data-ptrpm');w.style.display='';});[].forEach.call(document.querySelectorAll('.ptrPMo'),function(x){x.remove();});var n=document.getElementById('ptrPMN');if(n)n.remove();document.documentElement.classList.remove('ptrPMon');}
+function pmClear(){try{sessionStorage.removeItem('ptrPayMax');}catch(z){}pmUnhide();var F=filt(),A=F.appliedFilters||{};delete A.price;F.appliedFilters=A;go(url(qs('search'),F));
+  setTimeout(function(){try{tick();}catch(e){}},400);setTimeout(function(){try{tick();}catch(e){}if(!document.querySelector('[aria-label="Vehicle Card"]')&&!(filt().appliedFilters||{}).price)location.reload();},3000);}
+function pmNear(s){var mx=capFor(Math.round(s.m*1.12));var F=filt(),A=F.appliedFilters||{};A.price={value:[0,mx]};F.appliedFilters=A;try{sessionStorage.setItem('ptrPayMax',JSON.stringify({m:s.m,cap:mx,t:Date.now(),near:1}));if(window.gtag)gtag('event','ptr_shop_by_payment_near',{mo:s.m});}catch(e){}go(url(qs('search'),F));}
+window.addEventListener('ptrpay',function(){var s=pmS();if(!s||!pmOn())return;var mx=capFor(Math.round(s.near?s.m*1.12:s.m));if(mx===s.cap)return;var F=filt(),A=F.appliedFilters||{};A.price={value:[0,mx]};F.appliedFilters=A;try{s.cap=mx;s.t=Date.now();sessionStorage.setItem('ptrPayMax',JSON.stringify(s));}catch(e){}go(url(qs('search'),F));});
+var pmE=0;
+function cardPay(){var s=pmOn();document.documentElement.classList.toggle('ptrPMon',!!s);var cards=document.querySelectorAll('[aria-label="Vehicle Card"]');
+  if(!s){if(document.querySelector('[data-ptrpm],.ptrPMo,#ptrPMN'))pmUnhide();pmE=0;return;}
+  var lim=s.near?s.m*1.1:s.m,low=0,shown=0,pend=0;
+  [].forEach.call(cards,function(c){var w=c.closest('[class*="VehicleCard-module"][class*="__ctn"]')||c;
+    var box=c.querySelector('[class*="PricingDisplay-module"][class*="__pricingDisplay"]');if(!box||!box.__ptr){pend++;return;} /* wait for the pay tag */
+    var lab=box.__ptr.l,v=lab&&lab.isConnected?+((lab.textContent.match(/\$([\d,]+)\/mo/)||[])[1]||'').replace(/,/g,''):0;
+    if(v&&(!low||v<low))low=v;
+    var hide=!v||v>lim,st=hide?'out':'in';if(w.getAttribute('data-ptrpm')!==st){w.setAttribute('data-ptrpm',st);w.style.display=hide?'none':'';}
+    if(!hide)shown++;
+    var ob=box.querySelector(':scope > .ptrPMo'),over=!hide&&v>s.m?Math.ceil(v-s.m):0;
+    if(over){var t='Over your budget by $'+over.toLocaleString('en-US')+'/mo';if(!ob){ob=document.createElement('li');ob.className='ptrPMo';box.insertBefore(ob,box.firstChild);}if(ob.textContent!==t)ob.textContent=t;}else if(ob)ob.remove();});
+  pmBox(s,shown,low,pend,cards.length);}
+function pmBox(s,shown,low,pend,n){var b=document.getElementById('ptrPMN');
+  var need=(shown===0&&!pend)||s.near;if(shown===0&&!pend){if(!pmE)pmE=Date.now();if(Date.now()-pmE<1200&&!b){setTimeout(function(){try{cardPay();}catch(e){}},1300);return;}}else pmE=0;
+  if(!need){if(b)b.remove();return;}
+  var M='$'+s.m.toLocaleString('en-US')+'/mo';
+  var h=s.near?(shown?'<b>Showing the closest matches over '+M+'.</b><span>Vehicles over your budget are marked.</span>':'<b>Nothing within about 10% of '+M+' with your current settings.</b>')
+    :'<b>No vehicles here match '+M+' with your current settings.</b>'+(low?'<span>The lowest shown is $'+low.toLocaleString('en-US')+'/mo.</span>':'');
+  h+='<div class="r"><button type="button" class="ch">Change My Payment</button>'+(s.near?'':'<button type="button" class="nr">Show Closest Matches</button>')+'<button type="button" class="cl">Clear Payment Limit</button></div>';
+  if(!b){b=document.createElement('div');b.id='ptrPMN';b.setAttribute('role','status');}
+  if(b.__h!==h){b.innerHTML=h;b.__h=h;
+    b.querySelector('.ch').onclick=function(){var p=document.querySelector('#ptrPB .pp')||document.querySelector('.ptrP-btn');if(p)p.click();};
+    var nr=b.querySelector('.nr');if(nr)nr.onclick=function(){pmNear(s);};
+    b.querySelector('.cl').onclick=function(){pmClear();};}
+  var st=document.querySelector('main .ptr5.ptrB'),host=st?st.parentNode:document.querySelector('#inventory-results');if(!host)return;
+  var ref=st||host.querySelector(':scope > section');if(b.parentNode!==host||b.nextSibling!==ref)host.insertBefore(b,ref||null);if(shown===0&&b.__sv!==h){b.__sv=h;var q=b.getBoundingClientRect();if(q.top<70||q.bottom>innerHeight-90)b.scrollIntoView({block:'center',behavior:'smooth'});}}
+var css='#ptrNR{margin:12px 12px 16px;padding:14px;border:2px solid #d84022;border-radius:12px;background:#fff;font-family:inherit}#ptrNR .h{font-weight:800;font-size:17px;margin-bottom:8px}#ptrNR .sf{display:flex;gap:6px;margin-bottom:10px}#ptrNR .si{flex:1;padding:10px;border:1.5px solid #bbb;border-radius:8px;font-size:16px}#ptrNR .sf button,#ptrNR .ab{padding:10px 14px;border:0;border-radius:8px;background:#d84022;color:#fff;font-weight:800;font-size:15px;cursor:pointer}#ptrNR .cs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}#ptrNR .c{padding:8px 12px;border:1.5px solid #d84022;border-radius:18px;color:#d84022;font-weight:700;text-decoration:none;font-size:14px}#ptrNR .al{border-top:1px solid #eee;padding-top:10px}#ptrNR .al .t{font-size:14px;color:#555;margin:4px 0 8px}#ptrNR .al .r{display:flex;gap:6px;margin:6px 0}#ptrNR .al input{flex:1;min-width:0;padding:10px;border:1.5px solid #bbb;border-radius:8px;font-size:16px}#ptrNR .er{color:#c00;font-size:13px}#ptrNR .tc{font-size:11px;color:#777;margin-top:8px;line-height:1.35}#ptrNR .ab{width:100%}'+
+'#ptrPB{display:flex;flex-wrap:nowrap;align-items:center;gap:5px;margin:4px 8px 8px;padding:6px 8px;border:1.5px solid #d84022;border-radius:10px;background:#fff8f6;font-family:inherit;box-sizing:border-box}#ptrPB .d{font-weight:800;font-size:14px}#ptrPB .pm{width:72px;min-width:0;height:34px;padding:4px 6px;border:1.5px solid #bbb;border-radius:7px;font-size:16px;box-sizing:border-box}#ptrPB button{height:34px;padding:0 10px;border:0;border-radius:7px;background:#d84022;color:#fff;font-weight:800;font-size:13px;white-space:nowrap;cursor:pointer}#ptrPB .pp{background:#fff!important;color:#d84022!important;border:1.5px solid #d84022!important;padding:0 8px}#ptrPB .clr{display:none;background:#fff;color:#555;border:1.5px solid #bbb;padding:0 8px}#ptrPB.act .clr{display:inline-block}#ptrPBa{height:0}#ptrPB.dock{position:fixed;left:0;right:0;bottom:0;margin:0;border-radius:0;border-width:1.5px 0 0;z-index:60;justify-content:center;padding:12px 10px calc(12px + env(safe-area-inset-bottom,0px));gap:6px;box-shadow:0 -3px 10px rgba(0,0,0,.15)}html.ptr-pb-on #ptr-lb{display:none!important}#ptrPB.dock button,#ptrPB.dock .pm{height:44px}#ptrPB.dock .d{font-size:15px}html.ptr-pb-on.ptr-pb-dk body{padding-bottom:80px!important}html.ptrPMon #ptr-rc{display:none}body:has(#ptrNR) #ptr-nr{display:none!important}#ptr-mbar.ptr-has-mp{padding:0 4px!important}#ptr-mbar.ptr-has-mp>*{font-size:12px!important;padding:0 4px!important;gap:4px!important;white-space:normal!important;line-height:1.05!important;text-align:left}#ptr-mbar.ptr-has-mp>*:nth-child(2){white-space:nowrap!important;flex:0 0 auto!important}#ptrMP{flex:0 0 auto!important;white-space:nowrap!important}#ptrMP .i{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:50%;background:#2e7d32;color:#fff;font-size:11px;font-weight:800}#ptrPS{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:2147483000;display:flex;align-items:flex-end;justify-content:center}#ptrPS .md{position:relative;background:#fff;width:100%;max-width:480px;border-radius:14px 14px 0 0;padding:18px 16px 24px;box-sizing:border-box;font-family:inherit;color:#111}#ptrPS .x{position:absolute;top:4px;right:8px;border:0;background:none;font-size:28px;line-height:1;padding:6px;cursor:pointer;color:#333}#ptrPS .h{display:block;font-size:18px;margin-bottom:12px}#ptrPS .r{display:flex;align-items:center;gap:6px;font-size:20px;font-weight:700;margin-bottom:12px}#ptrPS .pm{flex:1;min-width:0;padding:10px;border:1.5px solid #bbb;border-radius:8px;font-size:18px}#ptrPS .go{width:100%;padding:13px;border:0;border-radius:8px;background:#d84022;color:#fff;font-weight:800;font-size:16px;cursor:pointer}#ptrPS .cl{width:100%;margin-top:8px;padding:11px;border:1.5px solid #d84022;border-radius:8px;background:#fff;color:#d84022;font-weight:700;font-size:15px;cursor:pointer}#ptrPS .n{font-size:12px;color:#666;margin-top:10px;line-height:1.35}';
+css+='#ptrPB .t,#ptrPB .br{display:none}@media(min-width:1024px){[class*="Collection-module"]>.ptr5.ptrB{grid-template-columns:repeat(3,minmax(0,1fr))!important;width:100%!important;max-width:none!important;margin-left:0!important;margin-right:0!important;box-sizing:border-box}.ptr5.ptrB>:not(.afS){min-height:82px;box-sizing:border-box}#ptrPB.afS,#ptrCash.afS{grid-column:1/-1;order:9;margin:0}.ptr5.ptrB>#ptrPBa{display:none}}';
+css+='@media(min-width:1024px){html.ptr-lay-d #inventory-results{display:grid!important;grid-template-columns:32px minmax(0,1.7fr) minmax(0,1fr) 32px!important;column-gap:0!important;align-items:stretch!important}html.ptr-lay-d #inventory-results>*{grid-column:1/-1;min-width:0;box-sizing:border-box}html.ptr-lay-d #inventory-results>[class*="__header"]{display:contents!important}html.ptr-lay-d #inventory-results>[class*="__header"]>*{grid-column:2/4;grid-row:1;margin:32px 0 0!important;min-width:0}html.ptr-lay-d #inventory-results>[class*="__header"]>[class*="searchAndSortAndCallo"]{grid-column:2;grid-row:2;margin:16px 0 0!important;height:56px;align-self:start}html.ptr-lay-d [class*="searchAndSortContainer"]{flex:1 1 auto;width:100%;height:56px;align-items:center;gap:10px}html.ptr-lay-d [class*="SrpInventorySearch"][class*="__inputCtn"]{flex:1 1 auto;max-width:none!important;width:auto!important}html.ptr-lay-d [class*="desktopSort"] button{height:52px!important;padding:0 18px!important;border:1.5px solid #cfd5df!important;border-radius:12px!important;background:#fff!important;font-weight:700!important}html.ptr-lay-d #inventory-results>#ptrPB,html.ptr-lay-d #inventory-results>#ptrCash{grid-column:2;grid-row:3;margin:10px 0 0!important;height:56px;box-sizing:border-box;padding:0 14px;gap:8px;border-width:2px;border-radius:12px;justify-content:flex-start;align-self:start}html.ptr-lay-d #ptrPB .t{display:block;font-weight:800;font-size:15px;color:#111;margin-right:6px;white-space:nowrap}html.ptr-lay-d #ptrPB .pm{width:90px;height:38px}html.ptr-lay-d #ptrPB button{height:38px}html.ptr-lay-d #inventory-results>.ptr5.ptrB{grid-column:3;grid-row:2/4;margin:16px 0 0 14px!important;width:auto!important;max-width:none!important;display:flex!important;flex-direction:column!important;gap:6px!important;align-self:stretch}html.ptr-lay-d .ptr5.ptrB>*{flex:1 1 0!important;min-height:0!important;height:auto!important;padding:0 12px!important;box-shadow:none!important;border-width:1.5px!important;font-size:13.5px;justify-content:flex-start!important;gap:8px!important;width:auto!important}html.ptr-lay-d .ptr5.ptrB .ptrB-c small,html.ptr-lay-d .ptr5.ptrB .ptrB-c .i{display:none}html.ptr-lay-d .ptr5.ptrB .ptrB-c svg{width:18px;height:18px}html.ptr-lay-d .ptr5.ptrB .ptr5.bn .ptr5-t{font-size:13.5px!important}html.ptr-lay-d .ptr5.ptrB .ptr5.bn .ptr5-s svg{width:14px!important;height:14px!important}html.ptr-lay-d .ptr5.ptrB .ptr5.bn .ptr5-g{width:17px!important;height:17px!important}html.ptr-lay-d #inventory-results>#ptr-rc{grid-column:2/4;grid-row:4;margin:14px 0 0!important}html.ptr-lay-d #inventory-results>#ptrPBa{display:none}html.ptr-lay-d #inventory-results>section{grid-row:5}}';
+css+='#ptrPB .csh{background:#fff!important;color:#0A3161!important;border:1.5px solid #0A3161!important;padding:0 10px}#ptrPB .csh .s{display:none}html.ptr-lay-d #ptrPB .csh{margin-left:auto}@media(max-width:1023px){#ptrPB .csh .l{display:none}#ptrPB .csh .s{display:inline}#ptrPB.dock button{padding:0 7px!important;font-size:12.5px}#ptrPB.dock .pm{width:58px}}';
+css+='html.ptr-lay-d #ptrPB .pm{flex:0 0 76px;min-width:64px}@media(min-width:1024px) and (max-width:1439px){html.ptr-lay-d #ptrPB .t{display:none!important}html.ptr-lay-d #ptrPB button{padding:0 9px;font-size:13px}}';
+css+='#ptrPMN{margin:6px 0 12px;padding:14px 16px;border:2px solid #d84022;border-radius:12px;background:#fff8f6;font-family:inherit;text-align:center;box-sizing:border-box}#ptrPMN b{display:block;font-size:16px;color:#111}#ptrPMN span{display:block;font-size:14px;color:#444;margin-top:3px}#ptrPMN .r{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:10px}#ptrPMN button{min-height:44px;padding:0 14px;border-radius:8px;border:1.5px solid #d84022;background:#fff;color:#d84022;font:inherit;font-size:14px;font-weight:800;cursor:pointer}#ptrPMN button.nr{background:#d84022;color:#fff}.ptrPMo{list-style:none;margin:0 0 6px;padding:5px 8px;border-radius:6px;background:#fff3cd;color:#7a4b00;font-size:12.5px;font-weight:800;text-align:center}html.ptr-lay-d #inventory-results>#ptrPMN{grid-column:2/4;grid-row:4;margin:14px 0 0}@media(max-width:1023px){#ptrPMN{margin:8px 10px 12px}}';
+css+='#ptrCash{display:flex;align-items:center;justify-content:center;gap:10px;margin:4px 8px 8px;padding:8px 10px;border:1.5px solid #d84022;border-radius:10px;background:#fff8f6;font-family:inherit;font-weight:800;font-size:14px;box-sizing:border-box}#ptrCash button{height:34px;padding:0 12px;border:1.5px solid #d84022;border-radius:7px;background:#fff;color:#d84022;font-weight:800;font-size:13px;cursor:pointer;font-family:inherit}@media(max-width:1023px){#ptrCash{position:fixed;left:0;right:0;bottom:0;margin:0;border-radius:0;border-width:1.5px 0 0;z-index:60;padding:12px 10px calc(12px + env(safe-area-inset-bottom,0px));box-shadow:0 -3px 10px rgba(0,0,0,.15)}#ptrCash button{height:44px}html.ptr-cash-on body{padding-bottom:80px!important}html.ptr-cash-on #ptr-lb{display:none!important}}';
+css+='@media(max-width:1023px){#ptrPB.dock{flex-wrap:wrap;row-gap:6px;padding-top:8px;padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}#ptrPB.dock .d,#ptrPB.dock .pm,#ptrPB.dock .go{order:1}#ptrPB.dock .pm{flex:1 1 60px;width:auto;min-width:0}#ptrPB.dock .go{flex:0 0 auto;padding:0 18px!important;font-size:14px}#ptrPB.dock .br{display:block!important;order:2;flex:0 0 100%;height:0}#ptrPB.dock .pp,#ptrPB.dock .csh{order:3;flex:1 1 0;height:40px;font-size:13.5px}#ptrPB.dock .clr{order:3;height:40px}#ptrPB.dock .csh .l{display:inline}#ptrPB.dock .csh .s{display:none}html.ptr-pb-on.ptr-pb-dk body{padding-bottom:124px!important}html.ptr-pb-on.ptr-pb-dk button[class*="__floatingChatButton"]{bottom:calc(120px + env(safe-area-inset-bottom,0px))!important}html.ptr-cash-on button[class*="__floatingChatButton"]{bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}}';
+var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+function tick(){if(document.hidden)return;try{words();}catch(e){}try{noRes();}catch(e){}try{bar();}catch(e){}try{mpay();}catch(e){}try{cardPay();}catch(e){}try{lay();}catch(e){}}
+/* runs through the shared PTR scheduler (tag 10925: only when the page changes) instead of polling */
+if(window.ptrReg)window.ptrReg(tick);else{(window.__ptrQ=window.__ptrQ||[]).push(tick);setTimeout(function(){if(!window.ptrReg)setInterval(tick,1500);},4000);}
+setInterval(function(){if(pmS())tick();},1500);tick();
+/* catch ?search= the moment it appears (before other tags rewrite the URL); just a string compare */
+var lh='';setInterval(function(){if(location.href!==lh){lh=location.href;try{words();}catch(e){}}},250);})();
+
+}catch(e){try{console.warn('PTR module 11360',e)}catch(_){}}
+/* [11106] */
+try{
+(function(){if(window.__ptrDelPop)return;window.__ptrDelPop=1;var css='.ptrD-ov{position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:14px}'+'.ptrD-md{position:relative;background:#fff;border-radius:14px;width:100%;max-width:460px;max-height:88vh;overflow:auto;padding:22px 20px 18px;box-sizing:border-box;font-family:inherit;color:#222;box-shadow:0 10px 40px rgba(0,0,0,.35)}'+'.ptrD-x{position:absolute;top:8px;right:10px;width:36px;height:36px;border-radius:50%;border:0;background:#f1f1f1;font-size:24px;line-height:36px;cursor:pointer;color:#333}'+'.ptrD-md h3{margin:0 34px 4px 0;font-size:21px;line-height:1.2}.ptrD-md .s{margin:0 0 12px;color:#555;font-size:14.5px}'+'.ptrD-md ul{margin:0 0 16px;padding:0;list-style:none}.ptrD-md li{position:relative;padding:6px 0 6px 26px;font-size:15px;line-height:1.35}.ptrD-md li:before{content:"✓";position:absolute;left:2px;top:6px;color:#D84022;font-weight:800}'+'.ptrD-md a.b{display:block;text-align:center;text-decoration:none;font-weight:700;border-radius:8px;padding:13px 12px;margin-top:8px;font-size:15.5px}'+'.ptrD-md a.b1{background:#D84022;color:#fff}.ptrD-md a.b2{background:#fff;color:#D84022;border:2px solid #D84022}';var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);function open(){var o=document.createElement('div');o.className='ptrD-ov';o.innerHTML='<div class="ptrD-md" role="dialog" aria-modal="true" aria-label="Patriot Delivers"><button class="ptrD-x" aria-label="Close">×</button>'+'<h3>Patriot Delivers: Nationwide Delivery</h3><p class="s">Buy online and we bring it to your driveway.</p><ul>'+'<li>Delivered anywhere in the lower 48 by our own insured drivers</li>'+'<li>One vehicle at a time, on our trailer</li>'+'<li>Most deliveries arrive in 2 to 5 days</li>'+'<li>Delivery included within 100 miles on new vehicles and used vehicles under 75,000 miles</li>'+'<li>A real person handles your deal from start to finish</li></ul>'+'<a class="b b1" href="/shipping-estimate">Estimate Shipping to Your Home</a>'+'<a class="b b2" href="/ship-your-vehicle-to-your-door">How Patriot Delivers Works</a></div>';function close(){o.remove();document.removeEventListener('keydown',k);}function k(e){if(e.key==='Escape')close();}o.addEventListener('click',function(e){if(e.target===o||e.target.className==='ptrD-x')close();});document.addEventListener('keydown',k);document.body.appendChild(o);}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="/ship-your-vehicle-to-your-door"]');if(!a)return;if(a.closest('.ptrD-md'))return;var t=(a.textContent||'');if(!/Deliver/i.test(t))return;if(!(a.closest('#ptr-mbar')||a.closest('.ptrB')||a.closest('.ptr5')||a.closest('[class*="VDPHeader"]')||/Nationwide/i.test(t)))return;e.preventDefault();e.stopPropagation();open();},true);})();
+}catch(e){try{console.warn('PTR module 11106',e)}catch(_){}}
+/* [11109] */
+try{
+(function(){if(window.__ptrQuote)return;window.__ptrQuote=1;var VEH='',VD={},CITY='',ST='';function parseVD(h,n){var seg=(h||'').split('?')[0].split('/').pop()||'';var p=seg.split('-');var vin=(seg.match(/([A-HJ-NPR-Z0-9]{17})$/i)||[])[1]||'';if(vin)p.pop();var d={vin:vin,year:'',make:'',model:'',trim:''};if(/^\d{4}$/.test(p[1]||'')){d.year=p[1];d.make=(p[2]||'').replace(/_/g,' ');d.model=(p[3]||'').replace(/_/g,' ');d.trim=p.slice(4).join(' ').replace(/_/g,' ');}if(n&&d.year){var nn=String(n).replace(/[\u00ae\u2122]/g,'').replace(/\s+/g,' ').trim();var pre=(d.year+' '+d.make+' ').toLowerCase();if(nn.toLowerCase().indexOf(pre)===0){var rest=nn.slice(pre.length);var m=d.model;if(rest.toLowerCase().indexOf((m+'-').toLowerCase())===0){m=rest.split(' ')[0];}if(rest.toLowerCase().indexOf(m.toLowerCase())===0){d.model=rest.slice(0,m.length);d.trim=rest.slice(m.length).trim();}}}return d;}function vdpLabel(){var t=(document.title||'').split(' at ')[0].replace(/[\u00ae\u2122]/g,'').trim();var m=(document.body.innerText||'').match(/Stock #:?\s*([A-Z0-9-]+)/i);var seg=location.pathname.split('/').pop()||'';var vin=(seg.match(/([A-HJ-NPR-Z0-9]{17})$/i)||[])[1]||'';return t+(m?' | Stock '+m[1]:'')+(vin?' | VIN '+vin:'');}function cardLabel(card){var ln=card.querySelector('a[href*="/inventory/"]');var hd=card.querySelector('h2,h3,h4');var nm=(hd&&hd.innerText)||(ln&&(ln.getAttribute('aria-label')||ln.innerText))||'Vehicle';nm=nm.replace(/\s+/g,' ').replace(/[\u00ae\u2122]/g,'').trim().slice(0,90);var m=(card.innerText||'').match(/Stock #:?\s*([A-Z0-9-]+)/i);var vin=ln?((ln.getAttribute('href').match(/([A-HJ-NPR-Z0-9]{17})/i)||[])[1]||''):'';return nm+(m?' | Stock '+m[1]:'')+(vin?' | VIN '+vin:'');}var R={a:4,b:3.5,c:3},LBL={a:'2 to 3 days',b:'3 to 5 days',c:'Over 5 days is OK'};var LAT=34.8991,LON=-95.7525,OLAT=35.4676,OLON=-97.5164;var css='.ptrQ-ov{position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:12px}'+'.ptrQ-md{position:relative;background:#fff;border-radius:14px;width:100%;max-width:480px;max-height:92vh;overflow:auto;padding:22px 18px 18px;box-sizing:border-box;font-family:inherit;color:#222;box-shadow:0 10px 40px rgba(0,0,0,.35)}'+'.ptrQ-x{position:absolute;top:8px;right:10px;width:36px;height:36px;border-radius:50%;border:0;background:#f1f1f1;font-size:24px;line-height:36px;cursor:pointer;color:#333}'+'.ptrQ-md h3{margin:0 34px 6px 0;font-size:21px;line-height:1.2}.ptrQ-md .s{margin:0 0 14px;color:#555;font-size:14px}'+'.ptrQ-md label{display:block;font-weight:700;font-size:14px;margin:10px 0 6px}'+'.ptrQ-zip{width:100%;box-sizing:border-box;font-size:18px;padding:12px;border:2px solid #ccc;border-radius:8px}'+'.ptrQ-sp{display:flex;flex-direction:column;gap:8px}.ptrQ-sp button{padding:12px;border:2px solid #D84022;background:#fff;color:#D84022;border-radius:8px;font-weight:700;font-size:15px;cursor:pointer}'+'.ptrQ-sp button.on{background:#D84022;color:#fff}'+'.ptrQ-go{display:block;width:100%;margin-top:14px;padding:14px;border:0;border-radius:8px;background:#D84022;color:#fff;font-weight:800;font-size:16px;cursor:pointer}'+'.ptrQ-res{margin-top:16px;padding:14px;border-radius:10px;background:#f6f6f6;text-align:center}.ptrQ-res .t{font-size:30px;font-weight:800;color:#1a7f37;margin:4px 0}'+'.ptrQ-off{margin-top:14px;padding:14px;border:2px dashed #D84022;border-radius:10px;text-align:center}.ptrQ-off b{color:#D84022}'+'.ptrQ-code{font-size:26px;font-weight:800;letter-spacing:1px;margin:8px 0;color:#D84022}.ptrQ-f{font-size:12px;color:#777;margin-top:10px;line-height:1.4}'+'.ptrQ-ifr{width:100%;height:380px;border:0;margin-top:10px}.ptrQ-err{color:#c00;font-size:14px;margin-top:8px}.ptrQ-tip{font-size:12.5px;color:#555;margin-top:6px}.ptrQ-cp{border:3px dashed #D84022;border-radius:14px;padding:22px 16px;text-align:center;margin:30px 0 12px;background:#fff8f6}.ptrQ-cp .k{font-weight:800;font-size:17px;text-transform:uppercase;letter-spacing:1px;color:#333}.ptrQ-cp .ptrQ-code{font-size:30px;margin:10px 0;line-height:1.15}.ptrQ-cp .sv{font-size:20px;font-weight:800;color:#1a7f37}.ptrQ-cp .pr{margin-top:8px;font-size:20px}.ptrQ-cp .pr s{color:#999;font-size:16px}.ptrQ-cp .dt,.ptrQ-cp .vh{font-size:14px;color:#555;margin-top:6px}.ptrQ-cp .ex{font-size:14px;font-weight:800;color:#D84022;margin-top:10px}';var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);function dist(a1,o1,a2,o2){var r=3958.8,t=Math.PI/180,dl=(a2-a1)*t,dn=(o2-o1)*t;var a=Math.sin(dl/2)*Math.sin(dl/2)+Math.cos(a1*t)*Math.cos(a2*t)*Math.sin(dn/2)*Math.sin(dn/2);return 2*r*Math.asin(Math.sqrt(a));}function money(n){return '$'+n.toLocaleString('en-US');}function code(){var d=new Date();return 'SHIP10-'+('0'+(d.getMonth()+1)).slice(-2)+('0'+d.getDate()).slice(-2)+'-'+((VEH.match(/VIN ([A-Z0-9]{17})/i)||[])[1]||'0000').slice(-4);}function exp(){var d=new Date(Date.now()+7*864e5);return (d.getMonth()+1)+'/'+d.getDate()+'/'+d.getFullYear();}function ptrCss(fr,d){if(d.getElementById('ptrQcss'))return;var s=d.createElement('style');s.id='ptrQcss';s.textContent='html,body{height:auto!important;min-height:0!important;margin:0!important;padding:0!important;overflow:hidden!important;background:#fff!important}body *{visibility:hidden!important}main form,main form *{visibility:visible!important}main form{position:absolute!important;left:0!important;top:0!important;right:0!important;width:auto!important;max-width:none!important;margin:0!important;padding:4px 2px 8px!important;height:auto!important;min-height:0!important;background:#fff!important;z-index:2147483647!important}';(d.head||d.documentElement).appendChild(s);try{fr.setAttribute('scrolling','no');}catch(x){}}function cellNote(fr,d){if(d.__ptrCell)return;d.__ptrCell=1;var dw=fr.contentWindow;function go(e){try{var f=d.querySelector('main form')||d.querySelector('form');if(!f)return;if(e.type==='keydown'&&e.key!=='Enter')return;if(e.type!=='keydown'){var b=e.target.closest&&e.target.closest('button');if(!b||b.type!=='submit')return;}var ph=f.querySelector('input[type=tel]');var pv=ph?(ph.value||'').trim():'';if(!pv)return;var vi=null;[].slice.call(f.querySelectorAll('input')).forEach(function(i){var w=i;while(w.parentElement&&w.parentElement!==f&&w.parentElement.querySelectorAll('input,textarea,select').length===1)w=w.parentElement;var lt=(w.textContent||'').replace(/\*/g,'').trim();if(lt==='Vehicle')vi=i;});if(!vi)return;var base=(vi.value||'').replace(/ \| Cell phone: .*$/,'');var nv=base+' | Cell phone: '+pv+' (mobile)';if(vi.value!==nv){Object.getOwnPropertyDescriptor(dw.HTMLInputElement.prototype,'value').set.call(vi,nv);vi.dispatchEvent(new dw.Event('input',{bubbles:true}));vi.dispatchEvent(new dw.Event('change',{bubbles:true}));}}catch(x){}}['pointerdown','mousedown','touchstart','keydown'].forEach(function(t){d.addEventListener(t,go,true);});}function slim(fr,d,v){ptrCss(fr,d);cellNote(fr,d);var f=d.querySelector('main form')||d.querySelector('form');if(!f)return;try{var b5=f.querySelector(':scope>.ptr5'),ff=f.querySelector(':scope>[class*="formFooter"]');if(b5&&ff&&(ff.compareDocumentPosition(b5)&2))ff.after(b5);}catch(x){}var n=f;while(n&&n!==d.body&&n.parentElement){var p=n.parentElement;[].forEach.call(p.children,function(c){if(c!==n&&c.tagName!=='SCRIPT'&&c.tagName!=='STYLE')c.style.setProperty('display','none','important');});if(p!==d.body){p.style.setProperty('margin-top','0','important');p.style.setProperty('padding-top','0','important');}n=p;}d.body.style.setProperty('margin','0','important');d.body.style.setProperty('padding','0','important');d.documentElement.style.setProperty('padding','0','important');[].slice.call(f.querySelectorAll('input')).forEach(function(i){if(i.type==='checkbox'||i.type==='hidden'||i.type==='radio')return;var w=i;while(w.parentElement&&w.parentElement!==f&&w.parentElement.querySelectorAll('input,textarea,select').length===1)w=w.parentElement;var t=(w.innerText||'')+' '+(i.placeholder||'')+' '+(i.name||'');if(/vehicle|customer city|customer state/i.test(t)&&!i.value&&v){var lt=(w.innerText||'');var val=/customer city/i.test(lt)?CITY:/customer state/i.test(lt)?ST:/vin/i.test(lt)?VD.vin:/year/i.test(lt)?VD.year:/make/i.test(lt)?VD.make:/model/i.test(lt)?VD.model:/trim/i.test(lt)?VD.trim:v;var dw=fr.contentWindow;Object.getOwnPropertyDescriptor(dw.HTMLInputElement.prototype,'value').set.call(i,val||'');i.dispatchEvent(new dw.Event('input',{bubbles:true}));i.dispatchEvent(new dw.Event('change',{bubbles:true}));}if(/vehicle|customer city|customer state/i.test(t)||(/zip/i.test(t)&&/^\d{5}$/.test(i.value)))w.style.setProperty('display','none','important');});fr.dataset.slim='1';function fit(){try{var mb=0;[].forEach.call(f.children,function(c){if(c.offsetHeight){var r=c.getBoundingClientRect().bottom;if(r>mb)mb=r;}});var h=Math.min(Math.ceil(mb+12),1100);if(h>40&&Math.abs((parseInt(fr.style.height,10)||0)-h)>4)fr.style.height=h+'px';}catch(x){}}fit();}function formStep(box,v,doneHtml,z,lockFn){lockFn();box.style.border='0';box.style.padding='0';box.innerHTML='<b>Last step:</b> fill this out and we\'ll take it from here.<iframe class="ptrQ-ifr" src="'+(/Delivery included/.test(v)?'/delivery-included-request':'/delivery-coupon-request')+(window.matchMedia('(max-width: 767px)').matches?'-m':'')+'?embed=1&v='+encodeURIComponent(v)+'"></iframe>';var fr=box.querySelector('iframe'),done=false,o=box.closest('.ptrQ-ov');var iv=setInterval(function(){if(!document.body.contains(o)){clearInterval(iv);return;}try{var dd=fr.contentWindow.document;var t=(dd.body&&dd.body.innerText)||'';var hasForm=!!dd.querySelector('form input');if(!hasForm&&fr.dataset.loaded){fr.dataset.miss=(+fr.dataset.miss||0)+1;}else{fr.dataset.miss=0;}if(!done&&dd.readyState==='complete'&&fr.dataset.loaded&&(+fr.dataset.miss>=2||/real person from our team will contact you/i.test(t))){done=true;clearInterval(iv);var md=o.querySelector('.ptrQ-md');if(md){md.innerHTML='<button class="ptrQ-x" aria-label="Close">\u00d7</button>'+doneHtml+'<button type="button" class="ptrQ-go ptrQ-done">Done</button>';md.scrollTop=0;md.querySelector('.ptrQ-done').addEventListener('click',function(){o.remove();});}else{box.innerHTML=doneHtml;}}if(hasForm){fr.dataset.loaded='1';if(!fr.dataset.z){var zin=[].slice.call(dd.querySelectorAll('input')).filter(function(i){return /zip/i.test(i.placeholder||'');})[0];if(zin){var dw=fr.contentWindow;var set=Object.getOwnPropertyDescriptor(dw.HTMLInputElement.prototype,'value').set;set.call(zin,z);zin.dispatchEvent(new dw.Event('input',{bubbles:true}));zin.dispatchEvent(new dw.Event('change',{bubbles:true}));if(zin.value===z)fr.dataset.z='1';}}slim(fr,dd,v);}}catch(x){}},700);}function open(){var sp='b',loc=null,locked=false;var o=document.createElement('div');o.className='ptrQ-ov';o.innerHTML='<div class="ptrQ-md" role="dialog" aria-modal="true" aria-label="Delivery quote"><button class="ptrQ-x" aria-label="Close">×</button>'+'<h3>Get Your Delivery Price</h3><p class="s">Two quick questions. Your price shows instantly, no information needed other than your home zip code!</p>'+'<label for="ptrQz">1. Your Home Zip Code</label><input id="ptrQz" class="ptrQ-zip" inputmode="numeric" maxlength="5" placeholder="e.g. 73102" autocomplete="postal-code">'+'<label>2. How fast do you want it?</label><div class="ptrQ-sp"><button type="button" data-s="a">2 to 3 days</button><button type="button" data-s="b" class="on">3 to 5 days</button><button type="button" data-s="c">Over 5 days is OK</button></div>'+'<button type="button" class="ptrQ-go">Show My Delivery Price</button><div class="ptrQ-out"></div>'+'<p class="ptrQ-f">Estimate based on approximate driving distance from our dealership to the zip code you used. Your final delivery price is confirmed by our team before you buy. We deliver to the address on your deal.</p></div>';var out=o.querySelector('.ptrQ-out'),zi=o.querySelector('.ptrQ-zip');function lock(){locked=true;}var THANKS='<b>You\'re all set!</b><p class="ptrQ-f">A real person from our team will contact you shortly. Not a bot, not AI.</p>';function syncDeal(sp){try{var v=sessionStorage.getItem('ptrGateV'),S=v?sessionStorage:localStorage,K=v?'ptrBMDv':'ptrBMD',d=JSON.parse(S.getItem(K)||'{}')||{};d.sz=loc.z;d.scity=CITY;d.sst=ST;d.slat=loc.la;d.slon=loc.lo;d.ship=sp;if(!d.zip){d.zip=loc.z;d.city=CITY;d.st=ST;d.lat=loc.la;d.lon=loc.lo;}/* 12/14/2026: writes the DELIVERY ZIP (same as Build My Deal shipping); never changes an existing registration ZIP */S.setItem(K,JSON.stringify(d));window.dispatchEvent(new StorageEvent('storage',{key:'ptrBMD'}));}catch(x){}}function render(){if(!loc)return;var m=loc.m,town=loc.town,z=loc.z;syncDeal(sp);if(m<=100||loc.okc){var why=loc.okc&&m>100?'Delivery is included in the Oklahoma City metro.':'You\'re within about 100 miles of our dealership.';out.innerHTML='<div class="ptrQ-res">About '+m+' miles to '+town+'<div class="t">Delivery Included</div>'+why+'<div class="ptrQ-tip">Added to your deal on every vehicle.</div></div>';return;}var tot=Math.ceil((m-100)*R[sp]/10)*10,save=Math.round(tot*0.1),c=code(),e=exp();out.innerHTML='<div class="ptrQ-res">About '+m+' miles to '+town+' · '+LBL[sp]+'<div class="t">'+money(tot)+'</div>Your delivery total<div class="ptrQ-tip">Tap a different speed above to compare.</div></div>';/*12/17/2026 delivery coupon removed*/var _g=out.querySelector('.ptrQ-get');if(_g)_g.onclick=function(){var tt=out.querySelector('.ptrQ-res .t');if(tt)tt.innerHTML='<s style="color:#999;font-size:20px;font-weight:600">'+money(tot)+'</s> '+money(tot-save);var tip=out.querySelector('.ptrQ-tip');if(tt&&tt.nextSibling&&tt.nextSibling.nodeType===3)tt.nextSibling.textContent='Your delivery total with 10% off';if(tip)tip.style.display='none';formStep(out.querySelector('.ptrQ-off'),VEH+' | Shipping quote of '+money(tot-save)+' after 10% off coupon (was '+money(tot)+', saved '+money(save)+') | '+LBL[sp]+' to '+z+' ('+town+', about '+m+' mi) | Coupon '+c+' exp '+e,'<div class="ptrQ-cp"><div class="k">Your Delivery Coupon</div><div class="ptrQ-code">'+c+'</div><div class="sv">Save '+money(save)+' on Delivery</div><div class="pr"><s>'+money(tot)+'</s> <b>'+money(tot-save)+'</b></div><div class="dt">'+LBL[sp]+' to '+town+'</div><div class="vh">'+VEH.split(' | ').slice(0,2).join(' | ')+'</div><div class="ex">Valid through '+e+'</div></div><p class="ptrQ-f" style="text-align:center">Screenshot this coupon and show it to your salesperson. A real person from our team will contact you shortly. Final delivery price is confirmed by our team before you buy.</p>',z,lock);};}o.querySelectorAll('.ptrQ-sp button').forEach(function(b){b.onclick=function(){if(locked)return;o.querySelectorAll('.ptrQ-sp button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');sp=b.getAttribute('data-s');render();};});function close(){o.remove();document.removeEventListener('keydown',k);}function k(e){if(e.key==='Escape')close();}o.addEventListener('click',function(e){if(e.target===o||e.target.className==='ptrQ-x')close();});document.addEventListener('keydown',k);o.querySelector('.ptrQ-go').onclick=function(){var z=(zi.value||'').replace(/\D/g,'');if(z.length!==5){out.innerHTML='<p class="ptrQ-err">Please enter a 5-digit ZIP code.</p>';return;}locked=false;out.innerHTML='<p class="ptrQ-f">Calculating…</p>';fetch('https://api.zippopotam.us/us/'+z).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){var p=j.places[0],stt=p['state abbreviation'],la=+p.latitude,lo=+p.longitude;if(stt==='AK'||stt==='HI'){loc=null;out.innerHTML='<p class="ptrQ-err">We deliver in the lower 48. Call us at <a href="tel:9184712073">(918) 471-2073</a> and we\'ll help.</p>';return;}CITY=p['place name'];ST=stt;loc={la:la,lo:lo,m:Math.round(dist(LAT,LON,la,lo)*1.2),okc:false,town:p['place name']+', '+stt,z:z};render();}).catch(function(){loc=null;out.innerHTML='<p class="ptrQ-err">We couldn\'t find that ZIP code. Please check it and try again.</p>';});};function conv(){[].forEach.call(o.querySelectorAll('button,a'),function(el){if(el.onclick){var fn=el.onclick;el.onclick=null;el.addEventListener('click',fn);}});}try{new MutationObserver(conv).observe(o,{childList:true,subtree:true});}catch(x){}conv();document.body.appendChild(o);setTimeout(function(){zi.focus();},50);}document.addEventListener('click',function(e){var el=e.target.closest&&e.target.closest('a,button');if(!el)return;if(el.closest('.ptrQ-md'))return;if(!/Estimate Shipping/i.test(el.textContent||''))return;var card=el.closest('[aria-label="Vehicle Card"]');var lab='';if(card){lab=cardLabel(card);}else if(location.pathname.indexOf('/inventory/')===0){lab=vdpLabel();}else{return;}e.preventDefault();e.stopPropagation();if(e.stopImmediatePropagation)e.stopImmediatePropagation();var lnk=card?card.querySelector('a[href*="/inventory/"]'):null;VD=parseVD(card?(lnk?lnk.getAttribute('href'):''):location.pathname,lab.split(' | ')[0]);VEH=lab;open();},true);})();
+}catch(e){try{console.warn('PTR module 11109',e)}catch(_){}}
+/* [10861] */
+try{
+(function(){
+  var LAT=34.8991, LON=-95.7525, RATE=3, ROAD=1.2;
+  var zipSeen='';
+  function onShip(){return location.pathname.replace(/\/$/,'')==='/shipping-estimate';}
+  function setVal(el,v){var s=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set;s.call(el,v);el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));}
+  function vehicleLabel(){
+    var t=(document.title||'').split(' at ')[0].replace(/[Â®â¢]/g,'').trim();
+    var m=(document.body.innerText||'').match(/Stock #:?\s*([A-Z0-9-]+)/i);
+    var seg=location.pathname.split('/').pop()||''; var vin=(seg.match(/([A-HJ-NPR-Z0-9]{17})$/i)||[])[1]||'';
+    return t+(m?' | Stock '+m[1]:'')+(vin?' | VIN '+vin:'');
+  }
+  document.addEventListener('click',function(e){
+    var path=e.composedPath?e.composedPath():[e.target];
+    for(var i=0;i<path.length;i++){var el=path[i];
+      if(el&&el.classList&&el.classList.contains('ptr-ship-btn')){e.preventDefault();e.stopPropagation();lastBtn=el;openModal(el.getAttribute('data-ptr-label')||vehicleLabel());return;}}
+  },true);
+  var EMBED=(function(){try{return window.self!==window.top;}catch(x){return true;}})();
+  var MCSS='#ptr-ship-modal{position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center}#ptr-ship-modal .pm-panel{position:relative;background:#fff;width:min(560px,100%);height:min(780px,100%);border-radius:12px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.3)}@media (max-width:600px){#ptr-ship-modal .pm-panel{border-radius:0;height:100%}}#ptr-ship-modal iframe{width:100%;height:100%;border:0;display:block}#ptr-ship-modal .pm-x{position:absolute;top:8px;right:10px;z-index:2;width:38px;height:38px;border-radius:50%;border:0;background:#eee;font-size:24px;line-height:38px;cursor:pointer;color:#222}.ptr-ship-note{margin:6px 0 10px;text-align:center;font-size:14px;font-weight:700;color:#35973f}';
+  function addStyle(id,css){if(!document.getElementById(id)){var st=document.createElement('style');st.id=id;st.textContent=css;document.head.appendChild(st);}}
+  var lastBtn=null;
+  function closeModal(summary){
+    var ov=document.getElementById('ptr-ship-modal'); if(ov)ov.parentNode.removeChild(ov);
+    document.documentElement.style.overflow=''; document.body.style.overflow='';
+    if(summary){addStyle('ptr-ship-mcss',MCSS);var b=lastBtn||document.querySelector('.ptr-ship-btn'); if(b){var n=b.nextElementSibling; if(!n||!n.classList.contains('ptr-ship-note')){n=document.createElement('div');n.className='ptr-ship-note';b.parentNode.insertBefore(n,b.nextSibling);} n.textContent=summary;}}
+  }
+  window.ptrShipClose=closeModal;
+  function openModal(label){
+    if(document.getElementById('ptr-ship-modal'))return;
+    addStyle('ptr-ship-mcss',MCSS);
+    var url='/shipping-estimate?embed=1&v='+encodeURIComponent(label||vehicleLabel());
+    var ov=document.createElement('div'); ov.id='ptr-ship-modal'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-modal','true');
+    ov.innerHTML='<div class="pm-panel"><button type="button" class="pm-x" aria-label="Close">&times;</button><iframe title="Calculate Shipping" src="'+url+'"></iframe></div>';
+    ov.addEventListener('click',function(ev){if(ev.target===ov||(ev.target.classList&&ev.target.classList.contains('pm-x')))closeModal();});
+    document.body.appendChild(ov); document.documentElement.style.overflow='hidden'; document.body.style.overflow='hidden';
+  }
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.getElementById('ptr-ship-modal'))closeModal();});
+  var ECSS='[class*="SkipLink"],[class*="InfoBar-module"],[class*="NavBar-module"],footer,chat-widget,#ca-consent-root,[class*="FloatingChatButton"],[class*="elfsight-app"],#__EAAPS_PORTAL{display:none !important}main{margin-top:0 !important;padding-top:12px !important}main h1{font-size:24px !important;line-height:1.2 !important;margin:4px 48px 6px !important}body{background:#fff !important}#ptr-ship-result .pm-back{display:inline-block;margin-top:14px;padding:12px 22px;border-radius:6px;border:0;background:var(--primary,#D84022);color:#fff;font-weight:700;font-size:16px;cursor:pointer}#ptr-ship-result .pm-count{font-size:13px;color:#666;margin-top:8px}';
+  function embedPrep(){ if(EMBED&&onShip()){addStyle('ptr-ship-ecss',ECSS);} }
+  function finish(box,summary){
+    if(!EMBED)return;
+    var back=document.createElement('button'); back.type='button'; back.className='pm-back'; back.textContent='Back to the Vehicle';
+    var cnt=document.createElement('div'); cnt.className='pm-count';
+    box.appendChild(back); box.appendChild(cnt);
+    var done=false; function go(){if(done)return;done=true;try{window.parent.ptrShipClose(summary);}catch(x){}}
+    back.addEventListener('click',go);
+    var n=10; cnt.textContent='Returning to the vehicle in '+n+'â¦';
+    var t=setInterval(function(){n--; if(n<=0){clearInterval(t);go();} else cnt.textContent='Returning to the vehicle in '+n+'â¦';},1000);
+  }
+  function vf(){var fs=[].slice.call(document.querySelectorAll('main form'));for(var i=0;i<fs.length;i++){if(fs[i].offsetParent)return fs[i];}return fs[0]||null;}
+  function hideOther(){var fs=[].slice.call(document.querySelectorAll('main form'));if(fs.length<2)return;var m=window.matchMedia('(max-width: 767px)').matches;var keep=m?fs[1]:fs[0],drop=m?fs[0]:fs[1];var w=drop;while(w.parentElement&&w.parentElement.tagName!=='MAIN'&&w.parentElement.querySelectorAll('form').length===1)w=w.parentElement;w.style.setProperty('display','none','important');var k=keep;while(k.parentElement&&k.parentElement.tagName!=='MAIN'&&k.parentElement.querySelectorAll('form').length===1)k=k.parentElement;k.style.removeProperty('display');}
+  function capture(){var z=(vf()||document).querySelector('input[name$="FormNumberInput"]');if(z){zipSeen=(z.value||'').replace(/\D/g,'').slice(0,5);try{sessionStorage.setItem('ptrShipZip',zipSeen);}catch(x){}}}
+  function prefill(){
+    if(!onShip())return; hideOther(); var f=vf(); if(!f||f.dataset.ptrShip)return;
+    f.dataset.ptrShip='1';
+    var v=new URLSearchParams(location.search).get('v'); var inp=f.querySelector('input[name$="FormTextInput"]');
+    if(v&&inp){setVal(inp,v);}
+    f.addEventListener('submit',capture,true);
+    var b=f.querySelector('button[type=submit]'); if(b)b.addEventListener('click',capture,true);
+  }
+  function hav(a,b,c,d){var R=3958.8,t=Math.PI/180,x=(c-a)*t,y=(d-b)*t,h=Math.pow(Math.sin(x/2),2)+Math.cos(a*t)*Math.cos(c*t)*Math.pow(Math.sin(y/2),2);return 2*R*Math.asin(Math.sqrt(h));}
+  function findMsg(root){var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);var n;while((n=w.nextNode())){if(n.nodeValue.indexOf('shipping estimate is below')>-1)return n.parentElement;}return null;}
+  var CSS='#ptr-ship-result{max-width:600px;margin:8px auto 0;padding:8px 4px;border:0;border-radius:10px;text-align:center;font-family:inherit}#ptr-ship-result .amt{font-size:44px;line-height:1.1;font-weight:800;color:#35973f;margin:6px 0}#ptr-ship-result .sub{font-size:14px;color:#444}#ptr-ship-result .disc{font-size:12px;color:#666;margin-top:10px;font-style:italic}';
+  function show(){
+    if(!onShip()||document.getElementById('ptr-ship-result'))return;
+    var main=document.querySelector('main'); if(!main)return; var msg=findMsg(main); if(!msg)return;
+    var z=zipSeen; try{z=z||sessionStorage.getItem('ptrShipZip')||'';}catch(x){}
+    var st=document.createElement('style'); st.textContent=CSS; document.head.appendChild(st);
+    var box=document.createElement('div'); box.id='ptr-ship-result'; box.innerHTML='<div class="sub">Calculating your estimateâ¦</div>';
+    var host=msg.parentNode; host.style.setProperty('display','block','important'); host.style.textAlign='center';
+    msg.style.setProperty('display','none','important'); host.insertBefore(box,msg.nextSibling);
+    if(EMBED){var w=document.createTreeWalker(main,NodeFilter.SHOW_TEXT),n2;while((n2=w.nextNode())){if(n2.nodeValue.indexOf('Live out of town?')>-1){var pe=n2.parentElement.closest('section')||n2.parentElement;pe.style.display='none';break;}}}
+    var disc='<div class="disc">For estimate purposes only. Please contact dealer for firm shipping quote.</div>';
+    if(!/^\d{5}$/.test(z)){box.innerHTML='<div class="sub">Thanks! A team member will text you a shipping quote shortly.</div>'+disc;finish(box,'We\u2019ll text you a shipping quote shortly.');return;}
+    var p;
+    fetch('https://api.zippopotam.us/us/'+z).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){
+      p=j.places[0];
+      return fetch('https://router.project-osrm.org/route/v1/driving/'+LON+','+LAT+';'+(+p.longitude)+','+(+p.latitude)+'?overview=false').then(function(r){return r.json();}).then(function(o){if(o.code!=='Ok'||!o.routes||!o.routes.length)throw 1;return o.routes[0].distance/1609.344;}).catch(function(){return hav(LAT,LON,+p.latitude,+p.longitude)*ROAD;});
+    }).then(function(miles){
+      var mi=Math.max(1,Math.round(hav(34.8991,-95.7525,+p.latitude,+p.longitude)*1.2)); var cost=Math.ceil(Math.max(0,mi-100)*3.5/10)*10;
+      var where='<div class="sub">Shipping to '+p['place name']+', '+p['state abbreviation']+' '+z+'</div>';
+      var okcMi=hav(35.4676,-97.5164,+p.latitude,+p.longitude);
+      if(false){box.innerHTML=where+'<div class="amt">Included</div><div class="sub" style="font-weight:700;font-size:16px">OKC metro delivery is included with your purchase.</div><div style="margin:12px auto 8px;max-width:420px;border:3px dashed #C8102E;border-radius:12px;padding:12px;background:#fffdf5"><div style="font-size:12px;font-weight:800;letter-spacing:2px;color:#C8102E">COUPON</div><div style="font-size:24px;font-weight:900;color:#0A3161">OKC-DELIVERS</div><div class="sub">Screenshot this and show it before you sign. Proof of address required.</div></div><a href="/free-delivery-okc-metro" target="_top" style="font-weight:700;color:#C8102E;text-decoration:underline">See the details</a>'+disc;finish(box,'OKC metro delivery included. Show coupon OKC-DELIVERS before you sign.');return;}
+      if(mi<=100){box.innerHTML=where+'<div class="amt">Included</div><div class="sub" style="font-weight:700;font-size:16px">Delivery to your home is included in the Patriot Price.</div><div class="sub">About '+mi.toLocaleString()+' driving miles from Patriot CDJR of McAlester</div>'+disc;finish(box,'Delivery included to '+p['place name']+', '+p['state abbreviation']+'!');return;}
+      box.innerHTML=where+'<div class="amt">$'+cost.toLocaleString()+'</div><div class="sub" style="font-weight:700;font-size:16px">Estimated delivery to your driveway</div><div class="sub">Delivered by our own insured drivers, usually in 2 to 5 days. A real person on our team will follow up to confirm your quote.</div>'+disc;finish(box,'Estimated delivery to '+p['place name']+', '+p['state abbreviation']+': $'+cost.toLocaleString());
+    }).catch(function(){box.innerHTML='<div class="sub">Thanks! A team member will text you a shipping quote for ZIP '+z+' shortly.</div>'+disc;finish(box,'We\u2019ll text you a shipping quote shortly.');});
+  }
+  var TRUCK='<svg viewBox="0 0 24 24" width="1.2em" height="1.2em" aria-hidden="true" style="display:block"><path fill="currentColor" d="M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 3-3h2v-5l-3-4zM6 18.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm13.5-9 1.96 2.5H17V9.5h2.5zm-1.5 9c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>';
+  function truck(ic){ic.removeAttribute('data-icon');ic.textContent='';ic.innerHTML=TRUCK;ic.style.display='inline-flex';ic.style.alignItems='center';ic.style.justifyContent='center';}
+  var LABEL='Estimate Shipping To Your Home';
+  function vdpBtn(tpl,force){
+    var c=tpl.cloneNode(true); c.classList.add('ptr-ship-btn'); c.setAttribute('aria-label',LABEL); c.removeAttribute('aria-busy');
+    var ic=c.querySelector('i[data-icon]'); if(ic)truck(ic);
+    var sp=c.querySelector('span')||c.querySelector('p'); if(sp)sp.textContent=LABEL;
+    if(force)c.style.setProperty('display','flex','important');
+    return c;
+  }
+  function injectVdp(){
+    if(location.pathname.indexOf('/inventory/')!==0)return;
+    var ss=[].slice.call(document.querySelectorAll('[class*="MultipleCTASection-module"][class*="multipleCTASe"]')).filter(function(x){return !x.closest('[aria-label="Vehicle Card"]');});
+    var s=ss.filter(function(x){return x.offsetHeight>0;})[0]||ss[0]; if(!s)return;
+    if(s.querySelector('.ptr-ship-btn'))return;
+    var btns=[].slice.call(s.querySelectorAll(':scope > a, :scope > button')).filter(function(x){return !x.classList.contains('ptr5');}); if(!btns.length)return;
+    var tpl=null; for(var i=0;i<btns.length;i++){if(/Call Us/i.test(btns[i].textContent))tpl=btns[i];} tpl=tpl||btns[btns.length-1];
+    var vis=[]; for(var j=0;j<btns.length;j++){if(btns[j].offsetHeight>0)vis.push(btns[j]);}
+    if(vis.length){var last=vis[vis.length-1]; last.parentNode.insertBefore(vdpBtn(tpl,false),last.nextSibling); return;}
+    var cc=s.querySelector(':scope > [class*="customContent"]'); var nb=vdpBtn(tpl,true); nb.style.marginBottom='10px';
+    if(cc)s.insertBefore(nb,cc); else s.appendChild(nb);
+  }
+  function injectSrp(){
+    var groups=document.querySelectorAll('[aria-label="Vehicle Card CTAs"]');
+    for(var i=0;i<groups.length;i++){var g=groups[i]; if(g.querySelector('.ptr-ship-btn'))continue;
+      var kids=g.children; if(!kids.length)continue;
+      var withIcon=null, sec=null;
+      for(var k=0;k<kids.length;k++){if(kids[k].querySelector('i[data-icon]')&&!withIcon)withIcon=kids[k]; if(/__secondary/.test(kids[k].className))sec=kids[k];}
+      var tpl=withIcon||kids[kids.length-1]; var c=tpl.cloneNode(true);
+      for(var a=c.attributes.length-1;a>=0;a--){var nm=c.attributes[a].name; if(nm!=='class'&&nm!=='type')c.removeAttribute(nm);}
+      c.setAttribute('type','button'); c.classList.add('ptr-ship-btn'); c.setAttribute('aria-label',LABEL);
+      if(sec){var sc=sec.className.split(' ').filter(function(x){return /__secondary/.test(x);}); for(var q=0;q<sc.length;q++)c.classList.add(sc[q]);}
+      c.classList.remove('btn-tap-text'); c.className=c.className.split(' ').filter(function(x){return !/WhispTap/.test(x);}).join(' ');
+      var ic=c.querySelector('i[data-icon]'); if(ic)truck(ic);
+      var lb=c.querySelector('p')||c; if(lb.tagName==='P')lb.textContent=LABEL;
+      var src=g.querySelector('[data-vin]'); var lab='';
+      if(src){var d=src.dataset; lab=[d.year,d.make,d.model].filter(Boolean).join(' ')+(d.stock?' | Stock '+d.stock:'')+(d.vin?' | VIN '+d.vin:'');}
+      else{var card=g.closest('[aria-label="Vehicle Card"]'); var h=card&&card.querySelector('h2,h3,h4'); var ln=card&&card.querySelector('a[href*="/inventory/"]'); var vm=ln&&(ln.getAttribute('href').match(/([A-HJ-NPR-Z0-9]{17})$/i)||[])[1]; lab=(h?h.textContent.replace(/[Â®â¢]/g,'').trim():'')+(vm?' | VIN '+vm:'');}
+      c.setAttribute('data-ptr-label',lab);
+      g.style.setProperty('height','auto','important'); g.style.setProperty('max-height','none','important');
+      g.appendChild(c);}
+  }
+  function inject(){injectVdp();injectSrp();}
+  (window.ptrReg||function(f){(window.__ptrQ=window.__ptrQ||[]).push(f);})(function(){embedPrep();inject();prefill();show();});
+})();
+
+}catch(e){try{console.warn('PTR module 10861',e)}catch(_){}}
+/* [11354] */
+try{
+(function(){
+if(window.__ptrPay)return;window.__ptrPay=1;
+try{if(/[?&]ptrpay=1/.test(location.search))sessionStorage.setItem('ptrPayPrev','1');if(/[?&]ptrpay=0/.test(location.search))sessionStorage.removeItem('ptrPayPrev');}catch(e){}
+var on=false;try{on=sessionStorage.getItem('ptrPayPrev')==='1';}catch(e){}
+/* LIVE for all visitors (Dec 12 2026) */
+/* ===== Tinker rate sheet, effective 12/9/2026 \u2014 longest allowed term per model-year group ===== */
+var TIERS=[['Excellent','740+'],['Very Good','700\u2013739'],['Good','660\u2013699'],['Fair','625\u2013659'],['Rebuilding','624 or below']];
+var GROUPS=[{from:2025,to:2027,term:84,apr:[5.99,6.99,10.24,11.74]},{from:2022,to:2024,term:84,apr:[6.24,7.24,10.49,11.99]},{from:2020,to:2021,term:72,apr:[6.54,7.54,10.79,12.29]},{from:2008,to:2019,term:60,apr:[6.69,7.69,10.94,12.44]}];
+var MINFIN=5000,NOTE='Estimate only, with approved credit. Rate set at lender\u2019s approval and may vary.';
+var BANDS={2025:[[66,[5.79,6.79,10.04,11.54]],[72,[5.89,6.89,10.14,11.64]],[84,[5.99,6.99,10.24,11.74]]],2022:[[66,[6.04,7.04,10.29,11.79]],[72,[6.14,7.14,10.39,11.89]],[84,[6.24,7.24,10.49,11.99]]],2020:[[66,[6.39,7.39,10.64,12.14]],[72,[6.54,7.54,10.79,12.29]]],2008:[[60,[6.69,7.69,10.94,12.44]]]};
+function bandApr(g,t,term){var b=BANDS[g.from];if(b)for(var i=0;i<b.length;i++)if(term<=b[i][0])return b[i][1][t];return g.apr[t];}
+function chT(){try{var v=sessionStorage.getItem('ptrGateV'),s=JSON.parse((v?sessionStorage.getItem('ptrBMDv'):localStorage.getItem('ptrBMD'))||'{}')||{};return +s.term||0;}catch(e){return 0;}}
+function grp(y){y=+y;for(var i=0;i<GROUPS.length;i++)if(y>=GROUPS[i].from&&y<=GROUPS[i].to)return GROUPS[i];return null;}
+function load(){var d={t:0,m:'%',v:20};try{var s=JSON.parse(localStorage.getItem('ptrPay')||'null');if(s&&s.t>=0&&s.t<5&&(s.m==='%'||s.m==='$')&&s.v>=0)d=s;}catch(e){}return d;}
+function save(p){try{localStorage.setItem('ptrPay',JSON.stringify(p));}catch(e){}}
+var P=load();window.addEventListener('ptrpay',function(){P=load();try{sch();}catch(e){}});
+function gids(){var o=[];try{(window.dataLayer||[]).forEach(function(e){if(e&&e[0]==='config'&&/^G-/.test(e[1])&&o.indexOf(e[1])<0)o.push(e[1]);});}catch(x){}return o;}
+function pgt(){var p=location.pathname;return p.indexOf('/inventory/')===0?'vdp':(p.indexOf('/cars/')===0?'srp':'other');}
+function ga(n,p){try{p=p||{};p.ptr_feature='personalized_payments';p.ptr_page_type=pgt();p.ptr_status=P.c?'personalized':'default';if(window.gtag){var ids=gids();if(ids.length)p.send_to=ids;window.gtag('event',n,p);}else{(window.dataLayer=window.dataLayer||[]).push(Object.assign({event:n},p));}}catch(x){}}
+var upd=0;function up(){try{if(window.gtag&&gids().length){window.gtag('set','user_properties',{ptr_pay_status:P.c?'personalized':'default',ptr_pay_tier:P.c?TIERS[P.t][0]:'not set'});upd=1;}}catch(x){}}
+function money(n){return '$'+Math.round(n).toLocaleString('en-US');}function moneyF(n){return '$'+Math.floor(n).toLocaleString('en-US');}
+function pmt(a,apr,n){var r=apr/1200;return r?a*r/(1-Math.pow(1+r,-n)):a/n;}
+function veh(el){var k=Object.keys(el).find(function(x){return x.indexOf('__reactFiber')===0;});var f=k&&el[k],n=0;for(;f&&n<60;n++){var p=f.memoizedProps;if(p&&p.vehicle&&typeof p.vehicle==='object'&&('make_year' in p.vehicle||'year' in p.vehicle))return p.vehicle;f=f.return;}return null;}
+function num(t){var m=String(t||'').match(/\$\s*([\d,]+)/);return m?+m[1].replace(/,/g,''):0;}
+var css='.ptrP-ln{font-size:12px;color:#555;line-height:1.3;text-align:right;margin-top:1px}.ptrP-x{width:100%;flex-basis:100%;text-align:right;margin-top:2px}.ptrP-note{font-size:11px;color:#777;font-style:italic;text-align:right;line-height:1.3}.ptrP-note .ptrP-ed{margin:0 0 0 4px;font-style:normal;font-size:11.5px}.ptrP-ed{display:inline;margin-top:0;font-size:12px;font-weight:700;color:#d84022;text-decoration:underline;cursor:pointer;background:none;border:0;padding:0}.ptrP-cta{display:inline-block;margin-top:4px;padding:7px 12px;border-radius:8px;background:#d84022;color:#fff!important;font-weight:700;font-size:13px;text-decoration:none}'+
+'#ptrP-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:2147483600}#ptrP-sh{position:fixed;left:0;right:0;bottom:0;z-index:2147483601;background:#fff;border-radius:16px 16px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));max-width:520px;margin:0 auto;box-shadow:0 -6px 24px rgba(0,0,0,.25);font-family:inherit}'+
+'#ptrP-sh h3{margin:0 0 4px;font-size:18px}#ptrP-sh p{margin:0 0 10px;font-size:13px;color:#555}#ptrP-sh .tl{display:grid;gap:6px;margin-bottom:12px}#ptrP-sh .tb{display:flex;justify-content:space-between;align-items:center;border:1.5px solid #ccc;border-radius:10px;padding:10px 12px;font-size:15px;font-weight:700;background:#fff;color:#222;cursor:pointer;text-align:left}#ptrP-sh .tb small{font-weight:600;color:#666}#ptrP-sh .tb.sel{border-color:#d84022;background:#fff3ef}#ptrP-sh .ptrP-md{display:flex;gap:6px;margin-bottom:10px}#ptrP-sh .ptrP-md button{flex:1;min-height:44px;padding:9px 6px;border:1.5px solid #d84022;border-radius:10px;background:#fff;color:#d84022;font-size:13px;font-weight:800;line-height:1.2;cursor:pointer;font-family:inherit}#ptrP-sh .ptrP-md button.sel{background:#d84022;color:#fff}#ptrP-sh .ptrP-pq{font-size:13px;color:#444;line-height:1.35;margin-bottom:8px}#ptrP-sh .ptrP-pqok{font-size:13px;color:#1a7f37;margin-bottom:8px}#ptrP-sh .ptrP-pqgo{width:100%;padding:11px;margin-bottom:12px;border:1.5px solid #d84022;border-radius:10px;background:#fff3ef;color:#d84022;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit}'+
+'#ptrP-sh .dw{display:flex;gap:8px;align-items:center;margin-bottom:12px}#ptrP-sh .dw input{flex:1;min-width:0;font-size:16px;padding:10px;border:1.5px solid #ccc;border-radius:10px}#ptrP-sh .sg{display:flex;border:1.5px solid #ccc;border-radius:10px;overflow:hidden}#ptrP-sh .sg button{border:0;background:#fff;padding:10px 14px;font-size:15px;font-weight:700;cursor:pointer}#ptrP-sh .sg button.sel{background:#222;color:#fff}'+
+'#ptrP-sh .go{width:100%;padding:13px;border:0;border-radius:10px;background:#d84022;color:#fff;font-size:16px;font-weight:800;cursor:pointer}#ptrP-sh .x{position:absolute;right:12px;top:10px;border:0;background:none;font-size:22px;cursor:pointer;color:#666}#ptrP-sh .ft{font-size:11px;color:#777;margin-top:8px;text-align:center}';
+css+='[role=tab].ptrP-tab{font-size:0!important;background:#fff3ef!important;border:1.5px solid #d84022!important;border-radius:8px!important;box-shadow:0 1px 4px rgba(216,64,34,.25)!important}[role=tab].ptrP-tab *{font-size:0!important}[role=tab].ptrP-tab::after{content:"Show My Payments \\25B8";font-size:14px;white-space:nowrap;font-weight:800;color:#d84022;letter-spacing:.2px}';
+css+='.ptrP-big{font-size:22px!important;font-weight:800!important;color:#d84022!important;line-height:1.15!important}.ptrP-hi{border-radius:8px;animation:ptrPf 1.8s ease-out}@keyframes ptrPf{0%{background:#ffd9cf;box-shadow:0 0 0 3px #d84022}100%{background:transparent;box-shadow:0 0 0 0 transparent}}#ptrP-toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;font-weight:700;white-space:nowrap;z-index:2147483602;box-shadow:0 4px 14px rgba(0,0,0,.3)}';
+css+='[class*="VDPCard-module"][class*="__vdpCard"]:has([class*="EstimatePayment-module"]){display:none!important}.ptrP-ed.ptrP-rate{display:inline-flex;align-items:baseline;gap:3px;margin:0 8px 0 0;padding:4px 10px;border:1.5px solid #d84022;border-radius:999px;background:#fff;color:#d84022;font-size:13px;font-weight:700;line-height:1.1;cursor:pointer;vertical-align:middle;white-space:nowrap;font-family:inherit}.ptrP-rate b{font-size:17px;font-weight:800}.ptrP-rate span{font-size:12px}#ptrP-sh .ptrP-wz{margin:2px 0 10px}#ptrP-sh .ptrP-wzbar{display:flex;gap:4px;margin-bottom:5px}#ptrP-sh .ptrP-wzbar i{flex:1;height:5px;border-radius:3px;background:#e5e5e5}#ptrP-sh .ptrP-wzbar i.on{background:#d84022}#ptrP-sh .ptrP-wzt{font-size:12px;font-weight:700;color:#d84022}#ptrP-sh .ptrP-nx{width:100%;min-height:46px;margin-top:4px;border:0;border-radius:10px;background:#d84022;color:#fff;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit}#ptrP-sh .ptrP-bk{display:block;margin:10px auto 0;border:0;background:none;color:#555;font-size:14px;font-weight:700;padding:8px 12px;cursor:pointer;font-family:inherit}.ptrP-x .ptrP-ed.ptrP-btn{display:block;width:100%;box-sizing:border-box;margin:7px 0 0;padding:9px 12px;border:1.5px solid #d84022;border-radius:8px;background:#fff3ef;color:#d84022;font-size:14px;font-weight:800;font-style:normal;text-decoration:none;text-align:center;line-height:1.2}';
+css+='.ptrNP{display:flex!important;flex-direction:column;align-items:stretch!important;gap:6px;list-style:none;margin:6px 0 2px;padding:8px 0 2px;text-align:right}.ptrNP span{font-size:13px;font-weight:700;color:#333}.ptrNP-b{border:1.5px solid #d84022;background:#fff3ef;color:#d84022;border-radius:8px;padding:8px 14px;min-height:40px;font:inherit;font-size:14px;font-weight:800;cursor:pointer;width:100%}html body [class*="__pricingDisplay"]:has(>.ptrNP)>li.ptrBD-li.ptrBD-pmr.ptrBD-pmr{display:none!important}.ptrNP{width:100%!important;box-sizing:border-box}';
+css+='.ptrP-val b.ptrP-apr{font-weight:800;color:inherit}.ptrP-x .ptrP-cta.ptrP-cta2{display:block;text-align:center;margin:7px 0 0;padding:10px 12px;font-size:14px}';
+css+='[role=tab].ptrP-tab{display:none!important}[class*="DetailedPricing-module"][class*="__toggleCtn"]:has(.ptrP-tab):not(:has([role=tab]~[role=tab]~[role=tab])){display:none!important}';/* 12/14: no Price/Show My Payments tabs, payment is in the price box */
+var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+function flash(){var rows=[].slice.call(document.querySelectorAll('.ptrP-lab')).map(function(l){return l.closest('[class*="__line"]')||l.parentElement;});var vis=null;rows.forEach(function(r){r.classList.remove('ptrP-hi');void r.offsetWidth;r.classList.add('ptrP-hi');var b=r.getBoundingClientRect();if(!vis&&b.height&&b.bottom>0&&b.top<innerHeight)vis=r;});if(!vis){var f=rows.filter(function(r){return r.getBoundingClientRect().height;})[0];if(f)f.scrollIntoView({block:'center',behavior:'smooth'});}var o=document.getElementById('ptrP-toast');if(o)o.remove();o=document.createElement('div');o.id='ptrP-toast';o.textContent='\u2713 Payments updated on every vehicle';document.body.appendChild(o);setTimeout(function(){o.remove();},2800);}
+function sheet(src,wiz,st0){
+  var old=document.getElementById('ptrP-sh');if(old)return;var saved=0;ga('ptr_pay_open',{open_source:src||'unknown',credit_tier_before:P.c?TIERS[P.t][0]:'default',walkthrough:wiz?'yes':'no'});
+  var t=P.t,m=P.m,v=P.v,pq=null;try{pq=JSON.parse(localStorage.getItem('ptrPQ')||'null');}catch(x){}var md=pq&&pq.t===P.t?'p':'';var st=st0||1,picked=!!P.c;
+  var bg=document.createElement('div');bg.id='ptrP-bg';var sh=document.createElement('div');sh.id='ptrP-sh';sh.setAttribute('role','dialog');sh.setAttribute('aria-label',wiz?'Change my rate':'Personalize your payment');
+  function rv(){var i=sh.querySelector('.dw input');return i?(parseFloat(i.value)>=0?parseFloat(i.value):0):v;}
+  var NAMES=['','Interest rate','Down payment','Term & your deal'];
+  function rateH(){var h='<div style="font-size:14px;font-weight:700;margin-bottom:6px">Interest Rate</div><div class="ptrP-md"><button type="button" data-md="k" class="'+(md==='k'?'sel':'')+'">I Know My Credit Score</button><button type="button" data-md="p" class="'+(md==='p'?'sel':'')+'">Soft Credit Pull To Find My Rate</button></div>';
+    if(md==='p'){h+=(pq&&pq.t>=0&&pq.t<5?'<div class="ptrP-pqok">\u2713 Your rate is set from your pre-qualification: <b>'+TIERS[pq.t][0]+' ('+TIERS[pq.t][1]+')</b></div>':'')+'<div class="ptrP-pq"><b>Find your real rate in about 90 seconds.</b><br>Soft pull: no effect on your credit score, no SSN. Your payments update to your rate on every vehicle.</div><button type="button" class="ptrP-pqgo">'+(pq?'Check My Rate Again':'Check My Rate')+' \u25b8</button>';}
+    h+='<div class="tl"'+(md!=='k'?' style="display:none"':'')+'>';
+    for(var i=0;i<TIERS.length;i++)h+='<button class="tb'+(i===t?' sel':'')+'" data-t="'+i+'">'+TIERS[i][0]+' <small>'+TIERS[i][1]+'</small></button>';
+    return h+'</div>';}
+  function downH(){return '<div style="font-size:14px;font-weight:700;margin-bottom:6px">Down payment</div><div class="dw"><input type="number" inputmode="decimal" min="0" value="'+v+'" aria-label="Down payment"><div class="sg"><button data-m="$" class="'+(m==='$'?'sel':'')+'">$</button><button data-m="%" class="'+(m==='%'?'sel':'')+'">%</button></div></div>';}
+  function ftH(){return '<div class="ft">'+NOTE+(function(){try{var gv=sessionStorage.getItem('ptrGateV'),dd=JSON.parse((gv?sessionStorage.getItem('ptrBMDv'):localStorage.getItem('ptrBMD'))||'{}')||{};return dd.tax&&dd.zip?' Estimated TT&L is included in your payments.':' Tax, title & license extra.';}catch(x){return ' Tax, title & license extra.';}})()+'</div>';}
+  function draw(){
+    var h='<button class="x" aria-label="Close">\u00d7</button>';
+    if(!wiz){h+='<h3>Personalize your payment</h3><p>Set your credit and down payment. We\u2019ll show your estimated payment on every vehicle.</p>'+rateH()+downH()+'<button class="go">Show My Payments</button>'+ftH();}
+    else{h+='<h3>Change My Rate</h3><div class="ptrP-wz"><div class="ptrP-wzbar">'+[1,2,3].map(function(n){return '<i class="'+(n<=st?'on':'')+'"></i>';}).join('')+'</div><div class="ptrP-wzt">Step '+st+' of 3 \u00b7 '+NAMES[st]+'</div></div>';
+      if(st===1){h+='<p>Pick how you want to set your rate. It updates the payment on every vehicle.</p>'+rateH()+(picked?'<button type="button" class="ptrP-nx">'+(md==='k'?'Next: Down payment':'Keep '+TIERS[t][0]+' ('+TIERS[t][1]+') & continue')+' \u25b8</button>':'');}
+      else if(st===2){h+='<p>How much are you putting down? Trade equity goes in the next step.</p>'+downH()+'<button type="button" class="ptrP-nx">Next: Term & your deal \u25b8</button><button type="button" class="ptrP-bk">\u25c2 Back</button>';}
+      else{h+='<p>Pick your term, then add tax, delivery or a trade if you want them in your payment.</p><button class="go">Show My Payment</button><button type="button" class="ptrP-bk">\u25c2 Back</button>'+ftH();}
+    }
+    sh.innerHTML=h;sh.scrollTop=0;
+    if(wiz)ga('ptr_rate_step',{step:st,step_name:NAMES[st],open_source:src||'unknown'});
+    sh.querySelector('.x').onclick=close;
+    [].forEach.call(sh.querySelectorAll('.ptrP-md button'),function(b){b.onclick=function(){v=rv();md=b.getAttribute('data-md');ga('ptr_pay_mode',{mode:md==='p'?'soft_pull':'self_select'});draw();};});
+    var pg=sh.querySelector('.ptrP-pqgo');if(pg)pg.onclick=function(){var x=rv();if(m==='%'&&x>100)m='$';P={t:t,m:m,v:x,c:1};save(P);saved=1;ga('ptr_pay_softpull_click',{open_source:src||'unknown'});try{sessionStorage.setItem('ptrPQret',location.pathname+location.search);}catch(z){}close();try{if(window.next&&window.next.router){window.next.router.push('/pre-qualify');return;}}catch(z){}location.href='/pre-qualify';};
+    [].forEach.call(sh.querySelectorAll('.tb'),function(b){b.onclick=function(){t=+b.getAttribute('data-t');v=rv();picked=true;if(wiz&&st===1){st=2;}draw();};});
+    [].forEach.call(sh.querySelectorAll('.sg button'),function(b){b.onclick=function(){var nm=b.getAttribute('data-m');if(nm!==m){m=nm;v=(m==='%')?20:2000;}else v=rv();draw();};});
+    var nx=sh.querySelector('.ptrP-nx');if(nx)nx.onclick=function(){v=rv();if(m==='%'&&v>100)m='$';if(st===2){P={t:t,m:m,v:v,c:1};save(P);saved=1;run();}st++;draw();};
+    var bk=sh.querySelector('.ptrP-bk');if(bk)bk.onclick=function(){v=rv();st--;draw();};
+    var go=sh.querySelector('.go');if(go)go.onclick=function(){var x=rv();if(m==='%'&&x>100)m='$';var first=!P.c,pt=P.t;P={t:t,m:m,v:x,c:1};save(P);saved=1;up();ga('ptr_pay_set',{credit_tier:TIERS[t][0],down_type:m==='%'?'percent':'dollars',down_value:x,first_time:first?'yes':'no',tier_changed:(first||pt!==t)?'yes':'no',open_source:src||'unknown',walkthrough:wiz?'yes':'no'});close();run();flash();};
+  }
+  function close(){if(!saved)ga('ptr_pay_close',{open_source:src||'unknown',walkthrough:wiz?'yes':'no',last_step:wiz?st:0});bg.remove();sh.remove();}
+  bg.onclick=close;draw();document.body.appendChild(bg);document.body.appendChild(sh);
+}
+/* Finance tab opens the picker instead of Motive's fixed-rate panel */
+document.addEventListener('click',function(e){var tb=e.target.closest&&e.target.closest('[role=tab]');if(tb&&/^\s*Finance\s*$/i.test(tb.textContent)){e.preventDefault();e.stopPropagation();sheet('payments_tab');}var ed=e.target.closest&&e.target.closest('.ptrP-ed');if(ed){e.preventDefault();var wz=!!ed.getAttribute('data-wiz');sheet(wz?(ed.getAttribute('data-src')||'change_my_rate'):'link_'+ed.textContent.trim().toLowerCase().replace(/\s+/g,'_'),wz);}var ct=e.target.closest&&e.target.closest('.ptrP-cta');if(ct)ga('ptr_pay_get_my_rate',{});},true);
+function priceIn(box){var lis=[].slice.call(box.querySelectorAll('*')).filter(function(x){return x.children.length===0&&/^\s*PATRIOT PRICE\s*$/i.test(x.textContent);});for(var k=0;k<lis.length;k++){var row=lis[k];for(var i=0;i<5&&row&&row!==box.parentElement;i++){var a=num(row.textContent);if(a)return a;row=row.parentElement;}}return 0;}
+function setT(el,t){if(el&&el.textContent!==t)el.textContent=t;}
+function setH(el,h){if(el&&el.__h!==h){el.innerHTML=h;el.__h=h;}}
+function setV(el,h){if(el&&el.innerHTML!==h)el.innerHTML=h;}
+window.ptrOpenRate=function(s){sheet('resume',true,s||1);};
+function run(){try{if(sessionStorage.getItem('ptrWizResume')&&!document.getElementById('ptrBD-sh')&&!document.getElementById('ptrP-sh')){var rs=+sessionStorage.getItem('ptrWizResume')||3;sessionStorage.removeItem('ptrWizResume');setTimeout(function(){if(!document.getElementById('ptrP-sh'))sheet('resume',true,rs);},350);}}catch(x){}
+  if(!upd)up();
+  [].forEach.call(document.querySelectorAll('[role=tab]'),function(tb){if(!tb.classList.contains('ptrP-tab')&&/^\s*Finance\s*$/i.test(tb.textContent))tb.classList.add('ptrP-tab');});
+  var boxes=document.querySelectorAll('[class*="PricingDisplay-module"][class*="__pricingDisplay"]');
+  var K=JSON.stringify(P)+'|'+chT();
+  [].forEach.call(boxes,function(box){
+    var c=box.__ptr,Kb=K+'|'+(box.getAttribute('data-ptr-tot')||'');
+    if(c&&c.k===Kb){if(c.l){if(c.l.isConnected&&box.contains(c.l)&&c.l.textContent===c.t&&c.l.classList.contains('ptrP-lab'))return;}else if(c.n===box.textContent.length)return;}
+    var lab=one(box);try{npNote(box,!lab&&priceIn(box)>0);}catch(x){}
+    if(lab&&!window.__ptrSeen){window.__ptrSeen=1;try{if(!sessionStorage.getItem('ptrPaySeen')){sessionStorage.setItem('ptrPaySeen','1');ga('ptr_pay_seen',{});}}catch(x){}}
+    box.__ptr=lab?{k:Kb,l:lab,t:lab.textContent}:{k:Kb,l:null,n:box.textContent.length};
+  });
+}
+/* 12/14/2026: no payments on cab & chassis trucks (Ram model codes DD = 3500 chassis cab, DP = 4500/5500; any make whose model/trim/body says chassis or cab-to-axle) */
+window.ptrIsCC=function(v){if(!v)return false;var mc=String(v.model_code||'').toUpperCase(),t=[v.model,v.trim,v.car_trim,v.body_type,v.body_subtype,v.series_detail].join(' ');return (/^D[DP]/.test(mc)&&/ram/i.test(String(v.make||'')))||/chassis|\bC\/C\b|\b\d{2,3}\s?(CA|C\.A\.)\b/i.test(t);};
+function npNote(box,on){var n=box.querySelector(':scope > .ptrNP');if(!on){if(n)n.remove();return;}if(n)return;var L=[].slice.call(box.children),at=null;for(var i=0;i<L.length;i++){var t=L[i].textContent||'';if(/PATRIOT PRICE|Tax, Title/i.test(t)&&L[i].tagName==='LI')at=L[i];}if(!at)return;n=document.createElement('li');n.className='ptrNP';n.innerHTML='<span>Payments May Be Available \u2013 Contact Dealer</span><button type="button" class="ptrNP-b">Ask About Payments \u25b8</button>';at.parentNode.insertBefore(n,at.nextSibling);}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.ptrNP-b');if(!b)return;e.preventDefault();e.stopPropagation();ga('ptr_ask_payments',{});if(window.ptrAskPay)window.ptrAskPay(b);else location.href='/contact';},true);
+function one(box){{
+    var leaves=[].slice.call(box.querySelectorAll('div,span,p'));
+    var lab=leaves.filter(function(x){return x.classList.contains('ptrP-lab')||(x.children.length===0&&/^\s*\$[\d,]+\/mo\s*$/.test(x.textContent));})[0];
+    if(!lab)return null;
+    var row=lab.parentElement;var rpt=(lab.parentNode.querySelector(':scope > .ptrP-rate')||{}).textContent||'';for(var i=0;i<3&&row&&!row.querySelector('.ptrP-val')&&!/(down|APR)/i.test(row.textContent.replace(lab.textContent,'').replace(rpt,''));i++)row=row.parentElement;
+    if(!row)return null;
+    var val=row.querySelector('.ptrP-val')||[].slice.call(row.querySelectorAll('div,span,p')).filter(function(x){return x.children.length===0&&x!==lab&&/down|APR/i.test(x.textContent);})[0];
+    var v=veh(box)||veh(lab);if(window.ptrIsCC(v)){var cl=lab.closest('li')||lab.parentElement;if(cl&&cl.style.display!=='none')cl.style.display='none';box.setAttribute('data-ptr-nopay','1');return null;}var y=v&&(v.make_year||v.year);var g=grp(y);var price=priceIn(box);
+    if(!g||!price)return null;
+    lab.classList.add('ptrP-lab');if(val)val.classList.add('ptrP-val');
+    if(row.style.height!=='auto'){row.style.setProperty('height','auto','important');row.style.setProperty('min-height','0','important');row.style.setProperty('max-height','none','important');row.style.setProperty('flex-wrap','nowrap','important');}
+    var extra=row.querySelector('.ptrP-x');if(!extra){extra=document.createElement('div');extra.className='ptrP-x';row.appendChild(extra);}
+    var down=P.m==='%'?price*P.v/100:P.v;var tot=+box.getAttribute('data-ptr-tot')||0,otd=box.getAttribute('data-ptr-otd')==='1';var amt=(tot||price)-down;
+    var rp=lab.parentNode.querySelector(':scope > .ptrP-rate');
+    if(amt<MINFIN){if(rp)rp.remove();lab.classList.remove('ptrP-big');setT(lab,'Contact us');setT(val,money(down)+' down leaves less than '+money(MINFIN)+' to finance.');setH(extra,'<button class="ptrP-ed" type="button">Change terms</button>');return lab;}
+    var reb=P.t===4,mx=reb?Math.min(72,g.term):g.term,TL=[36,48,60,72,84].filter(function(x){return x<=mx;}),ct=chT(),term=ct?(TL.filter(function(x){return x<=ct;}).pop()||TL[TL.length-1]):TL[TL.length-1],apr=reb?18:bandApr(g,P.t,term);lab.classList.toggle('ptrP-big',!!P.c);setT(lab,moneyF(pmt(amt,apr,term))+'/mo');
+    var srp=true;/* 12/14: no APR pill anywhere; APR is bold in the line under the payment */if(srp&&rp){rp.remove();rp=null;}if(!rp&&!srp){rp=document.createElement('button');rp.type='button';rp.className='ptrP-ed ptrP-rate';rp.setAttribute('data-wiz','1');rp.setAttribute('data-src','rate_badge');rp.setAttribute('aria-label','Change my rate');lab.parentNode.insertBefore(rp,lab);}
+    var rh='<b>'+apr.toFixed(2)+'%</b> APR'+(reb?' est.':'')+' <span>\u270e</span>';if(rp&&rp.__h!==rh){rp.innerHTML=rh;rp.__h=rh;}
+    setV(val,money(down)+' down'+(tot?' on '+(otd?'est. out-the-door ':'your deal ')+money(tot):'')+', '+term+' months at <b class="ptrP-apr">'+apr.toFixed(2)+'% APR</b> \u00b7 '+TIERS[P.t][0]+' credit ('+TIERS[P.t][1]+')'+(function(){try{var q=JSON.parse(localStorage.getItem('ptrPQ')||'null');return q&&q.t===P.t?' \u00b7 from your pre-qualification':'';}catch(x){return '';}})());
+    setH(extra,'<div class="ptrP-note">'+NOTE+'</div>'+(reb?'<a class="ptrP-cta ptrP-cta2" href="/pre-qualify">Get My Real Rate \u25B8</a>':'')+'<button class="ptrP-ed ptrP-btn" type="button">'+(P.c?'Change My Payment \u25B8':'Personalize My Payment \u25B8')+'</button>');
+    return lab;
+  }
+}
+var q=0;function go(){q=0;try{run();}catch(e){}}function sch(){if(q)return;q=1;if(window.requestAnimationFrame)requestAnimationFrame(go);else setTimeout(go,16);}
+function mine(n){n=n&&n.nodeType===3?n.parentElement:n;return !!(n&&n.closest&&n.closest('.ptrP-x,.ptrP-rate,.ptrNP,#ptrP-sh,#ptrP-toast,#ptrP-bg'));}
+try{new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){if(!mine(ms[i].target)){sch();return;}}}).observe(document.body,{childList:true,subtree:true,characterData:true});}catch(e){}
+sch();setTimeout(sch,1500);
+})();
+
+}catch(e){try{console.warn('PTR module 11354',e)}catch(_){}}
+/* [11363] */
+try{
+(function(){if(window.__ptrPQ)return;window.__ptrPQ=1;
+/* PTR Pre-qual -> rate sheet tier (12/13/2026).
+   Motive's pre-qualify form (700Credit QuickQualify soft pull) returns the customer's credit score to the browser
+   and then shows Motive's built-in national-average ranges/APRs. This tag reads the score from that response and:
+   1) sets the customer's payment tier on our payments (ptrPay.t) to the matching Tinker rate sheet tier (sheet 73);
+   2) rewrites Motive's stored range/APR (localStorage "user") to our tier and rate;
+   3) swaps the range shown on the result screen for our tier label.
+   Only the tier is saved, never the score. Rollback: disable this tag. */
+var TIERS=[['Excellent','740+'],['Very Good','700-739'],['Good','660-699'],['Fair','625-659'],['Rebuilding','624 or below']];
+var RANGE=['740-850','700-739','660-699','625-659','300-624'];
+var NEWAPR=[5.99,6.99,10.24,11.74,18],USEDAPR=[6.69,7.69,10.94,12.44,18];
+var MOT=[[760,850],[720,759],[660,719],[620,659],[580,619],[300,579]];
+function tier(s){return s>=740?0:s>=700?1:s>=660?2:s>=625?3:4;}
+function apply(score){var s=parseInt(score,10);if(!(s>=300&&s<=850))return;var t=tier(s);
+  try{var p=JSON.parse(localStorage.getItem('ptrPay')||'null')||{t:0,m:'%',v:20};p.t=t;p.c=1;localStorage.setItem('ptrPay',JSON.stringify(p));localStorage.setItem('ptrPQ',JSON.stringify({t:t,d:Date.now()}));}catch(e){}
+  try{window.dispatchEvent(new Event('ptrpay'));}catch(e){}
+  try{gtag('event','ptr_prequal_tier',{tier:TIERS[t][0]});}catch(e){}
+  setTimeout(function(){if(document.getElementById('ptrPQb'))return;var ret='/inventory';try{ret=sessionStorage.getItem('ptrPQret')||ret;}catch(e){}
+    var b=document.createElement('div');b.id='ptrPQb';b.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:2147483602;background:#fff;border-top:2px solid #1a7f37;box-shadow:0 -4px 14px rgba(0,0,0,.2);padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px));font-family:inherit;text-align:center';
+    b.innerHTML='<div style="font-size:14px;font-weight:700;color:#1a7f37;margin-bottom:8px">\u2713 Your payments now use your '+TIERS[t][0]+' ('+TIERS[t][1]+') rate.</div><a href="'+ret.replace(/"/g,'')+'" style="display:block;padding:12px;border-radius:10px;background:#d84022;color:#fff;font-weight:800;font-size:16px;text-decoration:none">Back to vehicles \u25b8</a>';
+    document.body.appendChild(b);try{sessionStorage.removeItem('ptrPQret');}catch(e){}},1500);
+  var mr=MOT.filter(function(r){return s>=r[0]&&s<=r[1];})[0],ms=mr?mr[0]+'-'+mr[1]:'';
+  /* Motive saves its own range/APR to localStorage "user" right after this response; overwrite it a few times */
+  var lab=TIERS[t][0]+' ('+TIERS[t][1]+')',n=0;
+  var iv=setInterval(function(){n++;
+    try{var u=JSON.parse(localStorage.getItem('user')||'null');if(u&&(u.credit_range!==RANGE[t]||!u.apr||u.apr.new!==NEWAPR[t])){u.credit_range=RANGE[t];u.apr={new:NEWAPR[t],used:USEDAPR[t]};localStorage.setItem('user',JSON.stringify(u));}}catch(e){}
+    if(ms){var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),x;while((x=w.nextNode())){var v=x.nodeValue;if(v&&v.indexOf(ms)>=0&&!(x.parentElement&&x.parentElement.closest('script,style')))x.nodeValue=v.replace(ms,lab);}}
+    if(n>=40)clearInterval(iv);},250);
+}
+function look(d){if(!d||typeof d!=='object')return;var o=d.data&&typeof d.data==='object'&&!Array.isArray(d.data)?d.data:d;
+  if(('lead_id' in o||'lead' in o)&&o.credit_score!=null&&o.credit_score!=='')apply(o.credit_score);}
+function onTxt(t){if(!t||t.indexOf('credit_score')<0)return;try{look(JSON.parse(t));}catch(e){}}
+try{var of=window.fetch;if(of&&!of.__ptrPQ){var nf=function(a,b){var pr=of.apply(this,arguments);var mth=((b&&b.method)||(a&&a.method)||'GET').toUpperCase();if(mth!=='POST')return pr;try{pr.then(function(r){try{if(r&&/json/i.test(r.headers.get('content-type')||''))r.clone().text().then(onTxt,function(){});}catch(e){}},function(){});}catch(e){}return pr;};nf.__ptrPQ=1;window.fetch=nf;}}catch(e){}
+try{var XO=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m){try{if(String(m).toUpperCase()==='POST')this.addEventListener('load',function(){try{if(this.responseType===''||this.responseType==='text')onTxt(this.responseText);else if(this.responseType==='json')look(this.response);}catch(e){}});}catch(e){}return XO.apply(this,arguments);};}catch(e){}
+window.__ptrPQtest=function(s){apply(s);};
+})();
+
+}catch(e){try{console.warn('PTR module 11363',e)}catch(_){}}
+/* [11350] */
+try{
+(function(){if(window.__ptrSpxGap)return;window.__ptrSpxGap=1;var P=/^[/](new-car-specials-mcalester-ok|ram-truck-specials-mcalester-ok|jeep-specials-mcalester-ok|used-car-specials-mcalester-ok|car-specials-mcalester-ok)[/]?$/;setInterval(function(){if(!P.test(location.pathname))return;var m=window.matchMedia('(max-width: 767px)').matches;[].forEach.call(document.querySelectorAll('.ccc-pg-sections [class*="Inventory-module"][class*="__page"]'),function(e){if(m){if(e.style.marginTop!=='8px')e.style.setProperty('margin-top','8px','important');}else if(e.style.marginTop==='8px'){e.style.removeProperty('margin-top');}});},600);})();
+}catch(e){try{console.warn('PTR module 11350',e)}catch(_){}}
+/* [11174] */
+try{
+(function(){if(window.__ptrHT)return;window.__ptrHT=1;var MAP={'under-25k':'/cars/used-inventory','ram-hd':'/cars/new-inventory','prequal':'/pre-qualify','trade':'/trade-valuation','service':'/service','specials':'/car-specials-mcalester-ok'};function key(a){var c=(a.className||'').toString();if(c.indexOf('GroupCTA')<0&&c.indexOf('FilterButton')<0)return null;var t=(a.innerText||'').replace(/\s+/g,' ').trim();if(/Under \$?25K/i.test(t))return 'under-25k';if(/RAM 2500\/3500/i.test(t))return 'ram-hd';if(/^Get Pre-Qualified$/i.test(t))return 'prequal';if(/^Value Your Trade$/i.test(t))return 'trade';if(/^Schedule Service$/i.test(t))return 'service';if(/^Manager.s Specials$/i.test(t))return 'specials';return null;}function nav(u,rep){try{if(window.next&&window.next.router){if(rep)window.next.router.replace(u);else window.next.router.push(u);return;}}catch(x){}if(rep)location.replace(u);else location.href=u;}document.addEventListener('click',function(e){if(location.pathname!=='/')return;if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey)return;var a=e.target.closest&&e.target.closest('a');if(!a||!a.closest('main'))return;var k=key(a);if(!k)return;var h=a.getAttribute('href');if(!h)return;try{sessionStorage.setItem('ptrGoTo',h);}catch(x){return;}e.preventDefault();e.stopPropagation();if(e.stopImmediatePropagation)e.stopImmediatePropagation();nav('/go-home-'+k,false);},true);function chk(){var p=location.pathname.replace(/\/$/,'');if(p.indexOf('/go-home-')!==0)return;if(window.__ptrGoP===location.href)return;window.__ptrGoP=location.href;var t=null;try{t=sessionStorage.getItem('ptrGoTo');sessionStorage.removeItem('ptrGoTo');}catch(x){}if(!t)t=MAP[p.slice(9)]||'/';setTimeout(function(){nav(t,true);},700);}(window.ptrReg||function(f){(window.__ptrQ=window.__ptrQ||[]).push(f);})(chk);if(document.readyState!=='loading')chk();else document.addEventListener('DOMContentLoaded',chk);setInterval(chk,500);})();
+}catch(e){try{console.warn('PTR module 11174',e)}catch(_){}}
+function __ptrLazy(){
+/* [11085] */
+try{
+(function(){
+if(window.__ptrLeadBar)return;window.__ptrLeadBar=1;
+var CSS='#ptr-lb{position:fixed;left:0;right:0;bottom:0;z-index:45;display:none;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));background:#fff;box-shadow:0 -4px 12px rgba(0,0,0,.18);box-sizing:border-box}'+
+'#ptr-lb.on{display:flex}#ptr-lb a{flex:1 1 0;display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:8px 6px;border-radius:8px;font-family:inherit;font-weight:700;font-size:15px;line-height:1.2;text-decoration:none!important}'+
+'#ptr-lb .a1{background:#C8102E;color:#fff!important}#ptr-lb .a2{background:#0A3161;color:#fff!important}'+
+'html.ptr-lb-on body{padding-bottom:72px!important}'+
+'html.ptr-lb-on [class*="FloatingChatButton-module"]{bottom:76px!important}html.ptr-lb-on [class*="FloatingChat-module"][class*="chatCtn"]{bottom:76px!important}html.ptr-lb-on .ca-banner-floater-wrap{bottom:76px!important}'+
+'#ptr-lbd{display:none;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;background:#0A3161;color:#fff;padding:10px 44px 10px 14px;position:relative;font-family:inherit;font-size:15px;line-height:1.35}'+
+'#ptr-lbd.on{display:flex}#ptr-lbd a.b{background:#C8102E;color:#fff!important;text-decoration:none!important;font-weight:700;padding:8px 16px;border-radius:6px;white-space:nowrap}'+
+'#ptr-lbd button{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:transparent;border:0;color:#fff;font-size:22px;line-height:1;cursor:pointer;padding:4px 8px}'+
+'@media(min-width:1024px){#ptr-lb{display:none!important}html.ptr-lb-on body{padding-bottom:0!important}}@media(max-width:1023px){#ptr-lbd{display:none!important}}';
+function onPage(){var p=location.pathname.replace(/\/$/,'');return p==='/inventory'||/^\/cars\/[^\/]+$/.test(p);}
+function css(){if(!document.getElementById('ptr-lb-css')){var s=document.createElement('style');s.id='ptr-lb-css';s.textContent=CSS;(document.head||document.documentElement).appendChild(s);}}
+var closed=false;try{closed=sessionStorage.getItem('ptrLbdX')==='1';}catch(e){}
+function ensure(){
+ var on=onPage()&&!!document.querySelector('#ptrNR,#ptr-nr');/* 12/14/2026: Find My Vehicle bar only when a search returns 0 vehicles */
+ document.documentElement.classList.toggle('ptr-lb-on',on);
+ var b=document.getElementById('ptr-lb'),d=document.getElementById('ptr-lbd');
+ if(!on){if(b)b.classList.remove('on');if(d)d.classList.remove('on');return;}
+ css();
+ if(!b){b=document.createElement('div');b.id='ptr-lb';b.setAttribute('role','region');b.setAttribute('aria-label','Find my vehicle');
+  b.innerHTML='<a class="a1" href="/find-my-vehicle">Find My Vehicle</a><a class="a2" href="/trade-valuation">Value My Trade</a>';document.body.appendChild(b);}
+ b.classList.add('on');
+ var m=document.querySelector('main');
+ if(m&&!closed){
+  if(!d){d=document.createElement('div');d.id='ptr-lbd';d.setAttribute('role','note');
+   d.innerHTML='<span><strong>Don&#39;t see exactly what you want?</strong> Tell us and a real person will find it for you, fast.</span><a class="b" href="/find-my-vehicle">Find My Vehicle</a><button type="button" aria-label="Close">&times;</button>';
+   d.querySelector('button').addEventListener('click',function(){closed=true;try{sessionStorage.setItem('ptrLbdX','1');}catch(e){}d.remove();});}
+  if(d.parentNode!==m){var h=document.getElementById('ptr-hol');if(h&&h.parentNode===m)m.insertBefore(d,h.nextSibling);else m.insertBefore(d,m.firstChild);}
+  d.classList.add('on');
+ }
+}
+(window.ptrReg||function(f){(window.__ptrQ=window.__ptrQ||[]).push(f);})(ensure);
+if(document.body)ensure();else document.addEventListener('DOMContentLoaded',ensure);
+setTimeout(ensure,1500);
+
+var NRC='#ptr-nr{grid-column:1/-1;justify-self:center;width:100%;margin:16px auto;max-width:640px;background:#fff;border:2px solid #0A3161;border-radius:12px;padding:20px 18px;text-align:center;font-family:inherit;box-sizing:border-box}#ptr-nr h3{margin:0 0 6px;font-size:21px;color:#0A3161;line-height:1.25}#ptr-nr p{margin:0 0 14px;font-size:15px;line-height:1.45;color:#222}#ptr-nr .r{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}#ptr-nr a{flex:1 1 180px;max-width:260px;display:block;padding:12px 10px;border-radius:8px;font-weight:700;text-decoration:none!important;font-size:15px}#ptr-nr .x1{background:#C8102E;color:#fff!important}#ptr-nr .x2{background:#0A3161;color:#fff!important}';
+function want(){var u='';try{u=decodeURIComponent(location.search);}catch(e){u=location.search;}var mk=(u.match(/"make":\{"value":\{"([^"]+)":true/)||[])[1]||'',md=(u.match(/"model":\{"value":\{"([^"]+)":true/)||[])[1]||'';return (mk+' '+md).replace(/\+/g,' ').trim();}
+function noRes(){
+ var h=null,hs=document.querySelectorAll('main h3');for(var i=0;i<hs.length;i++){if(/don.t have any vehicles that match/i.test(hs[i].textContent)){h=hs[i];break;}}
+ var ex=document.getElementById('ptr-nr');
+ if(!h){if(ex)ex.remove();return;}
+ var box=h.closest('[class*="EndCard-module"][class*="__container"]')||h.parentElement;if(!box)return;
+ if(ex&&ex.nextSibling===box)return;if(ex)ex.remove();
+ if(!document.getElementById('ptr-nr-css')){var s=document.createElement('style');s.id='ptr-nr-css';s.textContent=NRC;document.head.appendChild(s);}
+ var w=want();var d=document.createElement('div');d.id='ptr-nr';
+ d.innerHTML='<h3>'+(w?'Looking for a '+w.replace(/[<>&"]/g,'')+'? We\'ll find it.':'Can\'t find it? We\'ll find it for you.')+'</h3><p>Tell us what you want. We check new arrivals, trade-ins and our sister stores, and a real person gets back to you fast.</p><div class="r"><a class="x1" href="/find-my-vehicle">Find My Vehicle</a><a class="x2" href="/trade-valuation">Value My Trade</a></div>';
+ box.parentNode.insertBefore(d,box);
+}
+(window.ptrReg||function(f){(window.__ptrQ=window.__ptrQ||[]).push(f);})(noRes);
+setTimeout(noRes,1500);setTimeout(noRes,4000);
+})();
+
+}catch(e){try{console.warn('PTR module 11085',e)}catch(_){}}
+/* [11034] */
+try{
+(function(){var start=new Date('2026-12-24T06:00:00Z'),end=new Date('2026-12-26T06:00:00Z'),now=new Date();if(now<start||now>=end)return;function add(){if(document.getElementById('ptr-hol'))return;var m=document.querySelector('main');if(!m)return;var d=document.createElement('div');d.id='ptr-hol';d.setAttribute('role','note');d.style.cssText='background:#0b2a4a;color:#fff;text-align:center;font:600 14px/1.35 system-ui,-apple-system,sans-serif;padding:8px 12px;';d.textContent='Holiday hours: we close at 2pm on Christmas Eve (Dec 24) and are closed Christmas Day (Dec 25).';m.insertBefore(d,m.firstChild);}add();var n=0,t=setInterval(function(){add();if(++n>20||new Date()>=end){clearInterval(t);if(new Date()>=end){var e=document.getElementById('ptr-hol');if(e)e.remove();}}},1500);})();
+
+}catch(e){try{console.warn('PTR module 11034',e)}catch(_){}}
+/* [11089] */
+try{
+(function(){
+if(window.__ptrDest)return;window.__ptrDest=1;
+var PH='(Including Destination Charges)';
+function css(){if(document.getElementById('ptr-dest-css'))return;var s=document.createElement('style');s.id='ptr-dest-css';s.textContent='.ptr-dest{font-size:.78em!important;font-weight:400!important;font-style:normal;white-space:nowrap}';(document.head||document.documentElement).appendChild(s);}
+function fix(){
+ var root=document.body;if(!root)return;
+ var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){return n.nodeValue&&n.nodeValue.indexOf(PH)>-1&&n.nodeValue.indexOf('MSRP')>-1?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP;}});
+ var list=[],n;while((n=w.nextNode()))list.push(n);
+ if(!list.length)return;css();
+ for(var i=0;i<list.length;i++){var t=list[i],p=t.parentNode;if(!p)continue;
+  var nx=t.nextSibling;if(nx&&nx.className==='ptr-dest')nx.remove();
+  t.nodeValue=t.nodeValue.replace(' '+PH,' ').replace(PH,'');
+  var s=document.createElement('span');s.className='ptr-dest';s.textContent=PH;p.insertBefore(s,t.nextSibling);}
+}
+(window.ptrReg||function(f){(window.__ptrQ=window.__ptrQ||[]).push(f);})(fix);
+if(document.body)fix();setTimeout(fix,1500);setTimeout(fix,4000);
+})();
+
+}catch(e){try{console.warn('PTR module 11089',e)}catch(_){}}
+/* [11091] */
+try{
+(function(){
+if(window.__ptrPgModal)return;window.__ptrPgModal=1;
+var HIDE='header,nav,footer,[class*="InfoBar-module"],[class*="NavBar-module"],[class*="Footer-module"],[class*="FloatingChat"],#ptr-lb,#ptr-lbd,#ptr-mbar,#ptr-hol,.ca-cookieconsent,[class*="SkipLink"]{display:none!important}body{padding:0!important}main{padding-top:0!important;margin-top:0!important}';
+function open(url){
+ var o=document.createElement('div');
+ o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','The Patriot Pledge');
+ o.style.cssText='position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:12px';
+ o.innerHTML='<div style="position:relative;background:#fff;border-radius:14px;width:100%;max-width:760px;height:88vh;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.35)"><button type="button" aria-label="Close" style="position:absolute;top:8px;right:10px;z-index:2;width:36px;height:36px;border-radius:50%;border:0;background:#f1f1f1;font-size:24px;line-height:36px;cursor:pointer;color:#333">&times;</button><iframe title="The Patriot Pledge" src="'+url+'" style="width:100%;height:100%;border:0;display:block"></iframe></div>';
+ function close(){o.remove();document.removeEventListener('keydown',k);document.documentElement.style.overflow='';}
+ function k(e){if(e.key==='Escape')close();}
+ o.addEventListener('click',function(e){if(e.target===o||e.target.getAttribute('aria-label')==='Close')close();});
+ document.addEventListener('keydown',k);document.documentElement.style.overflow='hidden';
+ var f=o.querySelector('iframe');
+ f.addEventListener('load',function(){try{var d=f.contentDocument;var s=d.createElement('style');s.textContent=HIDE;d.head.appendChild(s);var b=d.createElement('base');b.target='_top';d.head.appendChild(b);d.addEventListener('click',function(ev){var a=ev.target&&ev.target.closest&&ev.target.closest('a[href]');if(a&&!/^(#|javascript:|tel:|mailto:)/i.test(a.getAttribute('href'))){ev.preventDefault();window.top.location.href=a.href;}},true);var t=0,iv=setInterval(function(){try{if(!d.getElementById('ptr-pg-hide')){var s2=d.createElement('style');s2.id='ptr-pg-hide';s2.textContent=HIDE;d.head.appendChild(s2);}}catch(e){}if(++t>10)clearInterval(iv);},800);}catch(e){}});
+ document.body.appendChild(o);
+}
+document.addEventListener('click',function(e){
+ var a=e.target&&e.target.closest&&e.target.closest('a[href*="ptr-modal=1"]');if(!a)return;
+ e.preventDefault();e.stopPropagation();
+ var u=a.getAttribute('href').replace(/([?&])ptr-modal=1&?/,'$1').replace(/[?&]$/,'');
+ open(u+(u.indexOf('?')>-1?'&':'?')+'embed=1');
+},true);
+})();
+
+}catch(e){try{console.warn('PTR module 11091',e)}catch(_){}}
+}
+if(document.readyState==='complete')setTimeout(__ptrLazy,0);else window.addEventListener('load',function(){setTimeout(__ptrLazy,0);});
+})();
