@@ -151,16 +151,15 @@
 
   /* ---------- entry point for people we don't know yet ---------- */
   function chip(){
-    if(getC()||document.querySelector('.ptrCX-chip'))return;
-    var srp=/^\/(cars|inventory)\b/.test(location.pathname)&&location.pathname.indexOf('/inventory/')!==0;
-    var vdp=location.pathname.indexOf('/inventory/')===0;
-    if(!vdp)return; /* vehicle pages only, per Brian 12/17 - no chip on SRP */
-    var host=srp?(document.querySelector('main h1')||document.querySelector('h1')):(document.querySelector('[class*="PricingDisplay-module"][class*="__pricingDisplay"]'));
-    if(!host)return;
-    var b=document.createElement('button');b.type='button';b.className='ptrCX-chip';b.innerHTML='\u2728 Customize Your Experience \u25B8';
-    b.onclick=function(){cxForm();};
-    if(srp)host.parentNode.insertBefore(b,host.nextSibling);else host.parentNode.insertBefore(b,host);
-    ga('ptr_cx_chip_seen',{type:srp?'srp':'vdp'});
+    if(getC()){[].slice.call(document.querySelectorAll('.ptrCX-chip')).forEach(function(x){x.remove();});return;}
+    if(location.pathname.indexOf('/inventory/')!==0)return; /* vehicle pages only, per Brian 12/17 - no chip on SRP */
+    /* a VDP has two price boxes (one hidden by layout); put the button above each so whichever shows has it */
+    [].slice.call(document.querySelectorAll('[class*="PricingDisplay-module"][class*="__pricingDisplay"]')).forEach(function(host){
+      if(host.__ptrCXchip||!host.parentNode)return;host.__ptrCXchip=1;
+      var b=document.createElement('button');b.type='button';b.className='ptrCX-chip';b.innerHTML='\u2728 Customize Your Experience \u25B8';
+      b.onclick=function(){cxForm();};host.parentNode.insertBefore(b,host);
+      if(!chip.seen){chip.seen=1;ga('ptr_cx_chip_seen',{type:'vdp'});}
+    });
   }
 
   /* ---------- run ---------- */
