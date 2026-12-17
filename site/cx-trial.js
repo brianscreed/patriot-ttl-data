@@ -154,7 +154,7 @@
     if(getC()||document.querySelector('.ptrCX-chip'))return;
     var srp=/^\/(cars|inventory)\b/.test(location.pathname)&&location.pathname.indexOf('/inventory/')!==0;
     var vdp=location.pathname.indexOf('/inventory/')===0;
-    if(!srp&&!vdp)return;
+    if(!vdp)return; /* vehicle pages only, per Brian 12/17 - no chip on SRP */
     var host=srp?(document.querySelector('main h1')||document.querySelector('h1')):(document.querySelector('[class*="PricingDisplay-module"][class*="__pricingDisplay"]'));
     if(!host)return;
     var b=document.createElement('button');b.type='button';b.className='ptrCX-chip';b.innerHTML='\u2728 Customize Your Experience \u25B8';
