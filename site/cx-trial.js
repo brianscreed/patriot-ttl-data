@@ -33,7 +33,7 @@
 
   /* ---------- styles ---------- */
   var css=document.createElement('style');
-  css.textContent='.ptrCX-ov{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:2147483000;display:flex;align-items:flex-end;justify-content:center}'+
+  css.textContent='.ptrCX-ov{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:2147483647;display:flex;align-items:flex-end;justify-content:center}'+
   '@media(min-width:768px){.ptrCX-ov{align-items:center}}'+
   '.ptrCX-sh{background:#fff;width:100%;max-width:460px;max-height:92vh;overflow:auto;border-radius:16px 16px 0 0;padding:22px 20px 18px;box-shadow:0 -6px 30px rgba(0,0,0,.25);font-family:inherit;color:#222}'+
   '@media(min-width:768px){.ptrCX-sh{border-radius:14px}}'+
