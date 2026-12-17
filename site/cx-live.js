@@ -114,7 +114,7 @@
     who.querySelector('a').onclick=function(e){e.preventDefault();clearC();location.reload();};
     fm.insertBefore(who,fm.firstChild);
     [].slice.call(fm.querySelectorAll('*')).forEach(function(el){if(/^how should we reach you\??$/i.test(el.textContent.trim())&&![].some.call(el.children,function(k){return /how should we reach you/i.test(k.textContent);}))el.classList.add('ptrCX-hide');});
-    var dlg=fm,h=null;for(var up=0;up<8&&dlg&&!h;up++){dlg=dlg.parentElement;h=dlg&&dlg.querySelector('h1,h2,h3,h4');}
+    var dlg=fm.closest('[role=dialog],[aria-modal=true],dialog'),h=null;if(dlg){var vis=function(x){return x.offsetParent!==null;};h=[].slice.call(fm.querySelectorAll('h1,h2,h3,h4,h5')).filter(vis)[0]||[].slice.call(dlg.querySelectorAll('h2,h3,h4,h5')).filter(function(x){return vis(x)&&!/^questions on price\??$/i.test(x.textContent.trim());})[0]||null;}
     if(h&&!h.__ptrCX){h.__ptrCX=1;var t=h.textContent.trim();if(t&&t.indexOf(cap(c.f))<0)h.textContent=cap(c.f)+', '+t.charAt(0).toLowerCase()+t.slice(1);}
     ga('ptr_cx_prefill',{page:location.pathname});
   }
