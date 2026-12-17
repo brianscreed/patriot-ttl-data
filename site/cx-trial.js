@@ -1,0 +1,174 @@
+/* PATRIOT CX TRIAL 12/17/2026 - "Customize Your Experience" (one lead form, then prefilled one-tap forms + name personalization).
+   Off unless this browser opted in with ?ptrcx=1 (turn off with ?ptrcx=0). Tulsa (141) only. */
+(function(){
+  try{if(window.top!==window)return;}catch(e){return;}
+  var Q=location.search;
+  try{
+    if(/[?&]ptrcx=1/.test(Q))localStorage.setItem('ptrCX','1');
+    if(/[?&]ptrcx=0/.test(Q)){localStorage.removeItem('ptrCX');localStorage.removeItem('ptrCXc');}
+    if(localStorage.getItem('ptrCX')!=='1')return;
+  }catch(e){return;}
+
+  var RED='#D84022',NAVY='#0A3161';
+  function ga(n,p){try{window.gtag&&gtag('event',n,p||{});}catch(e){}try{(window.dataLayer=window.dataLayer||[]).push(Object.assign({event:n},p||{}));}catch(e){}}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function cap(s){s=String(s||'').trim();return s?s.charAt(0).toUpperCase()+s.slice(1):'';}
+
+  /* ---------- contact memory (shared with Build My Deal + Motive's own "user") ---------- */
+  function getC(){
+    var c=null;
+    try{c=JSON.parse(localStorage.getItem('ptrCXc')||'null');}catch(e){}
+    if(!c){try{var b=JSON.parse(localStorage.getItem('ptrBMD')||'{}');if(b.c&&b.c.f)c={f:b.c.f,l:b.c.l,p:b.c.p,e:b.c.e||'',z:b.c.z||b.zip||''};}catch(e){}}
+    if(!c){try{var u=JSON.parse(localStorage.getItem('user')||'{}');var p=String(u.phone||'').replace(/\D/g,'');if(u.first_name&&p.length>=10)c={f:u.first_name,l:u.last_name||'',p:p.slice(-10),e:u.email||'',z:u.zip||''};}catch(e){}}
+    return c;
+  }
+  function setC(c){
+    try{localStorage.setItem('ptrCXc',JSON.stringify(c));}catch(e){}
+    try{var b=JSON.parse(localStorage.getItem('ptrBMD')||'{}');b.c={f:c.f,l:c.l,p:c.p,e:c.e};if(c.z){b.c.z=c.z;if(!b.zip)b.zip=c.z;}localStorage.setItem('ptrBMD',JSON.stringify(b));}catch(e){}
+    try{var u=JSON.parse(localStorage.getItem('user')||'{}');u.first_name=c.f;u.last_name=c.l;u.phone=c.p;u.email=c.e;if(c.z)u.zip=c.z;localStorage.setItem('user',JSON.stringify(u));}catch(e){}
+  }
+  function clearC(){try{localStorage.removeItem('ptrCXc');var b=JSON.parse(localStorage.getItem('ptrBMD')||'{}');delete b.c;localStorage.setItem('ptrBMD',JSON.stringify(b));localStorage.removeItem('user');}catch(e){}}
+  function nm(){var c=getC();return c?cap(c.f):'';}
+  function masked(p){p=String(p||'');return p.length===10?'('+p.slice(0,3)+') •••-'+p.slice(6):'';}
+
+  /* ---------- styles ---------- */
+  var css=document.createElement('style');
+  css.textContent='.ptrCX-ov{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:2147483000;display:flex;align-items:flex-end;justify-content:center}'+
+  '@media(min-width:768px){.ptrCX-ov{align-items:center}}'+
+  '.ptrCX-sh{background:#fff;width:100%;max-width:460px;max-height:92vh;overflow:auto;border-radius:16px 16px 0 0;padding:22px 20px 18px;box-shadow:0 -6px 30px rgba(0,0,0,.25);font-family:inherit;color:#222}'+
+  '@media(min-width:768px){.ptrCX-sh{border-radius:14px}}'+
+  '.ptrCX-sh h3{margin:0 0 6px;font-size:22px;line-height:1.2;color:'+NAVY+'}.ptrCX-sh p.s{margin:0 0 14px;font-size:15px;line-height:1.45;color:#444}'+
+  '.ptrCX-sh label{display:block;font-size:13px;font-weight:700;margin:10px 0 4px;color:#333}.ptrCX-sh input,.ptrCX-sh textarea{width:100%;box-sizing:border-box;border:1px solid #bbb;border-radius:8px;padding:12px;font-size:16px;min-height:44px}'+
+  '.ptrCX-sh .r2{display:flex;gap:10px}.ptrCX-sh .r2>div{flex:1}'+
+  '.ptrCX-sh .go{display:block;width:100%;margin:16px 0 8px;background:'+RED+';color:#fff;border:0;border-radius:10px;padding:14px;font-size:17px;font-weight:800;min-height:48px;cursor:pointer}'+
+  '.ptrCX-sh .er{color:#b00020;font-size:14px;margin-top:8px;display:none}.ptrCX-sh .ft{font-size:11.5px;line-height:1.4;color:#666}.ptrCX-sh .rp{font-size:13px;color:#2e7d32;font-weight:700;text-align:center;margin:4px 0 8px}'+
+  '.ptrCX-x{float:right;background:none;border:0;font-size:26px;line-height:1;color:#666;cursor:pointer;margin:-8px -6px 0 8px}'+
+  '.ptrCX-who{background:#f3f6fa;border:1px solid #dbe3ee;border-radius:10px;padding:10px 12px;font-size:14px;margin:0 0 12px;color:#222}.ptrCX-who a{color:'+NAVY+';font-weight:700;margin-left:6px;cursor:pointer;text-decoration:underline}'+
+  '.ptrCX-chip{display:flex;align-items:center;justify-content:center;gap:8px;margin:10px auto;max-width:640px;background:'+NAVY+';color:#fff;border:0;border-radius:999px;padding:12px 18px;font-size:15px;font-weight:800;cursor:pointer;min-height:44px}'+
+  '.ptrCX-hide{display:none!important}';
+  document.head.appendChild(css);
+
+  /* ---------- the one form: Customize Your Experience ---------- */
+  function sheet(html,bind){
+    var ov=document.createElement('div');ov.className='ptrCX-ov';ov.innerHTML='<div class="ptrCX-sh" role="dialog" aria-modal="true">'+html+'</div>';
+    document.body.appendChild(ov);var sh=ov.firstChild;
+    function close(){ov.remove();}
+    ov.addEventListener('click',function(e){if(e.target===ov)close();});
+    var x=sh.querySelector('.ptrCX-x');if(x)x.onclick=close;
+    bind(sh,close);var f=sh.querySelector('input');if(f&&window.innerWidth>767)f.focus();
+  }
+  function cxForm(after){
+    ga('ptr_cx_open',{page:location.pathname});
+    sheet('<button class="ptrCX-x" aria-label="Close">×</button><h3>Customize Your Experience</h3>'+
+      '<p class="s">Tell us who you are and we\u2019ll set the whole site up for you: your payments, your taxes, your delivery, your name on it. You\u2019ll only do this once.</p>'+
+      '<div class="r2"><div><label>First name</label><input class="f" autocomplete="given-name"></div><div><label>Last name</label><input class="l" autocomplete="family-name"></div></div>'+
+      '<div class="r2"><div><label>Cell phone</label><input class="p" type="tel" inputmode="tel" autocomplete="tel"></div><div><label>ZIP code</label><input class="z" inputmode="numeric" maxlength="5" autocomplete="postal-code"></div></div>'+
+      '<label>Email</label><input class="e" type="email" autocomplete="email">'+
+      '<div class="er"></div><button class="go">Customize My Experience</button>'+
+      '<div class="rp">A real person, not a bot, if you ever want help. No spam.</div>'+
+      '<div class="ft">By tapping Customize My Experience, I agree to the <a href="/privacy-policy" target="_blank">Privacy Policy</a> and that Patriot Auto Group, and Patriot Auto Group dealers and/or their vendors may use the number provided to make telemarketing calls or texts via automated technology. Carrier charges may apply.</div>',
+    function(sh,close){
+      var c=getC()||{};['f','l','p','z','e'].forEach(function(k){var i=sh.querySelector('.'+k);if(i&&c[k])i.value=c[k];});
+      sh.querySelector('.go').onclick=function(){
+        var v=function(k){return sh.querySelector('.'+k).value.trim();},f=v('f'),l=v('l'),p=v('p').replace(/\D/g,'').slice(-10),z=v('z').replace(/\D/g,''),e=v('e'),er=sh.querySelector('.er'),m='';
+        if(!f||!l)m='Enter your first and last name.';else if(p.length!==10)m='Enter a 10-digit cell phone number.';else if(z.length!==5)m='Enter a 5-digit ZIP code.';else if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e))m='Enter your email.';
+        if(m){er.textContent=m;er.style.display='block';return;}
+        setC({f:f,l:l,p:p,e:e,z:z});ga('ptr_cx_save',{page:location.pathname});sendCX();close();personalize(true);if(after)after();
+      };
+    });
+  }
+  /* sends the one lead through the same hidden Motive form Build My Deal uses */
+  function sendCX(){
+    var c=getC();if(!c)return;try{if(c.f==='Test Brian'&&c.l==='Test Creed'&&localStorage.getItem('ptrNoLead')==='1')return;}catch(e){}
+    var veh=(location.pathname.indexOf('/inventory/')===0?(document.title||'').split(' at ')[0].replace(/[\u00ae\u2122]/g,'')+' | ':'');
+    var txt=('CUSTOMIZE MY EXPERIENCE | '+veh+'Page: '+location.pathname+' | ZIP '+c.z).slice(0,950);
+    var fr=document.createElement('iframe');fr.setAttribute('aria-hidden','true');fr.tabIndex=-1;fr.style.cssText='position:fixed;left:-10000px;top:0;width:390px;height:900px;opacity:0;pointer-events:none;border:0';
+    fr.src='/lf-wyd-deal-'+(window.matchMedia('(max-width: 767px)').matches?'m':'d')+'?embed=1';document.body.appendChild(fr);var n=0,clicked=0;
+    var iv=setInterval(function(){n++;try{var d=fr.contentWindow.document,w=fr.contentWindow,fm=d.querySelector('main form')||d.querySelector('form');
+      if(clicked){if(n>clicked+12){clearInterval(iv);fr.remove();ga('ptr_cx_lead',{});}return;}
+      if(!fm||!fm.querySelector('input[type=tel]')){if(n>60){clearInterval(iv);fr.remove();}return;}
+      var set=Object.getOwnPropertyDescriptor(w.HTMLInputElement.prototype,'value').set,V={'Vehicle':txt,'First Name':c.f,'Last Name':c.l,'Cell Phone':c.p,'Email':c.e,'ZIP Code':c.z};
+      [].slice.call(fm.querySelectorAll('input')).forEach(function(i){if(i.type==='checkbox'||i.type==='hidden')return;var lb=lab(i,fm),val=V[lb];if(val==null)return;set.call(i,val);i.dispatchEvent(new w.Event('input',{bubbles:true}));i.dispatchEvent(new w.Event('change',{bubbles:true}));});
+      var b=fm.querySelector('button[type=submit]');if(b){b.click();clicked=n;}}catch(e){if(n>60){clearInterval(iv);fr.remove();}}},500);
+  }
+  function lab(i,f){var x=i;while(x.parentElement&&x.parentElement!==f&&x.parentElement.querySelectorAll('input,textarea,select').length===1)x=x.parentElement;return ((x.innerText||'').replace(/\*/g,'').replace(/\s+/g,' ').trim()||i.placeholder||'').replace(/\s+\*$/,'');}
+
+  /* ---------- every Motive lead form after that: prefilled, contact fields hidden, still needs Send ---------- */
+  var CONTACT={'first name':'f','last name':'l','cell phone':'p','phone':'p','phone number':'p','mobile phone':'p','your phone':'p','email':'e','email address':'e','your email':'e','zip code':'z','zip':'z'};
+  function fixForm(fm){
+    if(fm.__ptrCX||fm.closest('.ptrCX-ov'))return;var c=getC();if(!c)return;
+    if(!fm.querySelector('input[type=tel],input[type=email]'))return;
+    var w=window,set=Object.getOwnPropertyDescriptor(w.HTMLInputElement.prototype,'value').set,hid=0;
+    [].slice.call(fm.querySelectorAll('input')).forEach(function(i){
+      if(i.type==='hidden')return;
+      if(i.type==='checkbox'){var t=(i.closest('label')||i.parentElement||{}).innerText||'';if(/telemarketing|automated technology/i.test(t)){if(!i.checked)i.click();var wr=i.closest('label')||i.parentElement;if(wr){wr.classList.add('ptrCX-hide');}}return;}
+      var k=CONTACT[lab(i,fm).toLowerCase()];if(!k||!c[k])return;
+      set.call(i,c[k]);i.dispatchEvent(new w.Event('input',{bubbles:true}));i.dispatchEvent(new w.Event('change',{bubbles:true}));
+      var x=i;while(x.parentElement&&x.parentElement!==fm&&x.parentElement.querySelectorAll('input,textarea,select').length===1)x=x.parentElement;x.classList.add('ptrCX-hide');hid++;
+    });
+    if(!hid)return;fm.__ptrCX=1;
+    var who=document.createElement('div');who.className='ptrCX-who';
+    who.innerHTML='Sending as <b>'+esc(cap(c.f)+' '+cap(c.l))+'</b> \u00b7 '+esc(masked(c.p))+'<a>Not you?</a>';
+    who.querySelector('a').onclick=function(e){e.preventDefault();clearC();location.reload();};
+    fm.insertBefore(who,fm.firstChild);
+    [].slice.call(fm.querySelectorAll('h1,h2,h3,h4,h5,h6,p,div,span')).forEach(function(el){if(el.children.length===0&&/^how should we reach you\??$/i.test(el.textContent.trim()))el.classList.add('ptrCX-hide');});
+    var dlg=fm,h=null;for(var up=0;up<8&&dlg&&!h;up++){dlg=dlg.parentElement;h=dlg&&dlg.querySelector('h1,h2,h3,h4');}
+    if(h&&!h.__ptrCX){h.__ptrCX=1;var t=h.textContent.trim();if(t&&t.indexOf(cap(c.f))<0)h.textContent=cap(c.f)+', '+t.charAt(0).toLowerCase()+t.slice(1);}
+    ga('ptr_cx_prefill',{page:location.pathname});
+  }
+  /* the first time someone fills a normal Motive form, remember them so every form after is one tap */
+  document.addEventListener('submit',function(e){var fm=e.target;if(!fm||fm.__ptrCX||getC())return;var v={};
+    [].slice.call(fm.querySelectorAll('input')).forEach(function(i){var k=CONTACT[lab(i,fm).toLowerCase()];if(k&&i.value)v[k]=k==='p'?i.value.replace(/\D/g,'').slice(-10):i.value.trim();});
+    if(v.f&&v.p&&v.p.length===10){setC({f:v.f,l:v.l||'',p:v.p,e:v.e||'',z:v.z||''});ga('ptr_cx_learned',{});setTimeout(function(){personalize(true);},1500);}},true);
+
+  /* ---------- name on the site ---------- */
+  var MAP=[
+    [/^make an offer$/i,function(n){return 'Make An Offer, '+n;}],
+    [/^value (your )?trade$/i,function(n){return n+', Value Your Trade';}],
+    [/^check availability$/i,function(n){return n+', Check Availability';}],
+    [/^confirm availability$/i,function(n){return n+', Confirm Availability';}],
+    [/^get pre-?(qualified|approved)$/i,function(n){return n+', Get Pre-Qualified';}],
+    [/^personalize my payment/i,function(n){return n+', Personalize Your Payment \u25B8';}],
+    [/^show my payments/i,function(n){return n+'\u2019s Payments \u25B8';}],
+    [/^estimat\w* shipping to your home$/i,function(n){return n+', Estimate Shipping To Your Home';}]
+  ];
+  function personalize(force){
+    var n=nm();if(!n)return;
+    [].slice.call(document.querySelectorAll('a,button,[role=button]')).forEach(function(b){
+      if(b.closest('.ptrCX-ov'))return;
+      var tw=document.createTreeWalker(b,NodeFilter.SHOW_TEXT,null),tn,list=[];while((tn=tw.nextNode()))list.push(tn);
+      list.forEach(function(x){var t=x.textContent.trim();if(!t||t.indexOf(n)>=0)return;for(var i=0;i<MAP.length;i++){if(MAP[i][0].test(t)){x.textContent=MAP[i][1](n);break;}}});
+    });
+    [].slice.call(document.querySelectorAll('input[type=search],input[placeholder*="earch"]')).forEach(function(i){if(i.placeholder.indexOf(n)<0)i.placeholder=n+', you can search anything, really';});
+    if(!document.querySelector('.ptrCX-wb')&&(force||!sessionStorage.getItem('ptrCXwb'))){
+      try{sessionStorage.setItem('ptrCXwb','1');}catch(e){}
+      var wb=document.createElement('div');wb.className='ptrCX-wb';wb.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:84px;z-index:2147482000;background:'+NAVY+';color:#fff;padding:10px 16px;border-radius:999px;font-weight:800;font-size:14px;box-shadow:0 4px 14px rgba(0,0,0,.25)';
+      wb.textContent=(force?'All set, ':'Welcome back, ')+n+'. Everything is customized for you.';document.body.appendChild(wb);setTimeout(function(){wb.remove();},3500);
+    }
+  }
+
+  /* ---------- entry point for people we don't know yet ---------- */
+  function chip(){
+    if(getC()||document.querySelector('.ptrCX-chip'))return;
+    var srp=/^\/(cars|inventory)\b/.test(location.pathname)&&location.pathname.indexOf('/inventory/')!==0;
+    var vdp=location.pathname.indexOf('/inventory/')===0;
+    if(!srp&&!vdp)return;
+    var host=srp?(document.querySelector('main h1')||document.querySelector('h1')):(document.querySelector('[class*="PricingDisplay-module"][class*="__pricingDisplay"]'));
+    if(!host)return;
+    var b=document.createElement('button');b.type='button';b.className='ptrCX-chip';b.innerHTML='\u2728 Customize Your Experience \u25B8';
+    b.onclick=function(){cxForm();};
+    if(srp)host.parentNode.insertBefore(b,host.nextSibling);else host.parentNode.insertBefore(b,host);
+    ga('ptr_cx_chip_seen',{type:srp?'srp':'vdp'});
+  }
+
+  /* ---------- run ---------- */
+  var busy=0;
+  function tick(){if(busy)return;busy=1;try{
+    [].slice.call(document.querySelectorAll('form')).forEach(fixForm);
+    personalize(false);chip();
+  }finally{busy=0;}}
+  var mo=new MutationObserver(function(){clearTimeout(tick.t);tick.t=setTimeout(tick,250);});
+  function start(){mo.observe(document.body,{childList:true,subtree:true});tick();}
+  if(document.body)start();else document.addEventListener('DOMContentLoaded',start);
+  window.ptrCX={open:cxForm,clear:function(){clearC();location.reload();},who:getC};
+})();
