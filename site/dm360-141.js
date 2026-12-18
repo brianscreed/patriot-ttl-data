@@ -10,9 +10,9 @@ var m=location.pathname.match(/^\/inventory\/.*?([A-HJ-NPR-Z0-9]{17})\/?$/i);if(
 var VIN=m[1].toUpperCase(),has=false,busy=false,btn=null;
 var CSS='.ptr360{position:absolute;top:12px;left:12px;z-index:10;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border:0;border-radius:999px;background:rgba(10,49,97,.92);color:#fff;font:700 14px/1 inherit;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.3)}'+
 '.ptr360 svg{width:18px;height:18px;flex:none}.ptr360[aria-busy=true]{opacity:.85;cursor:progress}'+
-'html.ptr-vmodal .ptr360{display:none}'+
-/* DealerMade's own small inline preview never shows; only the full viewer opened from our button */
-'#dealermade-next-hd-viewer-mini-viewer{display:none!important}';
+'html.ptr-vmodal .ptr360{display:none}';
+/* added only when we load DealerMade ourselves: its small inline preview never shows, only the full viewer */
+var MINI='#dealermade-next-hd-viewer-mini-viewer{display:none!important}';
 var ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="4"/><path d="M15 6.5l2 2.2-2.6 1.1"/></svg>';
 function motiveDM(){return !!document.querySelector('[class*="DealerMade-module"]');}
 function host(){var c=[].slice.call(document.querySelectorAll('[class*="VehicleCarousel-module"][class*="__vehicleCarousel"]')).filter(function(x){return x.offsetHeight>0&&!x.closest('[class*="modal-module"]');});return c[0]||null;}
@@ -26,6 +26,7 @@ function open(e){if(e){e.preventDefault();e.stopPropagation();}if(busy)return;bu
   var go=function(A){busy=false;label('360° View',false);if(!A){ga('ptr_360_fail');return;}try{A.manualOpenHdExperienceModal();}catch(x){ga('ptr_360_fail');}};
   if(window.DealermadeNextHdViewer)return ready(go);
   label('Loading 360°…',true);
+  var st2=document.getElementById('ptr360-css');if(st2&&st2.textContent.indexOf(MINI)<0)st2.textContent+=MINI;
   if(!document.querySelector('script[src="'+LOADER+'"]')){var s=document.createElement('script');s.src=LOADER;s.async=true;document.body.appendChild(s);}
   ready(go);}
 function check(){fetch('https://api.dealermade-next.com/v4/rest/'+DG+'/'+VIN+'/does-vehicle-have-hd-viewer',{method:'GET'}).then(function(r){if(r.ok){has=true;place();}}).catch(function(){});}
