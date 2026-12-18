@@ -1,8 +1,12 @@
 (function(){
 /* PATRIOT CORE - built 12/14/2026 from live Tulsa tags; each module keeps its original tag id */
 if(window.__ptrBuilt_CORE)return;window.__ptrBuilt_CORE=1;
-/* [ptr-modal] 12/17/2026: when a second vehicle opens in Motive's vehicle modal, hide the vehicle page underneath so only the viewed vehicle's price bar, price box and buttons show */
-try{(function(){function go(){if(document.getElementById('ptr-modal-css'))return;var s=document.createElement('style');s.id='ptr-modal-css';s.textContent='body:has([class*="modal-module"] [class*="MobileStickyCTA-module"]) [class*="MobileStickyCTA-module"][class*="__mobileCTA"]:not([class*="modal-module"] *){display:none!important}body:has([class*="modal-module"] [class*="VehicleDetails-module"][class*="__page"]) [class*="VehicleDetails-module"][class*="__page"]:not([class*="modal-module"] *){display:none!important}';(document.head||document.documentElement).appendChild(s);}go();document.addEventListener('DOMContentLoaded',go);})();}catch(e){}
+/* [ptr-modal] 12/17/2026: when a second vehicle opens in Motive's vehicle modal, hide the vehicle page underneath so only the viewed vehicle's price bar, price box and buttons show. 12/18/2026: uses an html class set by a light observer instead of body:has() (body:has re-checked the whole page on every change and slowed taps) */
+try{(function(){var de=document.documentElement,q=0;function go(){if(document.getElementById('ptr-modal-css'))return;var s=document.createElement('style');s.id='ptr-modal-css';s.textContent='html.ptr-vmodal [class*="MobileStickyCTA-module"][class*="__mobileCTA"]:not([class*="modal-module"] *),html.ptr-vmodal [class*="VehicleDetails-module"][class*="__page"]:not([class*="modal-module"] *){display:none!important}@media (max-width:767px){html.ptr-vmodal #ptr-mbar{display:none!important}}';(document.head||de).appendChild(s);}
+function chk(){q=0;var on=!!document.querySelector('[class*="modal-module"] [class*="VehicleDetails-module"][class*="__page"]');if(de.classList.contains('ptr-vmodal')!==on)de.classList.toggle('ptr-vmodal',on);}
+function sch(){if(!q){q=1;(window.requestAnimationFrame||setTimeout)(chk);}}
+function obs(){try{new MutationObserver(sch).observe(document.body,{childList:true,subtree:true});}catch(e){}sch();}
+go();if(document.body)obs();else document.addEventListener('DOMContentLoaded',function(){go();obs();});})();}catch(e){}
 /* [10890] */
 try{
 (function(){
