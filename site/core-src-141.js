@@ -1738,14 +1738,15 @@ document.addEventListener('click',function(e){
 }catch(e){try{console.warn('PTR module 11091',e)}catch(_){}}
 }
 /* [ptr-cta-test] 12/18/2026: HIDDEN TEST of the simpler phone vehicle page. Only shows in a browser that opened a vehicle page with ?ptrcta=1 (?ptrcta=0 turns it off). Customers never see it.
-   Phone vehicle page: drops the buttons that repeat the price box (Value Trade, Estimate Shipping, Get Pre-Approved) and the extra Google Reviews box, Call Us becomes a quieter outline button. */
+   Phone vehicle page: drops the buttons that repeat the price box (Value Trade, Estimate Shipping, Get Pre-Approved) and the extra Google Reviews box, Call Us becomes a quieter outline button.
+   12/18/2026: top price bar drops Confirm Availability, the Pledge / reviews / delivery items stack on the right. */
 try{(function(){
 var on=false;try{var q=location.search;if(/[?&]ptrcta=1/.test(q))localStorage.setItem('ptrCTA','1');if(/[?&]ptrcta=0/.test(q))localStorage.removeItem('ptrCTA');on=localStorage.getItem('ptrCTA')==='1';}catch(e){}
 if(!on)return;
 var st=document.createElement('style');st.id='ptr-cta-test';st.textContent='@media(max-width:1023px){html.ptr-ctat .ptrT-hide{display:none!important}'+
 'html.ptr-ctat a.ptrT-call{background:#fff!important;color:#D84022!important;border:2px solid #D84022!important;box-shadow:none!important}'+
 'html.ptr-ctat a.ptrT-call *{color:#D84022!important;fill:currentColor}html.ptr-ctat a.ptrT-call i,html.ptr-ctat a.ptrT-call img{filter:none!important}'+
-'html.ptr-ctat .ptrT-sec{gap:10px!important}}'+'.ptrT-trust{font-size:18px;line-height:1.45;color:#333;text-align:center;margin:6px 0 4px;padding:0 4px;width:100%}.ptrT-trust b{color:#111;font-size:21px}'+
+'html.ptr-ctat .ptrT-sec{gap:10px!important}'+'html.ptr-ctat [class*="MobileStickyCTA-module"][class*="__prices"]>button{display:none!important}'+'html.ptr-ctat #ptr-mrow{position:absolute!important;right:12px!important;top:50%!important;transform:translateY(-50%)!important;left:auto!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:3px!important;width:auto!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important}'+'html.ptr-ctat #ptr-mrow>*{justify-content:flex-start!important;height:28px!important;min-height:0!important;padding:0 8px!important;width:auto!important;flex:none!important}}'+'.ptrT-trust{font-size:18px;line-height:1.45;color:#333;text-align:center;margin:6px 0 4px;padding:0 4px;width:100%}.ptrT-trust b{color:#111;font-size:21px}'+
 '#ptrT-badge{position:fixed;left:8px;bottom:8px;z-index:2147483000;background:#0A3161;color:#fff;font:600 11px/1 sans-serif;padding:6px 8px;border-radius:6px;opacity:.85;pointer-events:none}';
 document.head.appendChild(st);document.documentElement.classList.add('ptr-ctat');
 var HIDE=/^(Value Trade|Estimate Shipping To Your Home|Get Pre-Approved|3,200\+ 5-Star Google Reviews)$/;
