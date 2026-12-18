@@ -1,7 +1,8 @@
 /* PTR 360 View button - Tulsa (dealer 141) - 12/18/2026
    DealerMade no longer loads with the page. Vehicles that have a DealerMade 360 get a
    "360° View" pill over the main photo; tapping it loads DealerMade and opens the full viewer.
-   Does nothing while Motive's own DealerMade is still on the page. */
+   Does nothing while Motive's own DealerMade is still loading on the page. 12/18: Patriot Early blocks Motive's
+   DealerMade loader (window.__ptrDMblocked); window.__ptr360load lets ours through. */
 (function(){
 if(window.__ptr360)return;window.__ptr360=1;
 var DG='d4927121-293b-47f2-bcc1-cbe89a402080';
@@ -16,7 +17,8 @@ var MINI='#dealermade-next-hd-viewer-mini-viewer{display:none!important}';
 var ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="4"/><path d="M15 6.5l2 2.2-2.6 1.1"/></svg>';
 function motiveDM(){return !!document.querySelector('[class*="DealerMade-module"]');}
 function host(){var c=[].slice.call(document.querySelectorAll('[class*="VehicleCarousel-module"][class*="__vehicleCarousel"]')).filter(function(x){return x.offsetHeight>0&&!x.closest('[class*="modal-module"]');});return c[0]||null;}
-function place(){if(!has||motiveDM())return;var h=host();if(!h)return;if(btn&&btn.parentNode===h)return;
+function mine(){return window.__ptrDMblocked||!motiveDM();}
+function place(){if(!has||!mine()||(window.DealermadeNextHdViewer&&!window.__ptr360load))return;var h=host();if(!h)return;if(btn&&btn.parentNode===h)return;
   if(!btn){btn=document.createElement('button');btn.type='button';btn.className='ptr360';btn.setAttribute('aria-label','Open the 360 degree view of this vehicle');btn.innerHTML=ICON+'<span>360° View</span>';btn.addEventListener('click',open,true);}
   if(getComputedStyle(h).position==='static')h.style.position='relative';h.appendChild(btn);}
 function label(t,b){if(!btn)return;btn.querySelector('span').textContent=t;btn.setAttribute('aria-busy',b?'true':'false');}
@@ -27,6 +29,7 @@ function open(e){if(e){e.preventDefault();e.stopPropagation();}if(busy)return;bu
   if(window.DealermadeNextHdViewer)return ready(go);
   label('Loading 360°…',true);
   var st2=document.getElementById('ptr360-css');if(st2&&st2.textContent.indexOf(MINI)<0)st2.textContent+=MINI;
+  window.__ptr360load=1;
   if(!document.querySelector('script[src="'+LOADER+'"]')){var s=document.createElement('script');s.src=LOADER;s.async=true;document.body.appendChild(s);}
   ready(go);}
 function check(){fetch('https://api.dealermade-next.com/v4/rest/'+DG+'/'+VIN+'/does-vehicle-have-hd-viewer',{method:'GET'}).then(function(r){if(r.ok){has=true;place();}}).catch(function(){});}
