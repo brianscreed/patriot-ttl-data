@@ -1745,7 +1745,7 @@ if(!on)return;
 var st=document.createElement('style');st.id='ptr-cta-test';st.textContent='@media(max-width:1023px){html.ptr-ctat .ptrT-hide{display:none!important}'+
 'html.ptr-ctat a.ptrT-call{background:#fff!important;color:#D84022!important;border:2px solid #D84022!important;box-shadow:none!important}'+
 'html.ptr-ctat a.ptrT-call *{color:#D84022!important;fill:currentColor}html.ptr-ctat a.ptrT-call i,html.ptr-ctat a.ptrT-call img{filter:none!important}'+
-'html.ptr-ctat .ptrT-sec{gap:10px!important}}'+
+'html.ptr-ctat .ptrT-sec{gap:10px!important}}'+'.ptrT-trust{font-size:18px;line-height:1.45;color:#333;text-align:center;margin:6px 0 4px;padding:0 4px;width:100%}.ptrT-trust b{color:#111;font-size:21px}'+
 '#ptrT-badge{position:fixed;left:8px;bottom:8px;z-index:2147483000;background:#0A3161;color:#fff;font:600 11px/1 sans-serif;padding:6px 8px;border-radius:6px;opacity:.85;pointer-events:none}';
 document.head.appendChild(st);document.documentElement.classList.add('ptr-ctat');
 var HIDE=/^(Value Trade|Estimate Shipping To Your Home|Get Pre-Approved|3,200\+ 5-Star Google Reviews)$/;
@@ -1756,8 +1756,13 @@ function run(){
   for(var i=0;i<secs.length;i++){var s=secs[i];if(s.closest('[class*="MobileStickyCTA"]'))continue;s.classList.add('ptrT-sec');
     for(var c=s.firstElementChild;c;c=c.nextElementSibling){var t=(c.textContent||'').replace(/\s+/g,' ').trim();
       if(HIDE.test(t))c.classList.add('ptrT-hide');
-      else if(t==='Call Us'&&c.tagName==='A')c.classList.add('ptrT-call');}}
+      else if(t==='Call Us'&&c.tagName==='A'){c.classList.add('ptrT-call');call(c);}}
+    if(!s.querySelector('.ptr-trust,.ptrT-trust')){var cl=s.querySelector('a.ptrT-call');if(cl&&cl.offsetHeight){var d=document.createElement('div');d.className='ptrT-trust';d.innerHTML='<b>A real person answers every request.</b><br><b><i>Not a bot, not AI.</i></b><br>Someone on our team will get back to you personally.';cl.parentNode.insertBefore(d,cl.nextSibling);}}}
 }
+/* Call Us as a quiet outline button: Core 11105 paints it solid inline, so override inline and mark it done */
+function call(a){if(a.getAttribute('data-ptrT'))return;a.setAttribute('data-ptrT','1');a.setAttribute('data-ptr-solid','1');
+  a.style.setProperty('background','#fff','important');a.style.setProperty('border','2px solid #D84022','important');a.style.setProperty('color','#D84022','important');
+  var k=a.querySelectorAll('*');for(var i=0;i<k.length;i++){k[i].style.setProperty('color','#D84022','important');if(k[i].tagName==='I')k[i].style.setProperty('filter','none','important');}}
 (window.ptrReg||function(f){(window.__ptrQ=window.__ptrQ||[]).push(f);})(run);run();
 })();}catch(e){try{console.warn('PTR module ptr-cta-test',e)}catch(_){}}
 if(document.readyState==='complete')setTimeout(__ptrLazy,0);else window.addEventListener('load',function(){setTimeout(__ptrLazy,0);});
