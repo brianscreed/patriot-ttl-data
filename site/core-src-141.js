@@ -1737,5 +1737,28 @@ document.addEventListener('click',function(e){
 
 }catch(e){try{console.warn('PTR module 11091',e)}catch(_){}}
 }
+/* [ptr-cta-test] 12/18/2026: HIDDEN TEST of the simpler phone vehicle page. Only shows in a browser that opened a vehicle page with ?ptrcta=1 (?ptrcta=0 turns it off). Customers never see it.
+   Phone vehicle page: drops the buttons that repeat the price box (Value Trade, Estimate Shipping, Get Pre-Approved) and the extra Google Reviews box, Call Us becomes a quieter outline button. */
+try{(function(){
+var on=false;try{var q=location.search;if(/[?&]ptrcta=1/.test(q))localStorage.setItem('ptrCTA','1');if(/[?&]ptrcta=0/.test(q))localStorage.removeItem('ptrCTA');on=localStorage.getItem('ptrCTA')==='1';}catch(e){}
+if(!on)return;
+var st=document.createElement('style');st.id='ptr-cta-test';st.textContent='@media(max-width:1023px){html.ptr-ctat .ptrT-hide{display:none!important}'+
+'html.ptr-ctat a.ptrT-call{background:#fff!important;color:#D84022!important;border:2px solid #D84022!important;box-shadow:none!important}'+
+'html.ptr-ctat a.ptrT-call *{color:#D84022!important;fill:currentColor}html.ptr-ctat a.ptrT-call i,html.ptr-ctat a.ptrT-call img{filter:none!important}'+
+'html.ptr-ctat .ptrT-sec{gap:10px!important}}'+
+'#ptrT-badge{position:fixed;left:8px;bottom:8px;z-index:2147483000;background:#0A3161;color:#fff;font:600 11px/1 sans-serif;padding:6px 8px;border-radius:6px;opacity:.85;pointer-events:none}';
+document.head.appendChild(st);document.documentElement.classList.add('ptr-ctat');
+var HIDE=/^(Value Trade|Estimate Shipping To Your Home|Get Pre-Approved|3,200\+ 5-Star Google Reviews)$/;
+function run(){
+  if(location.pathname.indexOf('/inventory/')!==0||!document.body)return;
+  if(!document.getElementById('ptrT-badge')){var b=document.createElement('div');b.id='ptrT-badge';b.textContent='TEST VIEW';document.body.appendChild(b);}
+  var secs=document.querySelectorAll('[class*="MultipleCTASection-module"][class*="__multipleCTASection"]');
+  for(var i=0;i<secs.length;i++){var s=secs[i];if(s.closest('[class*="MobileStickyCTA"]'))continue;s.classList.add('ptrT-sec');
+    for(var c=s.firstElementChild;c;c=c.nextElementSibling){var t=(c.textContent||'').replace(/\s+/g,' ').trim();
+      if(HIDE.test(t))c.classList.add('ptrT-hide');
+      else if(t==='Call Us'&&c.tagName==='A')c.classList.add('ptrT-call');}}
+}
+(window.ptrReg||function(f){(window.__ptrQ=window.__ptrQ||[]).push(f);})(run);run();
+})();}catch(e){try{console.warn('PTR module ptr-cta-test',e)}catch(_){}}
 if(document.readyState==='complete')setTimeout(__ptrLazy,0);else window.addEventListener('load',function(){setTimeout(__ptrLazy,0);});
 })();
