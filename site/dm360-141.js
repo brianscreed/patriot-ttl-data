@@ -1,0 +1,36 @@
+/* PTR 360 View button - Tulsa (dealer 141) - 12/18/2026
+   DealerMade no longer loads with the page. Vehicles that have a DealerMade 360 get a
+   "360° View" pill over the main photo; tapping it loads DealerMade and opens the full viewer.
+   Does nothing while Motive's own DealerMade is still on the page. */
+(function(){
+if(window.__ptr360)return;window.__ptr360=1;
+var DG='d4927121-293b-47f2-bcc1-cbe89a402080';
+var LOADER='https://api.dealermade-next.com/v4/system-services/dm-next-hd-viewer-loader';
+var m=location.pathname.match(/^\/inventory\/.*?([A-HJ-NPR-Z0-9]{17})\/?$/i);if(!m)return;
+var VIN=m[1].toUpperCase(),has=false,busy=false,btn=null;
+var CSS='.ptr360{position:absolute;top:12px;left:12px;z-index:10;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border:0;border-radius:999px;background:rgba(10,49,97,.92);color:#fff;font:700 14px/1 inherit;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.3)}'+
+'.ptr360 svg{width:18px;height:18px;flex:none}.ptr360[aria-busy=true]{opacity:.85;cursor:progress}'+
+'html.ptr-vmodal .ptr360{display:none}'+
+/* DealerMade's own small inline preview never shows; only the full viewer opened from our button */
+'#dealermade-next-hd-viewer-mini-viewer{display:none!important}';
+var ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="4"/><path d="M15 6.5l2 2.2-2.6 1.1"/></svg>';
+function motiveDM(){return !!document.querySelector('[class*="DealerMade-module"]');}
+function host(){var c=[].slice.call(document.querySelectorAll('[class*="VehicleCarousel-module"][class*="__vehicleCarousel"]')).filter(function(x){return x.offsetHeight>0&&!x.closest('[class*="modal-module"]');});return c[0]||null;}
+function place(){if(!has||motiveDM())return;var h=host();if(!h)return;if(btn&&btn.parentNode===h)return;
+  if(!btn){btn=document.createElement('button');btn.type='button';btn.className='ptr360';btn.setAttribute('aria-label','Open the 360 degree view of this vehicle');btn.innerHTML=ICON+'<span>360° View</span>';btn.addEventListener('click',open,true);}
+  if(getComputedStyle(h).position==='static')h.style.position='relative';h.appendChild(btn);}
+function label(t,b){if(!btn)return;btn.querySelector('span').textContent=t;btn.setAttribute('aria-busy',b?'true':'false');}
+function ga(n){try{if(window.gtag)gtag('event',n,{vehicle_vin:VIN});}catch(e){}}
+function ready(cb){var n=0;(function w(){var A=window.DealermadeNextHdViewer,ok=false;try{ok=!!(A&&A.isLoaded&&A.isLoaded());}catch(e){}if(ok)return cb(A);if(++n>120)return cb(null);setTimeout(w,100);})();}
+function open(e){if(e){e.preventDefault();e.stopPropagation();}if(busy)return;busy=true;ga('ptr_360_open');
+  var go=function(A){busy=false;label('360° View',false);if(!A){ga('ptr_360_fail');return;}try{A.manualOpenHdExperienceModal();}catch(x){ga('ptr_360_fail');}};
+  if(window.DealermadeNextHdViewer)return ready(go);
+  label('Loading 360°…',true);
+  if(!document.querySelector('script[src="'+LOADER+'"]')){var s=document.createElement('script');s.src=LOADER;s.async=true;document.body.appendChild(s);}
+  ready(go);}
+function check(){fetch('https://api.dealermade-next.com/v4/rest/'+DG+'/'+VIN+'/does-vehicle-have-hd-viewer',{method:'GET'}).then(function(r){if(r.ok){has=true;place();}}).catch(function(){});}
+function start(){var st=document.createElement('style');st.id='ptr360-css';st.textContent=CSS;document.head.appendChild(st);
+  var ric=window.requestIdleCallback||function(f){return setTimeout(f,1500);};ric(check,{timeout:4000});
+  (window.ptrReg||function(f){(window.__ptrQ=window.__ptrQ||[]).push(f);})(place);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
