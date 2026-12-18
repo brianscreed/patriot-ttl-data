@@ -5,7 +5,7 @@ if(window.__ptrBuilt_CORE)return;window.__ptrBuilt_CORE=1;
 try{(function(){var de=document.documentElement,q=0;function go(){if(document.getElementById('ptr-modal-css'))return;var s=document.createElement('style');s.id='ptr-modal-css';s.textContent='html.ptr-vmodal [class*="MobileStickyCTA-module"][class*="__mobileCTA"]:not([class*="modal-module"] *),html.ptr-vmodal [class*="VehicleDetails-module"][class*="__page"]:not([class*="modal-module"] *){display:none!important}@media (max-width:767px){html.ptr-vmodal #ptr-mbar{display:none!important}}';(document.head||de).appendChild(s);}
 function chk(){q=0;var on=!!document.querySelector('[class*="modal-module"] [class*="VehicleDetails-module"][class*="__page"]');if(de.classList.contains('ptr-vmodal')!==on)de.classList.toggle('ptr-vmodal',on);}
 function sch(){if(!q){q=1;(window.requestAnimationFrame||setTimeout)(chk);}}
-function obs(){try{new MutationObserver(sch).observe(document.body,{childList:true,subtree:true});}catch(e){}sch();}
+function obs(){if(location.pathname.indexOf('/inventory/')!==0)return;try{new MutationObserver(sch).observe(document.body,{childList:true,subtree:true});}catch(e){}sch();}
 go();if(document.body)obs();else document.addEventListener('DOMContentLoaded',function(){go();obs();});})();}catch(e){}
 /* [10890] */
 try{
@@ -19,11 +19,13 @@ function run(){
  if(location.pathname.indexOf('/inventory/')!==0)return;
  var b=[].slice.call(document.querySelectorAll('.ptr-ship-btn')).filter(function(x){return vis(x)&&!x.closest('[aria-label="Vehicle Card"]');})[0];
  if(!b)return;
+ /* 12/18/2026: sit after the Get Pre-Approved button when it follows the shipping button (11362 keeps that button right after shipping; both claiming the same spot made them swap ~3x a second forever) */
+ var a=(b.nextElementSibling&&b.nextElementSibling.classList.contains('ptr-pq-cta'))?b.nextElementSibling:b;
  var ex=document.querySelector('.ptr-trust');
- if(ex&&ex.previousElementSibling===b&&vis(ex))return;
+ if(ex&&ex.previousElementSibling===a&&vis(ex))return;
  if(ex)ex.remove();
  var d=document.createElement('div');d.className='ptr-trust';d.innerHTML=TXT;
- b.parentNode.insertBefore(d,b.nextSibling);
+ a.parentNode.insertBefore(d,a.nextSibling);
 }
 (window.ptrReg||function(f){(window.__ptrQ=window.__ptrQ||[]).push(f);})(run);
 })();
