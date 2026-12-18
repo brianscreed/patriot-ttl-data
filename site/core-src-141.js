@@ -1258,7 +1258,7 @@ var ps=history.pushState;history.pushState=function(){var r=ps.apply(this,argume
 }catch(e){try{console.warn('PTR module 10959',e)}catch(_){}}
 /* [11105] */
 try{
-(function(){var C='#D84022';function paint(b){if(b.getAttribute('data-ptr-solid'))return;b.setAttribute('data-ptr-solid','1');b.style.setProperty('background',C,'important');b.style.setProperty('border-color',C,'important');b.style.setProperty('color','#fff','important');var k=b.querySelectorAll('*');for(var i=0;i<k.length;i++){if(k[i].tagName==='I'){k[i].style.setProperty('filter','brightness(0) invert(1)','important');continue;}k[i].style.setProperty('color','#fff','important');if(k[i].tagName==='svg'||k[i].tagName==='path')k[i].style.setProperty('fill','#fff','important');}}function run(){if(location.pathname.indexOf('/inventory/')!==0)return;var mobile=window.innerWidth<=767;var secs=[];var bs=document.querySelectorAll('button,a');for(var i=0;i<bs.length;i++){var b=bs[i];if(b.closest('[aria-label="Vehicle Card"]')||b.closest('dialog'))continue;var t=(b.textContent||'').trim();if(t==='Check Availability'&&mobile&&b.offsetHeight>0&&!document.documentElement.classList.contains('ptr-ctat')){b.style.setProperty('display','none','important');}if(t==='Call Us'||t==='Value Trade'||t==='Estimate Shipping To Your Home'){paint(b);if(secs.indexOf(b.parentElement)<0)secs.push(b.parentElement);}}secs.forEach(function(sec){var ch=sec.children,n=10;for(var j=0;j<ch.length;j++){var x=ch[j],tx=(x.textContent||'').trim();var o=n++;if(/5-Star Google/.test(tx))o=0;else if(tx==='Check Availability')o=1;else if(tx==='Call Us')o=2;else if(tx==='Value Trade')o=3;else if(tx==='Estimate Shipping To Your Home')o=4;x.style.order=o;}});}(window.ptrReg||function(f){(window.__ptrQ=window.__ptrQ||[]).push(f);})(run);setTimeout(run,1500);setTimeout(run,4000);})();
+(function(){var C='#D84022';function paint(b){if(b.getAttribute('data-ptr-solid'))return;b.setAttribute('data-ptr-solid','1');b.style.setProperty('background',C,'important');b.style.setProperty('border-color',C,'important');b.style.setProperty('color','#fff','important');var k=b.querySelectorAll('*');for(var i=0;i<k.length;i++){if(k[i].tagName==='I'){k[i].style.setProperty('filter','brightness(0) invert(1)','important');continue;}k[i].style.setProperty('color','#fff','important');if(k[i].tagName==='svg'||k[i].tagName==='path')k[i].style.setProperty('fill','#fff','important');}}function run(){if(location.pathname.indexOf('/inventory/')!==0)return;var mobile=window.innerWidth<=767;var secs=[];var bs=document.querySelectorAll('button,a');for(var i=0;i<bs.length;i++){var b=bs[i];if(b.closest('[aria-label="Vehicle Card"]')||b.closest('dialog'))continue;var t=(b.textContent||'').trim();/* 12/18/2026: Check Availability stays on phones (top bar button removed) */if(t==='Call Us'||t==='Value Trade'||t==='Estimate Shipping To Your Home'){paint(b);if(secs.indexOf(b.parentElement)<0)secs.push(b.parentElement);}}secs.forEach(function(sec){var ch=sec.children,n=10;for(var j=0;j<ch.length;j++){var x=ch[j],tx=(x.textContent||'').trim();var o=n++;if(/5-Star Google/.test(tx))o=0;else if(tx==='Check Availability')o=1;else if(tx==='Call Us')o=2;else if(tx==='Value Trade')o=3;else if(tx==='Estimate Shipping To Your Home')o=4;x.style.order=o;}});}(window.ptrReg||function(f){(window.__ptrQ=window.__ptrQ||[]).push(f);})(run);setTimeout(run,1500);setTimeout(run,4000);})();
 }catch(e){try{console.warn('PTR module 11105',e)}catch(_){}}
 /* [11106] */
 try{
@@ -1737,35 +1737,5 @@ document.addEventListener('click',function(e){
 
 }catch(e){try{console.warn('PTR module 11091',e)}catch(_){}}
 }
-/* [ptr-cta-test] 12/18/2026: HIDDEN TEST of the simpler phone vehicle page. Only shows in a browser that opened a vehicle page with ?ptrcta=1 (?ptrcta=0 turns it off). Customers never see it.
-   Phone vehicle page: drops the buttons that repeat the price box (Value Trade, Estimate Shipping, Get Pre-Approved) and the extra Google Reviews box, Call Us becomes a quieter outline button.
-   12/18/2026: Check Availability shows above Call Us. Price box tightened (36px controls, smaller row gaps). Top price bar drops Confirm Availability, the Pledge / reviews / delivery items stack on the right. */
-try{(function(){
-var on=false;try{var q=location.search;if(/[?&]ptrcta=1/.test(q))localStorage.setItem('ptrCTA','1');if(/[?&]ptrcta=0/.test(q))localStorage.removeItem('ptrCTA');on=localStorage.getItem('ptrCTA')==='1';}catch(e){}
-if(!on)return;
-var st=document.createElement('style');st.id='ptr-cta-test';st.textContent='@media(max-width:1023px){html.ptr-ctat .ptrT-hide{display:none!important}'+
-'html.ptr-ctat a.ptrT-call{background:#fff!important;color:#D84022!important;border:2px solid #D84022!important;box-shadow:none!important}'+
-'html.ptr-ctat a.ptrT-call *{color:#D84022!important;fill:currentColor}html.ptr-ctat a.ptrT-call i,html.ptr-ctat a.ptrT-call img{filter:none!important}'+
-'html.ptr-ctat .ptrT-sec{gap:10px!important}'+'html.ptr-ctat ul>li[class*="PricingDisplay-module"][class*="__line--row"]{margin-top:4px!important;margin-bottom:4px!important}'+'html.ptr-ctat ul>li.ptrBD-li{margin-top:2px!important;margin-bottom:2px!important}'+'html.ptr-ctat .ptrBD-li .ptrBD-fn,html.ptr-ctat .ptrBD-li .ptrBD-tm,html.ptr-ctat .ptrBD-li .ptrP-ed,html.ptr-ctat .ptrBD-dpr input{min-height:36px!important;height:36px!important;padding-top:0!important;padding-bottom:0!important}'+'html.ptr-ctat .ptrBD-tmr .ptrBD-tm{min-width:40px!important}'+'html.ptr-ctat [class*="MobileStickyCTA-module"][class*="__prices"]>button{display:none!important}'+'html.ptr-ctat #ptr-mrow{position:absolute!important;right:12px!important;top:50%!important;transform:translateY(-50%)!important;left:auto!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:3px!important;width:auto!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important}'+'html.ptr-ctat #ptr-mrow>*{justify-content:flex-start!important;height:28px!important;min-height:0!important;padding:0 8px!important;width:auto!important;flex:none!important}}'+'.ptrT-trust{font-size:18px;line-height:1.45;color:#333;text-align:center;margin:6px 0 4px;padding:0 4px;width:100%}.ptrT-trust b{color:#111;font-size:21px}'+
-'#ptrT-badge{position:fixed;left:8px;bottom:8px;z-index:2147483000;background:#0A3161;color:#fff;font:600 11px/1 sans-serif;padding:6px 8px;border-radius:6px;opacity:.85;pointer-events:none}';
-document.head.appendChild(st);document.documentElement.classList.add('ptr-ctat');
-var HIDE=/^(Value Trade|Estimate Shipping To Your Home|Get Pre-Approved|3,200\+ 5-Star Google Reviews)$/;
-function run(){
-  if(location.pathname.indexOf('/inventory/')!==0||!document.body)return;
-  if(!document.getElementById('ptrT-badge')){var b=document.createElement('div');b.id='ptrT-badge';b.textContent='TEST VIEW';document.body.appendChild(b);}
-  var secs=document.querySelectorAll('[class*="MultipleCTASection-module"][class*="__multipleCTASection"]');
-  for(var i=0;i<secs.length;i++){var s=secs[i];if(s.closest('[class*="MobileStickyCTA"]'))continue;s.classList.add('ptrT-sec');
-    for(var c=s.firstElementChild;c;c=c.nextElementSibling){var t=(c.textContent||'').replace(/\s+/g,' ').trim();
-      if(HIDE.test(t))c.classList.add('ptrT-hide');
-      else if(t==='Call Us'&&c.tagName==='A'){c.classList.add('ptrT-call');call(c);}
-      else if(t==='Check Availability'&&c.tagName==='BUTTON'&&!c.classList.contains('ptrT-avail')){c.classList.add('ptrT-avail');c.style.removeProperty('display');}}
-    if(!s.querySelector('.ptr-trust,.ptrT-trust')){var cl=s.querySelector('a.ptrT-call');if(cl&&cl.offsetHeight){var d=document.createElement('div');d.className='ptrT-trust';d.innerHTML='<b>A real person answers every request.</b><br><b><i>Not a bot, not AI.</i></b><br>Someone on our team will get back to you personally.';cl.parentNode.insertBefore(d,cl.nextSibling);}}}
-}
-/* Call Us as a quiet outline button: Core 11105 paints it solid inline, so override inline and mark it done */
-function call(a){if(a.getAttribute('data-ptrT'))return;a.setAttribute('data-ptrT','1');a.setAttribute('data-ptr-solid','1');
-  a.style.setProperty('background','#fff','important');a.style.setProperty('border','2px solid #D84022','important');a.style.setProperty('color','#D84022','important');
-  var k=a.querySelectorAll('*');for(var i=0;i<k.length;i++){k[i].style.setProperty('color','#D84022','important');if(k[i].tagName==='I')k[i].style.setProperty('filter','none','important');}}
-(window.ptrReg||function(f){(window.__ptrQ=window.__ptrQ||[]).push(f);})(run);run();
-})();}catch(e){try{console.warn('PTR module ptr-cta-test',e)}catch(_){}}
 if(document.readyState==='complete')setTimeout(__ptrLazy,0);else window.addEventListener('load',function(){setTimeout(__ptrLazy,0);});
 })();
