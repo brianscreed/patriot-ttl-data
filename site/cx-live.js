@@ -232,8 +232,10 @@
     [].slice.call(document.querySelectorAll('form')).forEach(fixForm);
     personalize(false);chip();shipBtn();
   }finally{busy=0;}}
-  var mo=new MutationObserver(function(){clearTimeout(tick.t);tick.t=setTimeout(tick,500);});
-  function start(){mo.observe(document.body,{childList:true,subtree:true});tick();}
+  /* 12/18/2026 speed: ride the shared PTR scheduler (Early 10925) instead of a second whole-page observer; first pass waits for idle */
+  function later(){clearTimeout(tick.t);tick.t=setTimeout(tick,500);}
+  function start(){(window.ptrReg||function(f){(window.__ptrQ=window.__ptrQ||[]).push(f);})(later);
+    if(window.requestIdleCallback)requestIdleCallback(tick,{timeout:1500});else setTimeout(tick,300);}
   if(document.body)start();else document.addEventListener('DOMContentLoaded',start);
   window.ptrCX={open:cxForm,clear:function(){clearC();location.reload();},who:getC};
 })();
