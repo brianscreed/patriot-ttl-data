@@ -525,6 +525,8 @@ function vc(){
 }
 var RX=/^\s*Make (?:us )?an Offer\s*$/i,NEW='Questions on Price?';RX=/(?!)/;
 function relabel(){
+  /* 12/18/2026 speed: RX is retired, so only the one TX phrase is left; a native text check first skips the full-page walk */
+  if((document.body.textContent||'').indexOf('top dollar given each time')<0)return;
   var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n,l=[];
   var TX={'No trade-in required, but top dollar given each time':'No trade-in required, but we make a fair, competitive offer on every trade'};
   while((n=w.nextNode())){if(RX.test(n.nodeValue)){if(!(n.parentElement&&n.parentElement.closest('[aria-label="Vehicle Card"],.ptrL-md')))l.push(n);}else{var tk=n.nodeValue.trim();if(TX[tk])n.nodeValue=n.nodeValue.replace(tk,TX[tk]);}}
@@ -545,7 +547,8 @@ function miles(){
   var cs=document.querySelectorAll('[aria-label="Vehicle Card"]');
   for(var i=0;i<cs.length;i++){var c=cs[i];var a=c.querySelector('a[href*="/inventory/"]');var href=a?a.getAttribute('href'):'';
     var ex=c.querySelector('.ptr-mi');
-    var v=vehOf(c);if(!v)continue;var od=parseInt(v.odometer,10);var cond=String(v.car_condition||v.condition||'');
+    if(ex&&c.__ptrMi===href&&ex.parentNode)continue; /* 12/18/2026 speed: card already labeled for this vehicle */
+    var v=vehOf(c);if(!v)continue;c.__ptrMi=href;var od=parseInt(v.odometer,10);var cond=String(v.car_condition||v.condition||'');
     var isNew=/\/inventory\/New-/i.test(href)||/^new/i.test(cond);
     var parts=[isNew?'New':'Used'];
     if(!isNew&&od>0)parts.push(od.toLocaleString('en-US')+' miles');
@@ -557,8 +560,9 @@ function miles(){
 }
 function equal(){
   var cs=[].slice.call(document.querySelectorAll('[aria-label="Vehicle Card"]'));var pcs=[];
+  if(window.innerWidth<821&&!equal.d)return; /* 12/18/2026 speed: phones never equalize, skip the card scan */
   for(var i=0;i<cs.length;i++){var pc=cs[i].querySelector('[class*="DetailedPricing-module"][class*="__card"]');pcs.push(pc);if(pc&&pc.__ptrEq){pc.style.minHeight='';pc.__ptrEq=0;}}
-  if(window.innerWidth<821)return;
+  equal.d=0;if(window.innerWidth<821)return;equal.d=1;
   var rows={};for(var j=0;j<cs.length;j++){if(!cs[j].offsetHeight)continue;var k=Math.round(cs[j].getBoundingClientRect().top+window.scrollY);(rows[k]=rows[k]||[]).push(j);}
   for(var r in rows){var ix=rows[r];if(ix.length<2)continue;var hs=ix.map(function(x){return cs[x].offsetHeight;});var mn=Math.min.apply(null,hs);
     var el=hs.filter(function(h){return h<=mn+130;});var tg=Math.max.apply(null,el);
