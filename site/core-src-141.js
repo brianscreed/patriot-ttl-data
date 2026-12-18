@@ -1,6 +1,10 @@
 (function(){
 /* PATRIOT CORE - built 12/14/2026 from live Tulsa tags; each module keeps its original tag id */
 if(window.__ptrBuilt_CORE)return;window.__ptrBuilt_CORE=1;
+/* [ptr-own] 12/18/2026: a vehicle owned by a sister Patriot store says where it really is (the links card carries data-own=[[dealer_id]], the owning store) */
+try{(function(){var ME=141,S={141:['Patriot CDJR of Tulsa','4627 S Memorial Dr','Tulsa'],144:['Patriot CDJR of Pryor','5425 S Mill St','Pryor'],89:['Patriot CDJR of McAlester','916 S George Nigh Expy','McAlester']};
+function run(){if(location.pathname.indexOf('/inventory/')!==0)return;var cs=document.querySelectorAll('.ptr-vlinks[data-own]');for(var i=0;i<cs.length;i++){var c=cs[i],o=+c.getAttribute('data-own');if(!S[o]||o===ME||c.__ptrOwn===o)continue;c.__ptrOwn=o;var s=S[o],me=S[ME];var h=c.firstElementChild;if(h)h.textContent=h.textContent.replace(/ in [A-Za-z .]+, OK\s*$/,' at '+s[0]);var p=c.querySelector('p');if(p)p.textContent='This vehicle is at our sister store, '+s[0]+', '+s[1]+' in '+s[2]+', OK. We can bring it to '+me[2]+' for you to see it, or deliver it to your door.';c.classList.add('ptr-own-x');}}
+(window.ptrReg||function(f){(window.__ptrQ=window.__ptrQ||[]).push(f);})(run);})();}catch(e){}
 /* [ptr-modal] 12/17/2026: when a second vehicle opens in Motive's vehicle modal, hide the vehicle page underneath so only the viewed vehicle's price bar, price box and buttons show. 12/18/2026: uses an html class set by a light observer instead of body:has() (body:has re-checked the whole page on every change and slowed taps) */
 try{(function(){var de=document.documentElement,q=0;function go(){if(document.getElementById('ptr-modal-css'))return;var s=document.createElement('style');s.id='ptr-modal-css';s.textContent='html.ptr-vmodal [class*="MobileStickyCTA-module"][class*="__mobileCTA"]:not([class*="modal-module"] *),html.ptr-vmodal [class*="VehicleDetails-module"][class*="__page"]:not([class*="modal-module"] *){display:none!important}@media (max-width:767px){html.ptr-vmodal #ptr-mbar{display:none!important}}';(document.head||de).appendChild(s);}
 function chk(){q=0;var on=!!document.querySelector('[class*="modal-module"] [class*="VehicleDetails-module"][class*="__page"]');if(de.classList.contains('ptr-vmodal')!==on)de.classList.toggle('ptr-vmodal',on);}
@@ -1436,7 +1440,7 @@ if(window.ptrReg)window.ptrReg(run);else (window.__ptrQ=window.__ptrQ||[]).push(
 }catch(e){try{console.warn('PTR module 11345',e)}catch(_){}}
 /* [11350] */
 try{
-(function(){if(window.__ptrSpxGap)return;window.__ptrSpxGap=1;var P=/^[/](new-car-specials-tulsa-ok|ram-truck-specials-tulsa-ok|jeep-specials-tulsa-ok|used-car-specials-tulsa-ok|car-specials-tulsa-ok)[/]?$/;setInterval(function(){if(!P.test(location.pathname))return;var m=window.matchMedia('(max-width: 767px)').matches;[].forEach.call(document.querySelectorAll('.ccc-pg-sections [class*="Inventory-module"][class*="__page"]'),function(e){if(m){if(e.style.marginTop!=='8px')e.style.setProperty('margin-top','8px','important');}else if(e.style.marginTop==='8px'){e.style.removeProperty('margin-top');}});},600);})();
+/* 12/18/2026: specials-page phone gap moved to a pre-paint stylesheet (the 0.6s timer moved the vehicle grid after load) */
 }catch(e){try{console.warn('PTR module 11350',e)}catch(_){}}
 /* [11351] */
 try{
