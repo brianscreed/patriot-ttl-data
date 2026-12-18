@@ -525,8 +525,6 @@ function vc(){
 }
 var RX=/^\s*Make (?:us )?an Offer\s*$/i,NEW='Questions on Price?';RX=/(?!)/;
 function relabel(){
-  /* 12/18/2026 speed: RX is retired, so only the one TX phrase is left; a native text check first skips the full-page walk */
-  if((document.body.textContent||'').indexOf('top dollar given each time')<0)return;
   var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n,l=[];
   var TX={'No trade-in required, but top dollar given each time':'No trade-in required, but we make a fair, competitive offer on every trade'};
   while((n=w.nextNode())){if(RX.test(n.nodeValue)){if(!(n.parentElement&&n.parentElement.closest('[aria-label="Vehicle Card"],.ptrL-md')))l.push(n);}else{var tk=n.nodeValue.trim();if(TX[tk])n.nodeValue=n.nodeValue.replace(tk,TX[tk]);}}
