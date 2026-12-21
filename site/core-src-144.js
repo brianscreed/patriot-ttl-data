@@ -89,7 +89,7 @@ function wireTags(Q){
 }
 function count(){var inp=document.querySelector('.ptr-sxh input');if(!inp)return;
   var plain=!qs('search')&&!Object.keys((filt().appliedFilters)||{}).length;
-  var n=(plain&&snap&&snap.n0)?snap.n0:document.querySelectorAll('[aria-label="Inventory List"] [aria-label="Vehicle Card"]').length;var v='Search '+n+' results on this page';if(inp.getAttribute('aria-label')!==v)inp.setAttribute('aria-label',v);}
+  var L=document.querySelector('#inventory-results section[aria-label="Vehicles List"]');var n=L?L.children.length:((plain&&snap&&snap.n0)?snap.n0:0);var v='Search '+n+' results on this page';if(inp.getAttribute('aria-label')!==v)inp.setAttribute('aria-label',v);}
 function mount(){
   var sl=slugFor(location.pathname);
   if(!sl||!dk()){de.classList.remove('ptr-sx','ptr-sx-w');var x=document.querySelectorAll('.ptr-sxh,.ptr-sxq');for(var i=0;i<x.length;i++)x[i].remove();return;}
@@ -943,7 +943,7 @@ st.textContent='[class*="SrpInventorySearch-module"][class*="__res"]{display:non
 document.head.appendChild(st);
 var moves=0;
 function go(){
-  var list=document.querySelector('[aria-label="Inventory List"]');
+  var list=document.querySelector('[aria-label="Inventory List"]')||(document.documentElement.classList.contains('ptr-sx')?document.querySelector('#inventory-results section[aria-label="Vehicles List"]'):null);
   var ex=document.getElementById('ptr-rc');
   var inp=document.querySelector('input[aria-label*=" results"]');
   var m=inp&&(inp.getAttribute('aria-label')||'').match(/(\d[\d,]*)\s+results?/i);
