@@ -1673,7 +1673,7 @@ setTimeout(noRes,1500);setTimeout(noRes,4000);
 }catch(e){try{console.warn('PTR module 11085',e)}catch(_){}}
 /* [11034] */
 try{
-(function(){var start=new Date('2026-12-24T06:00:00Z'),end=new Date('2026-12-26T06:00:00Z'),now=new Date();if(now<start||now>=end)return;function add(){if(document.getElementById('ptr-hol'))return;var m=document.querySelector('main');if(!m)return;var d=document.createElement('div');d.id='ptr-hol';d.setAttribute('role','note');d.style.cssText='background:#0b2a4a;color:#fff;text-align:center;font:600 14px/1.35 system-ui,-apple-system,sans-serif;padding:8px 12px;';d.textContent='Holiday hours: we close at 2pm on Christmas Eve (Dec 24) and are closed Christmas Day (Dec 25).';m.insertBefore(d,m.firstChild);}add();var n=0,t=setInterval(function(){add();if(++n>20||new Date()>=end){clearInterval(t);if(new Date()>=end){var e=document.getElementById('ptr-hol');if(e)e.remove();}}},1500);})();
+(function(){var start=new Date('2026-12-24T06:00:00Z'),end=new Date('2026-12-26T06:00:00Z'),now=new Date();if(now<start||now>=end)return;function add(){if(document.getElementById('ptr-hol'))return;var m=document.querySelector('main');if(!m)return;var d=document.createElement('div');d.id='ptr-hol';d.setAttribute('role','note');d.style.cssText='background:#0b2a4a;color:#fff;text-align:center;font:600 14px/1.35 system-ui,-apple-system,sans-serif;padding:8px 12px;';d.textContent='Holiday hours: we are closed Christmas Day (Dec 25).';m.insertBefore(d,m.firstChild);}add();var n=0,t=setInterval(function(){add();if(++n>20||new Date()>=end){clearInterval(t);if(new Date()>=end){var e=document.getElementById('ptr-hol');if(e)e.remove();}}},1500);})();
 
 }catch(e){try{console.warn('PTR module 11034',e)}catch(_){}}
 /* [11089] */
