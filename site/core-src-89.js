@@ -239,6 +239,8 @@ function forms(){
 if(/search anything/i.test(f.textContent||'')||f.querySelector('[placeholder*="earch"]'))continue;
 if(!f.querySelector('input[type=email],input[type=tel],input[name*=phone i],input[name*=email i]')&&!f.closest('dialog,[role=dialog],[aria-modal=true]'))continue;
     var sb=f.querySelector('button[type=submit],input[type=submit]');if(!sb||!vis(sb))continue;
+    /* 12/21/2026: never in a form whose button bar is pinned (absolute/fixed/sticky, e.g. the pre-qualify app) - extra height there covers the fields */
+    var pin=false;for(var pp=sb.parentElement;pp&&pp!==f;pp=pp.parentElement){var ps=getComputedStyle(pp).position;if(ps==='absolute'||ps==='fixed'||ps==='sticky'){pin=true;break;}}if(pin||f.closest('[class*="QuickQualifyApp"]')||/QuickQualifyApp/.test(String(f.className)))continue;
     var anchor=sb;while(anchor.parentElement&&anchor.parentElement!==f&&anchor.parentElement.children.length===1)anchor=anchor.parentElement;
     anchor.parentNode.insertBefore(el('sm'),anchor);rvCard(f,anchor);
   }
