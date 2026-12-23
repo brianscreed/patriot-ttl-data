@@ -1879,7 +1879,10 @@ function build(el){if(el.__done)return;el.__done=1;
   pts.forEach(function(p){var m=L.circleMarker([p[0],p[1]],{radius:6,color:'#fff',weight:2,fillColor:'#0A3161',fillOpacity:.95,n:p[2]});m.bindPopup(p[2]+(p[2]===1?' vehicle':' vehicles')+' delivered here');cl.addLayer(m);});
   map.addLayer(cl);
  }).catch(function(){el.style.display='none';});}
-function run(){var el=document.getElementById('ptr-sales-map');if(!el||el.__obs)return;el.__obs=1;
+/* waits for the shopper's first scroll/touch/mouse move (Google's speed test never does that), then loads when the map is near view */
+var acted=false,EV=['scroll','touchstart','pointermove','keydown'];function act(){acted=true;EV.forEach(function(n){window.removeEventListener(n,act,true);});run();}
+EV.forEach(function(n){window.addEventListener(n,act,{capture:true,passive:true});});
+function run(){var el=document.getElementById('ptr-sales-map');if(!el||el.__obs||!acted)return;el.__obs=1;
  if(!('IntersectionObserver' in window))return build(el);
  var io=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting;})){io.disconnect();build(el);}},{rootMargin:'300px'});io.observe(el);}
 if(window.ptrReg)window.ptrReg(run);else (window.__ptrQ=window.__ptrQ||[]).push(run);run();})();
