@@ -64,9 +64,9 @@ function taxes(price,trade,isNew,year,v){
   var a=tax50(st,price,trade,isNew);return a!=null?{amt:a,ok:1,est:1}:{amt:0,ok:0};
 }
 /* ===== Delivery: same rules as the live Instant Delivery Quote (tag 11109) ===== */
-var LAT=34.8991,LON=-95.7525,OLAT=35.4676,OLON=-97.5164,R={a:4,b:3.5,c:3},LBL={a:'2 to 3 days',b:'3 to 5 days',c:'Over 5 days is OK'};
+var LAT=34.8991,LON=-95.7525,OLAT=35.4676,OLON=-97.5164,R={a:3.5,b:3,c:2.5},LBL={a:'2 to 3 days',b:'3 to 5 days',c:'Over 5 days is OK'};
 function dist(a1,o1,a2,o2){var r=3958.8,t=Math.PI/180,dl=(a2-a1)*t,dn=(o2-o1)*t;var a=Math.sin(dl/2)*Math.sin(dl/2)+Math.cos(a1*t)*Math.cos(a2*t)*Math.sin(dn/2)*Math.sin(dn/2);return 2*r*Math.asin(Math.sqrt(a));}
-function shipCost(){var la=D.slat!=null?D.slat:D.lat,lo=D.slat!=null?D.slon:D.lon;if(!D.ship||la==null)return null;var m=Math.round(dist(LAT,LON,la,lo)*1.2);if(m<=100)return {amt:0,m:m};return {amt:Math.ceil((m-100)*R[D.ship]/10)*10,m:m};}
+function shipCost(){var la=D.slat!=null?D.slat:D.lat,lo=D.slat!=null?D.slon:D.lon;if(!D.ship||la==null)return null;var m=Math.round(dist(LAT,LON,la,lo)*1.2);if(m<=100)return {amt:0,m:m};return {amt:Math.ceil(m*R[D.ship]/10)*10,m:m};}
 function geo(z){return fetch('https://api.zippopotam.us/us/'+z).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){var p=j.places[0];return {city:p['place name'],st:p['state abbreviation'],lat:+p.latitude,lon:+p.longitude};});}
 /* ===== Saved deal (follows the shopper sitewide) ===== */
 function SS(){return PV?sessionStorage:localStorage;}function SK(){return PV?'ptrBMDv':'ptrBMD';}
