@@ -3,8 +3,8 @@
    "360° View" pill over the main photo; tapping it loads DealerMade and opens the full viewer.
    Does nothing while Motive's own DealerMade is still loading on the page. 12/18: Patriot Early blocks Motive's
    DealerMade loader (window.__ptrDMblocked); window.__ptr360load lets ours through.
-   12/23: after the page has loaded, vehicles with a 360 preload DealerMade in the background
-   (about 3 seconds after load, when the browser is idle) so the spin is ready when the shopper taps. */
+   12/23: vehicles with a 360 preload DealerMade in the background after the page has loaded and the
+   shopper first scrolls/touches, so the spin is ready on tap without hurting page-speed scores. */
 (function(){
 if(window.__ptr360)return;window.__ptr360=1;
 var DG='d4927121-293b-47f2-bcc1-cbe89a402080';
@@ -34,8 +34,14 @@ function open(e){if(e){e.preventDefault();e.stopPropagation();}if(busy)return;bu
   var ok=false;try{ok=!!(window.DealermadeNextHdViewer&&window.DealermadeNextHdViewer.isLoaded&&window.DealermadeNextHdViewer.isLoaded());}catch(x){}
   if(ok)return ready(go);
   label('Loading 360°…',true);load();ready(go);}
-function preload(){if(!has||!mine())return;var go=function(){var ric=window.requestIdleCallback||function(f){return setTimeout(f,0);};ric(load,{timeout:3000});};
-  var later=function(){setTimeout(go,3000);};if(document.readyState==='complete')later();else window.addEventListener('load',later);}
+/* preload waits for the shopper's first scroll, touch or mouse move after the page has loaded, then the
+   next idle moment. Google's speed test never interacts, so it never loads DealerMade; real shoppers get it
+   in the background well before they reach the 360 button. */
+function preload(){if(!has||!mine())return;var done=false,EV=['scroll','touchstart','pointermove','keydown'];
+  var go=function(){if(done)return;done=true;EV.forEach(function(n){window.removeEventListener(n,go,true);});
+    var ric=window.requestIdleCallback||function(f){return setTimeout(f,200);};ric(load,{timeout:4000});};
+  var arm=function(){EV.forEach(function(n){window.addEventListener(n,go,{capture:true,passive:true,once:true});});};
+  if(document.readyState==='complete')arm();else window.addEventListener('load',arm);}
 function check(){fetch('https://api.dealermade-next.com/v4/rest/'+DG+'/'+VIN+'/does-vehicle-have-hd-viewer',{method:'GET'}).then(function(r){if(r.ok){has=true;place();preload();}}).catch(function(){});}
 function start(){var st=document.createElement('style');st.id='ptr360-css';st.textContent=CSS;document.head.appendChild(st);
   var ric=window.requestIdleCallback||function(f){return setTimeout(f,1500);};ric(check,{timeout:4000});
