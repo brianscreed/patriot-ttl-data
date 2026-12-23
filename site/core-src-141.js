@@ -1878,11 +1878,14 @@ function build(el){if(el.__done)return;el.__done=1;
   L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',{maxZoom:12,attribution:'Tiles &copy; Esri &mdash; Esri, HERE, Garmin, OpenStreetMap contributors'}).addTo(map);
   /* dots sized to read as dense coverage; Oklahoma (n=-1, every OK ZIP) a little bigger so home reads as one solid blob */
   var r=function(h){var k=map.getZoom(),v=k<4.5?4.6:k<6?6:8;return h?v*1.5:v;};
-  var ms=pts.map(function(p){var h=p[2]<0,m=L.circleMarker([p[0],p[1]],{renderer:R,radius:r(h),stroke:false,fillColor:'#C8102E',fillOpacity:h?.9:.8,interactive:!h});m.__h=h;if(!h)m.bindPopup(p[2]+(p[2]===1?' vehicle':' vehicles')+' delivered here');return m.addTo(map);});
+  var ms=pts.map(function(p){var h=p[2]<0,m=L.circleMarker([p[0],p[1]],{renderer:R,radius:r(h),stroke:false,fillColor:'#A50D25',fillOpacity:h?.95:.85,interactive:!h});m.__h=h;if(!h)m.bindPopup(p[2]+(p[2]===1?' vehicle':' vehicles')+' delivered here');return m.addTo(map);});
   map.on('zoomend',function(){ms.forEach(function(m){m.setRadius(r(m.__h));});});
   /* Oklahoma, home of all Patriot stores, solid red */
   js('https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js').then(function(){return fetch('https://cdn.jsdelivr.net/npm/us-atlas@3.0.1/states-10m.json').then(function(x){return x.json();});}).then(function(t){
-   var f=window.topojson.feature(t,t.objects.states).features.filter(function(x){return x.id==='40';})[0];if(!f)return;
+   /* states with deliveries (from the sales files, plus Oklahoma) shaded light red under the darker dots */
+   var DEL='01,02,04,05,06,08,09,10,12,13,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,45,46,47,48,49,50,51,53,54,55,56'.split(',');
+   var fs=window.topojson.feature(t,t.objects.states).features.filter(function(x){return DEL.indexOf(x.id)>-1;});
+   L.geoJSON({type:'FeatureCollection',features:fs},{interactive:false,style:{stroke:false,fillColor:'#F4A3A8',fillOpacity:.55}}).addTo(map).bringToBack();
    /* state outlines on top of the dots */
    L.geoJSON(window.topojson.mesh(t,t.objects.states,function(a,b){return a!==b;}),{interactive:false,style:{color:'#333',weight:1.1,opacity:.75,fill:false}}).addTo(map);
    L.geoJSON(window.topojson.mesh(t,t.objects.nation),{interactive:false,style:{color:'#333',weight:1.3,opacity:.8,fill:false}}).addTo(map);
