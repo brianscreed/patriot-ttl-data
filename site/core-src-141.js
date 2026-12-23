@@ -1885,7 +1885,8 @@ function build(el){if(el.__done)return;el.__done=1;
    /* states with deliveries (from the sales files, plus Oklahoma) shaded light red under the darker dots */
    var DEL='01,02,04,05,06,08,09,10,12,13,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,45,46,47,48,49,50,51,53,54,55,56'.split(',');
    var fs=window.topojson.feature(t,t.objects.states).features.filter(function(x){return DEL.indexOf(x.id)>-1;});
-   L.geoJSON({type:'FeatureCollection',features:fs},{interactive:false,style:{stroke:false,fillColor:'#F4A3A8',fillOpacity:.55}}).addTo(map).bringToBack();
+   if(!map.getPane('ptrShade')){map.createPane('ptrShade').style.zIndex=350;}
+   L.geoJSON({type:'FeatureCollection',features:fs},{pane:'ptrShade',renderer:L.svg({pane:'ptrShade'}),interactive:false,style:{stroke:false,fillColor:'#F4A3A8',fillOpacity:.55}}).addTo(map);
    /* state outlines on top of the dots */
    L.geoJSON(window.topojson.mesh(t,t.objects.states,function(a,b){return a!==b;}),{interactive:false,style:{color:'#333',weight:1.1,opacity:.75,fill:false}}).addTo(map);
    L.geoJSON(window.topojson.mesh(t,t.objects.nation),{interactive:false,style:{color:'#333',weight:1.3,opacity:.8,fill:false}}).addTo(map);
