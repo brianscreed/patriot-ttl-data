@@ -1865,19 +1865,20 @@ if(document.readyState==='complete')setTimeout(__ptrLazy,0);else window.addEvent
 })();
 
 /* 12/23/2026: #PricesAreReal sales map. Fills <div id="ptr-sales-map"> only when it scrolls near view, so it costs
-   nothing on page load. One pin per delivery area (ZIP centroid, rounded), clustered; counts only, no customer data. */
+   nothing on page load. One red dot per delivery area (ZIP centroid, rounded), no clustering; counts only, no customer data. */
 (function(){if(window.__ptrSalesMap)return;window.__ptrSalesMap=1;
 var DATA='https://cdn.jsdelivr.net/gh/brianscreed/patriot-ttl-data@4d5deb8e9433908472abc6182c85bcdb4e6a3303/data/sales-map.json',U='https://unpkg.com/';
 function css(h){var l=document.createElement('link');l.rel='stylesheet';l.href=h;document.head.appendChild(l);}
 function js(s){return new Promise(function(ok,no){var e=document.createElement('script');e.src=s;e.onload=ok;e.onerror=no;document.head.appendChild(e);});}
 function build(el){if(el.__done)return;el.__done=1;
- css(U+'leaflet@1.9.4/dist/leaflet.css');css(U+'leaflet.markercluster@1.5.3/dist/MarkerCluster.css');css(U+'leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css');
- js(U+'leaflet@1.9.4/dist/leaflet.js').then(function(){return js(U+'leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js');}).then(function(){return fetch(DATA).then(function(r){return r.json();});}).then(function(pts){
-  var L=window.L,map=L.map(el,{scrollWheelZoom:false,worldCopyJump:true}).setView([38.5,-96],4);
+ css(U+'leaflet@1.9.4/dist/leaflet.css');
+ js(U+'leaflet@1.9.4/dist/leaflet.js').then(function(){return fetch(DATA).then(function(r){return r.json();});}).then(function(pts){
+  var L=window.L,R=L.canvas({padding:.5}),map=L.map(el,{scrollWheelZoom:false,preferCanvas:true,zoomSnap:.25});
+  map.fitBounds([[24.5,-124.8],[49.4,-66.9]],{padding:[6,6]});
   L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',{maxZoom:12,attribution:'Tiles &copy; Esri &mdash; Esri, HERE, Garmin, OpenStreetMap contributors'}).addTo(map);
-  var cl=L.markerClusterGroup({showCoverageOnHover:false,maxClusterRadius:45,iconCreateFunction:function(c){var n=0;c.getAllChildMarkers().forEach(function(m){n+=m.options.n;});var s=n<50?34:n<500?42:52;return L.divIcon({html:'<div style="width:'+s+'px;height:'+s+'px;line-height:'+s+'px;border-radius:50%;background:#C8102E;color:#fff;font:700 13px/'+s+'px system-ui,sans-serif;text-align:center;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35)">'+n.toLocaleString()+'</div>',className:'',iconSize:[s,s]});}});
-  pts.forEach(function(p){var m=L.circleMarker([p[0],p[1]],{radius:6,color:'#fff',weight:2,fillColor:'#0A3161',fillOpacity:.95,n:p[2]});m.bindPopup(p[2]+(p[2]===1?' vehicle':' vehicles')+' delivered here');cl.addLayer(m);});
-  map.addLayer(cl);
+  var z=map.getZoom(),r=function(){var k=map.getZoom();return k<4.5?3.2:k<6?4.5:6;};
+  var ms=pts.map(function(p){var m=L.circleMarker([p[0],p[1]],{renderer:R,radius:r(),stroke:false,fillColor:'#C8102E',fillOpacity:.8});m.bindPopup(p[2]+(p[2]===1?' vehicle':' vehicles')+' delivered here');return m.addTo(map);});
+  map.on('zoomend',function(){var v=r();ms.forEach(function(m){m.setRadius(v);});});
  }).catch(function(){el.style.display='none';});}
 /* waits for the shopper's first scroll/touch/mouse move (Google's speed test never does that), then loads when the map is near view */
 var acted=false,EV=['scroll','touchstart','pointermove','keydown'];function act(){acted=true;EV.forEach(function(n){window.removeEventListener(n,act,true);});run();}
