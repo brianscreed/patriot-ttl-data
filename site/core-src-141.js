@@ -1882,7 +1882,11 @@ function build(el){if(el.__done)return;el.__done=1;
   /* Oklahoma, home of all Patriot stores, solid red */
   js('https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js').then(function(){return fetch('https://cdn.jsdelivr.net/npm/us-atlas@3.0.1/states-10m.json').then(function(x){return x.json();});}).then(function(t){
    var f=window.topojson.feature(t,t.objects.states).features.filter(function(x){return x.id==='40';})[0];if(!f)return;
-   L.geoJSON(f,{style:{stroke:true,color:'#C8102E',weight:1,fillColor:'#C8102E',fillOpacity:.85}}).bindTooltip('Oklahoma: home of Patriot Auto Group',{sticky:true}).addTo(map).bringToBack();
+   /* home state: filled with the same red dots so it blends with the rest of the map */
+   var ring=f.geometry.type==='Polygon'?f.geometry.coordinates[0]:f.geometry.coordinates[0][0];
+   var inside=function(x,y){var c=false;for(var i=0,j=ring.length-1;i<ring.length;j=i++){var xi=ring[i][0],yi=ring[i][1],xj=ring[j][0],yj=ring[j][1];if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))c=!c;}return c;};
+   var seed=7,rnd=function(){seed=(seed*9301+49297)%233280;return seed/233280;};
+   for(var y=33.62;y<=37.0;y+=0.14){for(var x=-103.0;x<=-94.43;x+=0.17){var px=x+(rnd()-.5)*.12,py=y+(rnd()-.5)*.1;if(inside(px,py))ms.push(L.circleMarker([py,px],{renderer:R,radius:r(),stroke:false,fillColor:'#C8102E',fillOpacity:.8,interactive:false}).addTo(map));}}
    /* state outlines on top of the dots */
    L.geoJSON(window.topojson.mesh(t,t.objects.states,function(a,b){return a!==b;}),{interactive:false,style:{color:'#333',weight:1.1,opacity:.75,fill:false}}).addTo(map);
    L.geoJSON(window.topojson.mesh(t,t.objects.nation),{interactive:false,style:{color:'#333',weight:1.3,opacity:.8,fill:false}}).addTo(map);
