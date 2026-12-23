@@ -2,7 +2,9 @@
    DealerMade no longer loads with the page. Vehicles that have a DealerMade 360 get a
    "360° View" pill over the main photo; tapping it loads DealerMade and opens the full viewer.
    Does nothing while Motive's own DealerMade is still loading on the page. 12/18: Patriot Early blocks Motive's
-   DealerMade loader (window.__ptrDMblocked); window.__ptr360load lets ours through. */
+   DealerMade loader (window.__ptrDMblocked); window.__ptr360load lets ours through.
+   12/23: after the page has loaded, vehicles with a 360 preload DealerMade in the background
+   (about 3 seconds after load, when the browser is idle) so the spin is ready when the shopper taps. */
 (function(){
 if(window.__ptr360)return;window.__ptr360=1;
 var DG='d4927121-293b-47f2-bcc1-cbe89a402080';
@@ -24,15 +26,17 @@ function place(){if(!has||!mine()||(window.DealermadeNextHdViewer&&!window.__ptr
 function label(t,b){if(!btn)return;btn.querySelector('span').textContent=t;btn.setAttribute('aria-busy',b?'true':'false');}
 function ga(n){try{if(window.gtag)gtag('event',n,{vehicle_vin:VIN});}catch(e){}}
 function ready(cb){var n=0;(function w(){var A=window.DealermadeNextHdViewer,ok=false;try{ok=!!(A&&A.isLoaded&&A.isLoaded());}catch(e){}if(ok)return cb(A);if(++n>120)return cb(null);setTimeout(w,100);})();}
+function load(){var st2=document.getElementById('ptr360-css');if(st2&&st2.textContent.indexOf(MINI)<0)st2.textContent+=MINI;
+  window.__ptr360load=1;
+  if(!document.querySelector('script[src="'+LOADER+'"]')){var s=document.createElement('script');s.src=LOADER;s.async=true;document.body.appendChild(s);}}
 function open(e){if(e){e.preventDefault();e.stopPropagation();}if(busy)return;busy=true;ga('ptr_360_open');
   var go=function(A){busy=false;label('360° View',false);if(!A){ga('ptr_360_fail');return;}try{A.manualOpenHdExperienceModal();}catch(x){ga('ptr_360_fail');}};
-  if(window.DealermadeNextHdViewer)return ready(go);
-  label('Loading 360°…',true);
-  var st2=document.getElementById('ptr360-css');if(st2&&st2.textContent.indexOf(MINI)<0)st2.textContent+=MINI;
-  window.__ptr360load=1;
-  if(!document.querySelector('script[src="'+LOADER+'"]')){var s=document.createElement('script');s.src=LOADER;s.async=true;document.body.appendChild(s);}
-  ready(go);}
-function check(){fetch('https://api.dealermade-next.com/v4/rest/'+DG+'/'+VIN+'/does-vehicle-have-hd-viewer',{method:'GET'}).then(function(r){if(r.ok){has=true;place();}}).catch(function(){});}
+  var ok=false;try{ok=!!(window.DealermadeNextHdViewer&&window.DealermadeNextHdViewer.isLoaded&&window.DealermadeNextHdViewer.isLoaded());}catch(x){}
+  if(ok)return ready(go);
+  label('Loading 360°…',true);load();ready(go);}
+function preload(){if(!has||!mine())return;var go=function(){var ric=window.requestIdleCallback||function(f){return setTimeout(f,0);};ric(load,{timeout:3000});};
+  var later=function(){setTimeout(go,3000);};if(document.readyState==='complete')later();else window.addEventListener('load',later);}
+function check(){fetch('https://api.dealermade-next.com/v4/rest/'+DG+'/'+VIN+'/does-vehicle-have-hd-viewer',{method:'GET'}).then(function(r){if(r.ok){has=true;place();preload();}}).catch(function(){});}
 function start(){var st=document.createElement('style');st.id='ptr360-css';st.textContent=CSS;document.head.appendChild(st);
   var ric=window.requestIdleCallback||function(f){return setTimeout(f,1500);};ric(check,{timeout:4000});
   (window.ptrReg||function(f){(window.__ptrQ=window.__ptrQ||[]).push(f);})(place);}
