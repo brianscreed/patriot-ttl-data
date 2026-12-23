@@ -1863,12 +1863,3 @@ document.addEventListener('click',function(e){
 }
 if(document.readyState==='complete')setTimeout(__ptrLazy,0);else window.addEventListener('load',function(){setTimeout(__ptrLazy,0);});
 })();
-
-/* 12/23/2026: phones hide the SRP trust strip, so #PricesAreReal goes on the vehicle-count row instead */
-(function(){if(window.__ptrRealM)return;window.__ptrRealM=1;
-function run(){if(window.innerWidth>767)return;var s=document.querySelector('[class*="Collection-module"][class*="__vehiclesList"]');if(!s)return;
- var c=null;for(var i=0;i<s.children.length&&i<4;i++){var k=s.children[i];if(/^\s*[\d,]+\s+vehicles?\s*$/i.test(k.textContent||'')||k.querySelector&&k.querySelector('#ptr-real-m')){c=k;break;}}
- if(!c||c.querySelector('#ptr-real-m'))return;
- c.style.display='flex';c.style.alignItems='center';c.style.justifyContent='space-between';c.style.gap='8px';
- var a=document.createElement('a');a.id='ptr-real-m';a.href='/prices-are-real';a.style.cssText='font-size:13px;font-weight:700;color:#C8102E;text-decoration:none;white-space:nowrap';a.textContent='#PricesAreReal \u203a';c.appendChild(a);}
-if(window.ptrReg)window.ptrReg(run);else (window.__ptrQ=window.__ptrQ||[]).push(run);run();})();
