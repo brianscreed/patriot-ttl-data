@@ -1899,3 +1899,35 @@ function run(){var el=document.getElementById('ptr-sales-map');if(!el||el.__obs|
  if(!('IntersectionObserver' in window))return build(el);
  var io=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting;})){io.disconnect();build(el);}},{rootMargin:'300px'});io.observe(el);}
 if(window.ptrReg)window.ptrReg(run);else (window.__ptrQ=window.__ptrQ||[]).push(run);run();})();
+/* [TAXZIP] Patriot Delivers page: shopper ZIP -> no Oklahoma tax + their state's law and estimate (12/23/2026) */
+try{(function(){if(window.__ptrTaxZip)return;window.__ptrTaxZip=1;
+var B='https://cdn.jsdelivr.net/gh/brianscreed/patriot-ttl-data@0d2ddbf3ece16f32d1947336711a4c40786f894e/';
+var D={price:33601,msrp:34325,weight:3650,gvwr:4950,hp:17.5,mpg:27,mpgCity:24,isNew:true,financed:true,trade:0,fuel:'gas',modelYear:2027,body:'car'};
+var LAW=null,ENG=null;
+function j(u){return fetch(B+u).then(function(r){if(!r.ok)throw 0;return r.json();});}
+function law(){return LAW||(LAW=j('data/state-law.json'));}
+function eng(){if(window.PatriotTTL)return Promise.resolve(window.PatriotTTL);return ENG||(ENG=new Promise(function(res,rej){var s=document.createElement('script');s.src=B+'engine/ttl.js';s.onload=function(){window.PatriotTTL?res(window.PatriotTTL):rej(0);};s.onerror=rej;document.head.appendChild(s);}));}
+function m(n){return '$'+Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+var css='#ptr-tax-zip{max-width:760px;margin:24px auto;border:3px solid #C8102E;border-radius:14px;padding:18px;background:#fff7f6;font-family:inherit;box-sizing:border-box}#ptr-tax-zip h2{margin:0 0 6px;font-size:24px;color:#C8102E;line-height:1.2}#ptr-tax-zip .s{margin:0 0 12px;font-size:15px;color:#333;line-height:1.45}#ptr-tax-zip .f{display:flex;gap:8px;flex-wrap:wrap}#ptr-tax-zip input{flex:1 1 150px;font-size:18px;padding:12px;border:2px solid #ccc;border-radius:8px;min-width:0}#ptr-tax-zip button{padding:12px 18px;border:0;border-radius:8px;background:#C8102E;color:#fff;font-weight:800;font-size:16px;cursor:pointer}#ptr-tax-zip .o{margin-top:14px}#ptr-tax-zip .h{font-size:21px;font-weight:800;color:#C8102E;margin:0 0 6px}#ptr-tax-zip .o p{margin:0 0 10px;line-height:1.5;font-size:15px}#ptr-tax-zip table{width:100%;border-collapse:collapse;background:#fff;margin:6px 0 8px;font-size:15px}#ptr-tax-zip td{padding:8px 10px;border-bottom:1px solid #eee}#ptr-tax-zip td+td{text-align:right;white-space:nowrap}#ptr-tax-zip tr.t td{font-weight:800;border-bottom:0;background:#f3f5f8}#ptr-tax-zip .cap{font-size:13px;color:#555;margin:0 0 4px}#ptr-tax-zip .ch{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}#ptr-tax-zip .ch button{background:#fff;color:#0A3161;border:2px solid #0A3161;font-size:14px;padding:8px 12px}#ptr-tax-zip .ch button.on{background:#0A3161;color:#fff}#ptr-tax-zip .e{color:#c00;font-size:14px}#ptr-tax-zip a.g{display:inline-block;margin-top:4px;color:#C8102E;font-weight:800;text-decoration:underline}';
+function build(el){if(el.dataset.on)return;el.dataset.on='1';var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+el.innerHTML='<h2>What Taxes Will You Pay?</h2><p class="s">Enter your home ZIP code to see your state\u2019s rules and an estimate of your tax, title and registration.</p><div class="f"><input inputmode="numeric" maxlength="5" placeholder="Your Home ZIP Code" aria-label="Your home ZIP code" autocomplete="postal-code"><button type="button">Show My Taxes</button></div><div class="o" aria-live="polite"></div>';
+var inp=el.querySelector('input'),out=el.querySelector('.o');
+function go(){var z=(inp.value||'').replace(/\D/g,'');if(z.length!==5){out.innerHTML='<p class="e">Please enter a 5-digit ZIP code.</p>';return;}out.innerHTML='<p>Looking up your state\u2026</p>';
+fetch('https://api.zippopotam.us/us/'+z).then(function(r){if(!r.ok)throw 1;return r.json();}).then(function(g){var p=g.places[0],sa=p['state abbreviation'],town=p['place name'];
+return law().then(function(L){var S=L.states[sa];if(!S)throw 1;var nm=S.S;
+var head=sa==='OK'?'<div class="h">You Live in Oklahoma.</div><p>You pay the same Oklahoma tax you would pay at any Oklahoma dealer. Delivery is included within 100 miles of our dealership.</p>':'<div class="h">You Pay No Oklahoma Tax.</div><p>Buying from Patriot in Oklahoma, you pay <b>zero Oklahoma sales or excise tax</b>. The only tax you pay is '+S.tax+', when you register the vehicle in '+nm+'. We handle the paperwork so you can register it at home.</p>';
+var guide=S.slug?'<a class="g" href="/'+S.slug+'">See Our Full '+nm+' Delivery Guide</a>':'';
+if(sa==='AK'||sa==='HI'){out.innerHTML=head+'<p>Alaska and Hawaii delivery is quoted by a real person on our team. Call us and we\u2019ll walk you through '+nm+' tax and registration.</p>';return;}
+return Promise.all([eng(),j('rules/'+sa+'.json'),j('zips/'+sa+'.json').catch(function(){return null;})]).then(function(a){var E=a[0],R=a[1],Z=a[2],opts=[null];
+if(Z){var zz=(Z.zips||Z)[z];if(zz)opts=(Array.isArray(zz)?zz:[zz]).slice().sort(function(x,y){return (y.s||0)-(x.s||0);});}
+var lab=function(k){var o=(L.slabels[sa]||{})[k]||L.labels[k]||(k.charAt(0).toUpperCase()+k.slice(1).replace(/_/g,' '));return o.replace('{S}',nm);};
+function show(i){var o=opts[i],r;try{r=E.calc(R,o,D);}catch(x){out.innerHTML=head+(S.sum?'<p>'+S.sum+'</p>':'')+guide;return;}
+var rows='';Object.keys(r.lines).forEach(function(k){var v=r.lines[k];if(v)rows+='<tr><td>'+lab(k)+'</td><td>'+m(v)+'</td></tr>';});
+var ch='';if(opts.length>1&&opts[0]){ch='<p class="cap"><b>Which City?</b> Your ZIP code crosses tax lines. Pick where you live:</p><div class="ch">'+opts.map(function(x,n){return '<button type="button" data-i="'+n+'"'+(n===i?' class="on"':'')+'>'+(x.n||x.c||('Option '+(n+1)))+'</button>';}).join('')+'</div>';}
+out.innerHTML=head+(S.sum?'<p><b>'+nm+' in plain English:</b> '+S.sum+'</p>':'')+ch+'<p class="cap">Estimated '+nm+' tax, title and registration on a $33,601 2027 Jeep Compass, '+(o&&o.n?o.n:town)+', '+sa+' '+z+'</p><table>'+rows+'<tr class="t"><td>Estimated total</td><td>'+m(r.total)+'</td></tr></table>'+guide;
+[].forEach.call(out.querySelectorAll('.ch button'),function(b){b.addEventListener('click',function(){show(+b.getAttribute('data-i'));});});}
+show(0);});});}).catch(function(){out.innerHTML='<p class="e">We couldn\u2019t find that ZIP code. Please check it and try again.</p>';});}
+el.querySelector('button').addEventListener('click',go);inp.addEventListener('keydown',function(e){if(e.key==='Enter')go();});}
+function scan(){var el=document.getElementById('ptr-tax-zip');if(el)build(el);}
+if(window.ptrReg)window.ptrReg(scan);else{(window.__ptrQ=window.__ptrQ||[]).push(scan);}setTimeout(scan,1500);
+})();}catch(e){try{console.warn('PTR module TAXZIP',e)}catch(_){}}
