@@ -1874,7 +1874,7 @@ function build(el){if(el.__done)return;el.__done=1;
  css(U+'leaflet@1.9.4/dist/leaflet.css');css(U+'leaflet.markercluster@1.5.3/dist/MarkerCluster.css');css(U+'leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css');
  js(U+'leaflet@1.9.4/dist/leaflet.js').then(function(){return js(U+'leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js');}).then(function(){return fetch(DATA).then(function(r){return r.json();});}).then(function(pts){
   var L=window.L,map=L.map(el,{scrollWheelZoom:false,worldCopyJump:true}).setView([38.5,-96],4);
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertile_voyager/{z}/{x}/{y}{r}.png',{maxZoom:12,subdomains:'abcd',attribution:'&copy; OpenStreetMap contributors &copy; CARTO'}).addTo(map);
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{maxZoom:12,subdomains:'abcd',attribution:'&copy; OpenStreetMap contributors &copy; CARTO'}).addTo(map);
   var cl=L.markerClusterGroup({showCoverageOnHover:false,maxClusterRadius:45,iconCreateFunction:function(c){var n=0;c.getAllChildMarkers().forEach(function(m){n+=m.options.n;});var s=n<50?34:n<500?42:52;return L.divIcon({html:'<div style="width:'+s+'px;height:'+s+'px;line-height:'+s+'px;border-radius:50%;background:#C8102E;color:#fff;font:700 13px/'+s+'px system-ui,sans-serif;text-align:center;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35)">'+n.toLocaleString()+'</div>',className:'',iconSize:[s,s]});}});
   pts.forEach(function(p){var m=L.circleMarker([p[0],p[1]],{radius:6,color:'#fff',weight:2,fillColor:'#0A3161',fillOpacity:.95,n:p[2]});m.bindPopup(p[2]+(p[2]===1?' vehicle':' vehicles')+' delivered here');cl.addLayer(m);});
   map.addLayer(cl);
