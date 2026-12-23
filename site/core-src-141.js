@@ -372,6 +372,7 @@ function strip(){
   p.innerHTML=SH+'<span>'+L[c]+'<span class="i" aria-hidden="true">i</span><small>'+S[c]+'</small></span>';p.addEventListener('click',pop);w.appendChild(p);
   var d=document.createElement('a');d.className='ptrB-c d';d.href='/ship-your-vehicle-to-your-door';
   d.innerHTML=TR+'<span>We Deliver Nationwide<small>Delivery Included Within 100 Miles</small></span>';w.appendChild(d);
+  if(!document.getElementById('ptr-real')){var a=document.createElement('a');a.id='ptr-real';a.href='/prices-are-real';a.style.cssText='display:block;text-align:center;font-size:13.5px;font-weight:700;color:#0A3161;text-decoration:none;margin:0 0 10px;line-height:1.3';a.innerHTML='<span style="color:#C8102E">#PricesAreReal</span> \u2014 the price you see is the real price. See How It Works \u203a';w.parentNode.insertBefore(a,w.nextSibling);}
 }
 function ph(){var is=document.querySelectorAll('input[placeholder]');for(var i=0;i<is.length;i++){if(/^search\s+[\d,]+\s+results?/i.test(is[i].placeholder))is[i].placeholder='Search anything. Really.';}}
 function run(){try{strip();}catch(e){}try{ph();}catch(e){}}
