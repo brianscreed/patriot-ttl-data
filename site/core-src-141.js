@@ -1879,6 +1879,11 @@ function build(el){if(el.__done)return;el.__done=1;
   var z=map.getZoom(),r=function(){var k=map.getZoom();return k<4.5?3.2:k<6?4.5:6;};
   var ms=pts.map(function(p){var m=L.circleMarker([p[0],p[1]],{renderer:R,radius:r(),stroke:false,fillColor:'#C8102E',fillOpacity:.8});m.bindPopup(p[2]+(p[2]===1?' vehicle':' vehicles')+' delivered here');return m.addTo(map);});
   map.on('zoomend',function(){var v=r();ms.forEach(function(m){m.setRadius(v);});});
+  /* Oklahoma, home of all Patriot stores, solid red */
+  js('https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js').then(function(){return fetch('https://cdn.jsdelivr.net/npm/us-atlas@3.0.1/states-10m.json').then(function(x){return x.json();});}).then(function(t){
+   var f=window.topojson.feature(t,t.objects.states).features.filter(function(x){return x.id==='40';})[0];if(!f)return;
+   L.geoJSON(f,{style:{stroke:true,color:'#C8102E',weight:1,fillColor:'#C8102E',fillOpacity:.85}}).bindTooltip('Oklahoma: home of Patriot Auto Group',{sticky:true}).addTo(map).bringToBack();
+  }).catch(function(){});
  }).catch(function(){el.style.display='none';});}
 /* waits for the shopper's first scroll/touch/mouse move (Google's speed test never does that), then loads when the map is near view */
 var acted=false,EV=['scroll','touchstart','pointermove','keydown'];function act(){acted=true;EV.forEach(function(n){window.removeEventListener(n,act,true);});run();}
