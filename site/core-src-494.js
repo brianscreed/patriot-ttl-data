@@ -952,7 +952,7 @@ function pmBox(s,shown,low,pend,n){var b=document.getElementById('ptrPMN');
   if(!need){if(b)b.remove();return;}
   var M='$'+s.m.toLocaleString('en-US')+'/mes';
   var h=s.near?(shown?'<b>Mostrando los m\u00e1s cercanos arriba de '+M+'.</b><span>Los veh\u00edculos arriba de tu presupuesto est\u00e1n marcados.</span>':'<b>Nada dentro de un 10% de '+M+' con tu configuraci\u00f3n actual.</b>')
-    :'<b>Ning\u00fan veh\u00edculo aqu\u00ed cumple con '+M+' con tu configuraci\u00f3n actual.</b>'+(low?'<span>El m\u00e1s bajo es de $'+low.toLocaleString('en-US')+'/mo.</span>':'');
+    :'<b>Ning\u00fan veh\u00edculo aqu\u00ed cumple con '+M+' con tu configuraci\u00f3n actual.</b>'+(low?'<span>El m\u00e1s bajo es de $'+low.toLocaleString('en-US')+'/mes.</span>':'');
   h+='<div class="r"><button type="button" class="ch">Cambiar Mi Pago</button>'+(s.near?'':'<button type="button" class="nr">Ver Los M\u00e1s Cercanos</button>')+'<button type="button" class="cl">Quitar L\u00edmite de Pago</button></div>';
   if(!b){b=document.createElement('div');b.id='ptrPMN';b.setAttribute('role','status');}
   if(b.__h!==h){b.innerHTML=h;b.__h=h;
@@ -1492,7 +1492,7 @@ function one(box){{
     var down=P.m==='%'?price*P.v/100:P.v;var tot=+box.getAttribute('data-ptr-tot')||0,otd=box.getAttribute('data-ptr-otd')==='1';var amt=(tot||price)-down;
     var rp=lab.parentNode.querySelector(':scope > .ptrP-rate');
     if(amt<MINFIN){if(rp)rp.remove();lab.classList.remove('ptrP-big');setT(lab,'Cont\u00e1ctanos');setT(val,money(down)+' de enganche deja menos de '+money(MINFIN)+' para financiar.');setH(extra,'<button class="ptrP-ed" type="button">Cambiar plazo</button>');return lab;}
-    var reb=P.t===4,mx=reb?Math.min(72,g.term):g.term,TL=[36,48,60,72,84].filter(function(x){return x<=mx;}),ct=chT(),term=ct?(TL.filter(function(x){return x<=ct;}).pop()||TL[TL.length-1]):TL[TL.length-1],apr=reb?18:bandApr(g,P.t,term);lab.classList.toggle('ptrP-big',!!P.c);setT(lab,moneyF(pmt(amt,apr,term))+'/mo');
+    var reb=P.t===4,mx=reb?Math.min(72,g.term):g.term,TL=[36,48,60,72,84].filter(function(x){return x<=mx;}),ct=chT(),term=ct?(TL.filter(function(x){return x<=ct;}).pop()||TL[TL.length-1]):TL[TL.length-1],apr=reb?18:bandApr(g,P.t,term);lab.classList.toggle('ptrP-big',!!P.c);setT(lab,moneyF(pmt(amt,apr,term))+'/mes');
     var srp=true;/* 12/14: no APR pill anywhere; APR is bold in the line under the payment */if(srp&&rp){rp.remove();rp=null;}if(!rp&&!srp){rp=document.createElement('button');rp.type='button';rp.className='ptrP-ed ptrP-rate';rp.setAttribute('data-wiz','1');rp.setAttribute('data-src','rate_badge');rp.setAttribute('aria-label','Cambiar mi tasa');lab.parentNode.insertBefore(rp,lab);}
     var rh='<b>'+apr.toFixed(2)+'%</b> APR'+(reb?' est.':'')+' <span>\u270e</span>';if(rp&&rp.__h!==rh){rp.innerHTML=rh;rp.__h=rh;}
     setV(val,money(down)+' de enganche'+(tot?' sobre '+(otd?'precio final est. ':'tu trato ')+money(tot):'')+', '+term+' meses al <b class="ptrP-apr">'+apr.toFixed(2)+'% APR</b> \u00b7 '+TIERS[P.t][0]+' cr\u00e9dito ('+TIERS[P.t][1]+')'+(function(){try{var q=JSON.parse(localStorage.getItem('ptrPQ')||'null');return q&&q.t===P.t?' \u00b7 de tu precalificaci\u00f3n':'';}catch(x){return '';}})());
