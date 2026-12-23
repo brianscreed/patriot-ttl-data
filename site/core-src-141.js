@@ -1883,6 +1883,9 @@ function build(el){if(el.__done)return;el.__done=1;
   js('https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js').then(function(){return fetch('https://cdn.jsdelivr.net/npm/us-atlas@3.0.1/states-10m.json').then(function(x){return x.json();});}).then(function(t){
    var f=window.topojson.feature(t,t.objects.states).features.filter(function(x){return x.id==='40';})[0];if(!f)return;
    L.geoJSON(f,{style:{stroke:true,color:'#C8102E',weight:1,fillColor:'#C8102E',fillOpacity:.85}}).bindTooltip('Oklahoma: home of Patriot Auto Group',{sticky:true}).addTo(map).bringToBack();
+   /* state outlines on top of the dots */
+   L.geoJSON(window.topojson.mesh(t,t.objects.states,function(a,b){return a!==b;}),{interactive:false,style:{color:'#333',weight:1.1,opacity:.75,fill:false}}).addTo(map);
+   L.geoJSON(window.topojson.mesh(t,t.objects.nation),{interactive:false,style:{color:'#333',weight:1.3,opacity:.8,fill:false}}).addTo(map);
   }).catch(function(){});
  }).catch(function(){el.style.display='none';});}
 /* waits for the shopper's first scroll/touch/mouse move (Google's speed test never does that), then loads when the map is near view */
