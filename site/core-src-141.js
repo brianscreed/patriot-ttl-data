@@ -1867,7 +1867,7 @@ if(document.readyState==='complete')setTimeout(__ptrLazy,0);else window.addEvent
 /* 12/23/2026: #PricesAreReal sales map. Fills <div id="ptr-sales-map"> only when it scrolls near view, so it costs
    nothing on page load. One red dot per delivery area (ZIP centroid, rounded), no clustering; counts only, no customer data. */
 (function(){if(window.__ptrSalesMap)return;window.__ptrSalesMap=1;
-var DATA='https://cdn.jsdelivr.net/gh/brianscreed/patriot-ttl-data@4d5deb8e9433908472abc6182c85bcdb4e6a3303/data/sales-map.json',U='https://unpkg.com/';
+var DATA='https://cdn.jsdelivr.net/gh/brianscreed/patriot-ttl-data@bffb781af192885b00e1d8f8ac327a5665d980d6/data/sales-map.json',U='https://unpkg.com/';
 function css(h){var l=document.createElement('link');l.rel='stylesheet';l.href=h;document.head.appendChild(l);}
 function js(s){return new Promise(function(ok,no){var e=document.createElement('script');e.src=s;e.onload=ok;e.onerror=no;document.head.appendChild(e);});}
 function build(el){if(el.__done)return;el.__done=1;
@@ -1876,17 +1876,13 @@ function build(el){if(el.__done)return;el.__done=1;
   var L=window.L,R=L.canvas({padding:.5}),map=L.map(el,{scrollWheelZoom:false,preferCanvas:true,zoomSnap:.25});
   map.fitBounds([[24.5,-124.8],[49.4,-66.9]],{padding:[6,6]});
   L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',{maxZoom:12,attribution:'Tiles &copy; Esri &mdash; Esri, HERE, Garmin, OpenStreetMap contributors'}).addTo(map);
-  var z=map.getZoom(),r=function(){var k=map.getZoom();return k<4.5?3.2:k<6?4.5:6;};
-  var ms=pts.map(function(p){var m=L.circleMarker([p[0],p[1]],{renderer:R,radius:r(),stroke:false,fillColor:'#C8102E',fillOpacity:.8});m.bindPopup(p[2]+(p[2]===1?' vehicle':' vehicles')+' delivered here');return m.addTo(map);});
-  map.on('zoomend',function(){var v=r();ms.forEach(function(m){m.setRadius(v);});});
+  /* dots sized to read as dense coverage; Oklahoma (n=-1, every OK ZIP) a little bigger so home reads as one solid blob */
+  var r=function(h){var k=map.getZoom(),v=k<4.5?4.6:k<6?6:8;return h?v*1.5:v;};
+  var ms=pts.map(function(p){var h=p[2]<0,m=L.circleMarker([p[0],p[1]],{renderer:R,radius:r(h),stroke:false,fillColor:'#C8102E',fillOpacity:h?.9:.8,interactive:!h});m.__h=h;if(!h)m.bindPopup(p[2]+(p[2]===1?' vehicle':' vehicles')+' delivered here');return m.addTo(map);});
+  map.on('zoomend',function(){ms.forEach(function(m){m.setRadius(r(m.__h));});});
   /* Oklahoma, home of all Patriot stores, solid red */
   js('https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js').then(function(){return fetch('https://cdn.jsdelivr.net/npm/us-atlas@3.0.1/states-10m.json').then(function(x){return x.json();});}).then(function(t){
    var f=window.topojson.feature(t,t.objects.states).features.filter(function(x){return x.id==='40';})[0];if(!f)return;
-   /* home state: filled with the same red dots so it blends with the rest of the map */
-   var ring=f.geometry.type==='Polygon'?f.geometry.coordinates[0]:f.geometry.coordinates[0][0];
-   var inside=function(x,y){var c=false;for(var i=0,j=ring.length-1;i<ring.length;j=i++){var xi=ring[i][0],yi=ring[i][1],xj=ring[j][0],yj=ring[j][1];if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))c=!c;}return c;};
-   var seed=7,rnd=function(){seed=(seed*9301+49297)%233280;return seed/233280;};
-   for(var y=33.62;y<=37.0;y+=0.14){for(var x=-103.0;x<=-94.43;x+=0.17){var px=x+(rnd()-.5)*.12,py=y+(rnd()-.5)*.1;if(inside(px,py))ms.push(L.circleMarker([py,px],{renderer:R,radius:r(),stroke:false,fillColor:'#C8102E',fillOpacity:.8,interactive:false}).addTo(map));}}
    /* state outlines on top of the dots */
    L.geoJSON(window.topojson.mesh(t,t.objects.states,function(a,b){return a!==b;}),{interactive:false,style:{color:'#333',weight:1.1,opacity:.75,fill:false}}).addTo(map);
    L.geoJSON(window.topojson.mesh(t,t.objects.nation),{interactive:false,style:{color:'#333',weight:1.3,opacity:.8,fill:false}}).addTo(map);
