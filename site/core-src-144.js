@@ -1727,3 +1727,12 @@ document.addEventListener('click',function(e){
 }
 if(document.readyState==='complete')setTimeout(__ptrLazy,0);else window.addEventListener('load',function(){setTimeout(__ptrLazy,0);});
 })();
+/* [CAREDGE] Footer: CarEdge Certified compact badge, not clickable, image only (12/29/2026) */
+try{(function(){if(window.__ptrCE)return;window.__ptrCE=1;
+var SRC='https://caredge.com/dti-api/badge/patriot-chrysler-jeep-dodge-ram-of-pryor--ok-pryor/image?format=pill&variant=light';
+function add(){var f=document.querySelector('footer');if(!f||document.getElementById('ptr-ce-foot'))return;var cap=f.querySelector('[class*="CaptchaNotice-module"]');
+var d=document.createElement('div');d.id='ptr-ce-foot';d.style.cssText='text-align:center;padding:14px 12px 4px';
+d.innerHTML='<img src="'+SRC+'" alt="CarEdge Certified for pricing transparency: Patriot Chrysler Jeep Dodge RAM of Pryor" width="200" height="46" loading="lazy" decoding="async" style="width:200px;height:46px;display:inline-block">';
+if(cap)f.insertBefore(d,cap);else f.appendChild(d);}
+if(window.ptrReg)window.ptrReg(add);else{(window.__ptrQ=window.__ptrQ||[]).push(add);}setTimeout(add,2500);
+})();}catch(e){try{console.warn('PTR module CAREDGE',e)}catch(_){}}
