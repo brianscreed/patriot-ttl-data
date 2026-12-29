@@ -1,9 +1,9 @@
 /* PTR model page content: New Ram 1500 (Tulsa 141). Built 12/29/2026.
    Puts the Ram 1500 buyer guide under the first page of trucks on the collection page.
-   Preview path only until Brian approves. */
+   Approved by Brian 12/29/2026; live on /cars/new-ram-1500-trucks. */
 (function(){
 if(window.__ptrModel1500)return;window.__ptrModel1500=1;
-var PATHS=/^\/cars\/new-ram-1500-trucks-preview\/?$/;
+var PATHS=/^\/cars\/new-ram-1500-trucks(-preview)?\/?$/;
 if(!PATHS.test(location.pathname))return;
 if(/[?&]page=([2-9]|\d\d)/.test(location.search))return;
 
