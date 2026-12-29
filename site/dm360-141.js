@@ -4,14 +4,15 @@
    Does nothing while Motive's own DealerMade is still loading on the page. 12/18: Patriot Early blocks Motive's
    DealerMade loader (window.__ptrDMblocked); window.__ptr360load lets ours through.
    12/23: vehicles with a 360 preload DealerMade in the background after the page has loaded and the
-   shopper first scrolls/touches, so the spin is ready on tap without hurting page-speed scores. */
+   shopper first scrolls/touches, so the spin is ready on tap without hurting page-speed scores.
+   12/29: button moved to the top right so the "recent views" badge (top left) never covers it. */
 (function(){
 if(window.__ptr360)return;window.__ptr360=1;
 var DG='d4927121-293b-47f2-bcc1-cbe89a402080';
 var LOADER='https://api.dealermade-next.com/v4/system-services/dm-next-hd-viewer-loader';
 var m=location.pathname.match(/^\/inventory\/.*?([A-HJ-NPR-Z0-9]{17})\/?$/i);if(!m)return;
 var VIN=m[1].toUpperCase(),has=false,busy=false,btn=null;
-var CSS='.ptr360{position:absolute;top:12px;left:12px;z-index:10;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border:0;border-radius:999px;background:rgba(10,49,97,.92);color:#fff;font:700 14px/1 inherit;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.3)}'+
+var CSS='.ptr360{position:absolute;top:12px;right:12px;z-index:10;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border:0;border-radius:999px;background:rgba(10,49,97,.92);color:#fff;font:700 14px/1 inherit;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.3)}'+
 '.ptr360 svg{width:18px;height:18px;flex:none}.ptr360[aria-busy=true]{opacity:.85;cursor:progress}'+
 'html.ptr-vmodal .ptr360{display:none}';
 /* added only when we load DealerMade ourselves: its small inline preview never shows, only the full viewer */
