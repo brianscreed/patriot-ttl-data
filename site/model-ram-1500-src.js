@@ -75,7 +75,7 @@ var H=''
 +'<div><h3>The price is the price</h3><p>MSRP, our discount and each rebate are listed on the truck. The dealer fee is already included. What you see is what we sell it for.</p></div>'
 +'<div><h3>No strings attached</h3><p>No required trade-in, no required dealer financing and no mandatory add-ons. Pay cash, use your own bank or credit union, or let us shop over 50 lenders for you.</p></div>'
 +'<div><h3>Rebates, said plainly</h3><p>Most Ram rebates are national. A few depend on where you live or what you qualify for, so we confirm yours before you sign anything.</p></div>'
-+'<div><h3>Independently verified</h3><p>CarEdge, an independent car-buying service, has certified our pricing with an A grade and a 100/100 transparency score.</p></div>'
++'<div><h3>Independently verified</h3><p><a href="https://caredge.com/dealer/patriot-chrysler-dodge-jeep-ram--3831004751046276657" target="_blank" rel="noopener">CarEdge</a>, an independent car-buying service, has certified our pricing with an A grade and a 100/100 transparency score. <a href="https://caredge.com/dealer/patriot-chrysler-dodge-jeep-ram--3831004751046276657" target="_blank" rel="noopener">See our CarEdge profile</a>.</p></div>'
 +'</div>'
 +'<p>See the whole policy on our <a href="/prices-are-real">#PricesAreReal page</a>.</p>'
 
