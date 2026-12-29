@@ -19,7 +19,10 @@ var MINI='#dealermade-next-hd-viewer-mini-viewer{display:none!important}';
 var ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="4"/><path d="M15 6.5l2 2.2-2.6 1.1"/></svg>';
 function motiveDM(){return !!document.querySelector('[class*="DealerMade-module"]');}
 function host(){var c=[].slice.call(document.querySelectorAll('[class*="VehicleCarousel-module"][class*="__vehicleCarousel"]')).filter(function(x){return x.offsetHeight>0&&!x.closest('[class*="modal-module"]');});return c[0]||null;}
-function mine(){return window.__ptrDMblocked||!motiveDM();}
+/* 12/29: Motive now leaves its DealerMade placement empty and never requests the loader, so the button
+   also shows whenever DealerMade isn't actually running on the page (no viewer object, no mini viewer). */
+function motiveRunning(){return !!(window.DealermadeNextHdViewer||document.getElementById('dealermade-next-hd-viewer-mini-viewer'));}
+function mine(){return window.__ptrDMblocked||!motiveDM()||window.__ptr360load||!motiveRunning();}
 function place(){if(!has||!mine()||(window.DealermadeNextHdViewer&&!window.__ptr360load))return;var h=host();if(!h)return;if(btn&&btn.parentNode===h)return;
   if(!btn){btn=document.createElement('button');btn.type='button';btn.className='ptr360';btn.setAttribute('aria-label','Open the 360 degree view of this vehicle');btn.innerHTML=ICON+'<span>360° View</span>';btn.addEventListener('click',open,true);}
   if(getComputedStyle(h).position==='static')h.style.position='relative';h.appendChild(btn);}
