@@ -102,8 +102,10 @@ var H=''
 
 +'<h2>From Truck Buyers Outside Oklahoma</h2>'
 +'<div class="p15-rv">'
-+'<div><p class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</p><p>&ldquo;I was in the market for a Ram Rebel and being from Texas I shopped vehicles at all of the local dealerships and even went to Houston&hellip; The price was better than every dealership I went to and within 24 hours he had me financed and ready to pick up.&rdquo;</p><p class="who">Kent H., Texas &middot; Google review</p></div>'
++'<div><p class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</p><p>&ldquo;I was in the market for a Ram Rebel and being from Texas I shopped vehicles at all of the local dealerships and even went to Houston&hellip; The price was better than every dealership I went to.&rdquo;</p><p class="who">Kent H., Texas &middot; Google review</p></div>'
++'<div><p class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</p><p>&ldquo;Outstanding text-only purchase and then they delivered and picked up my trade in 250 miles away. Effortless. Friendly. Great deal.&rdquo;</p><p class="who">trodger &middot; DealerRater review</p></div>'
 +'<div><p class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</p><p>&ldquo;I bought my truck from them from Texas because no one had the features that I wanted locally&hellip; they also delivered my truck and took my trade in without having to leave my house.&rdquo;</p><p class="who">Mahmoud A., Texas &middot; Google review</p></div>'
++'<div><p class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</p><p>&ldquo;We are from Louisiana. We saw the truck online, called, put down a deposit and flew in&hellip; Once we got to the dealership, the truck was waiting in the front door.&rdquo;</p><p class="who">Kasey, Louisiana &middot; DealerRater review</p></div>'
 +'</div>'
 +'<p>Read more on our <a href="/car-delivery-reviews">delivery reviews page</a>.</p>'
 
