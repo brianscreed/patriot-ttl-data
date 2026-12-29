@@ -63,7 +63,7 @@ var H=''
 +'<p>Still torn? Our <a href="/ram-3500-dually-vs-single-rear-wheel-tulsa-ok">dually vs. single rear wheel</a> comparison goes deeper.</p>'
 
 +'<h2 class="s">The Real Price on a One-Ton</h2>'
-+'<p>Each Ram 3500 shows MSRP, our discount and every rebate as its own line, and our dealer fee is already in the advertised price. You do not need to trade in or finance with us to get it. When you are ready, Build My Deal adds your home state&rsquo;s taxes, your trade and your delivery cost to that price, so you see the whole number before you talk to anyone.</p>'
++'<p>Each Ram 3500 shows MSRP, our discount and every rebate as its own line, and our dealer fee is already in the advertised price. You do not need to trade in or finance with us to get it, and <a href="https://caredge.com/dealer/patriot-chrysler-dodge-jeep-ram--3831004751046276657" target="_blank" rel="noopener">CarEdge</a>, an independent car-buying service, has certified our pricing with an A grade and a 100/100 transparency score. When you are ready, Build My Deal adds your home state&rsquo;s taxes, your trade and your delivery cost to that price, so you see the whole number before you talk to anyone.</p>'
 +'<div id="ptr-tax-zip"><h3>What Taxes Will You Pay?</h3><p>Enter your home ZIP code to see your state&rsquo;s rules and an estimate of your tax, title and registration.</p></div>'
 
 +'<h2 class="s">A Dually Delivering Your Dually</h2>'
