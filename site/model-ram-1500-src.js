@@ -7,7 +7,7 @@ var PATHS=/^\/cars\/new-ram-1500-trucks-preview\/?$/;
 if(!PATHS.test(location.pathname))return;
 if(/[?&]page=([2-9]|\d\d)/.test(location.search))return;
 
-var CSS='.p15{font-family:inherit;color:#1d2733;grid-column:1/-1;width:100%;box-sizing:border-box;margin:18px 0 26px;max-width:100%}'
+var CSS='.p15{font-family:inherit;color:#1d2733;grid-column:1/-1;width:100%;box-sizing:border-box;margin:18px auto 26px;max-width:1100px}'
 +'.p15 *{box-sizing:border-box}'
 +'.p15-band{background:#0A3161;color:#fff;border-radius:14px;padding:22px 22px 20px;margin:0 0 20px}'
 +'.p15-band h2{color:#fff;font-size:26px;line-height:1.2;margin:0 0 8px}'
@@ -100,7 +100,12 @@ var H=''
 +'<h2>Want It Leveled or Lifted Before It Ships?</h2>'
 +'<p>Patriot Customs, our in-house shop, can level or lift your Ram 1500 and add wheels and tires before it leaves. The work is done and aligned by our own technicians, so the truck shows up finished. See <a href="/cars/customs">lifted trucks in stock</a> or our <a href="/lifted-trucks-shipped-to-your-door">lifted truck delivery page</a>.</p>'
 
-+'<!--REVIEWS-->'
++'<h2>From Truck Buyers Outside Oklahoma</h2>'
++'<div class="p15-rv">'
++'<div><p class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</p><p>&ldquo;I was in the market for a Ram Rebel and being from Texas I shopped vehicles at all of the local dealerships and even went to Houston&hellip; The price was better than every dealership I went to and within 24 hours he had me financed and ready to pick up.&rdquo;</p><p class="who">Kent H., Texas &middot; Google review</p></div>'
++'<div><p class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</p><p>&ldquo;I bought my truck from them from Texas because no one had the features that I wanted locally&hellip; they also delivered my truck and took my trade in without having to leave my house.&rdquo;</p><p class="who">Mahmoud A., Texas &middot; Google review</p></div>'
++'</div>'
++'<p>Read more on our <a href="/car-delivery-reviews">delivery reviews page</a>.</p>'
 
 +'<h2>Ram 1500 Questions We Hear Most</h2>'
 +'<div class="p15-faq">'
