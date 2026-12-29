@@ -9,11 +9,11 @@ if(/[?&]page=([2-9]|\d\d)/.test(location.search))return;
 
 var CSS='.p15{font-family:inherit;color:#1d2733;grid-column:1/-1;width:100%;box-sizing:border-box;margin:18px auto 26px;max-width:1100px}'
 +'.p15 *{box-sizing:border-box}'
-+'.p15-band{background:#0A3161;color:#fff;border-radius:14px;padding:22px 22px 20px;margin:0 0 20px}'
-+'.p15-band h2{color:#fff;font-size:26px;line-height:1.2;margin:0 0 8px}'
-+'.p15-band p{margin:0;font-size:16px;line-height:1.5;color:#e7edf6}'
-+'.p15-band .p15-tags{margin-top:12px;font-weight:800;font-size:15px;letter-spacing:.2px}'
-+'.p15-band .p15-tags a{color:#fff;text-decoration:underline;margin-right:14px}'
++'.p15-band{background:#0A3161;border-radius:12px;padding:34px 22px;margin:8px 0 22px;text-align:center}'
++'.p15-band h2{color:#fff;margin:0 0 12px;font-size:clamp(28px,5vw,42px);line-height:1.15}'
++'.p15-band p{color:#e8ecf4;max-width:760px;margin:0 auto 18px;font-size:17px;line-height:1.5}'
++'.p15-band a{display:inline-block;margin:6px;padding:12px 22px;border-radius:8px;font-weight:700;text-decoration:none;font-size:16px}'
++'.p15-band a.r{background:#D84022;color:#fff}.p15-band a.w{background:#fff;color:#0A3161}'
 +'.p15 h2{font-size:24px;line-height:1.25;color:#0A3161;margin:28px 0 10px}'
 +'.p15 h3{font-size:18px;line-height:1.3;color:#0A3161;margin:0 0 6px}'
 +'.p15 p{font-size:16px;line-height:1.6;margin:0 0 12px}'
@@ -46,13 +46,13 @@ var CSS='.p15{font-family:inherit;color:#1d2733;grid-column:1/-1;width:100%;box-
 +'.p15-cta{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 4px}'
 +'.p15-cta a{display:inline-block;padding:12px 18px;border-radius:8px;text-decoration:none;font-weight:800;font-size:15px;min-height:44px}'
 +'.p15-cta .r{background:#C8102E;color:#fff}.p15-cta .w{background:#fff;color:#0A3161;border:2px solid #0A3161}'
-+'@media(max-width:620px){.p15-band{padding:18px 16px}.p15-band h2{font-size:22px}.p15 h2{font-size:21px}.p15-ce{flex-direction:column;align-items:flex-start}}';
++'@media(max-width:620px){.p15-band{padding:26px 16px}.p15 h2{font-size:21px}.p15-ce{flex-direction:column;align-items:flex-start}}';
 
 var H=''
 +'<section class="p15" id="ram-1500-buyers-guide" aria-label="Buying a Ram 1500 from Patriot">'
 +'<div class="p15-band"><h2>Real Prices. Your Deal. Delivered Nationwide.</h2>'
-+'<p>Patriot Auto Group has sold more than 1,000 Ram 1500s to buyers outside Oklahoma, in 40 states. Here is how it works when you buy a Ram 1500 from us without leaving home.</p>'
-+'<p class="p15-tags"><a href="/prices-are-real">#PricesAreReal</a><a href="/ship-your-vehicle-to-your-door">#PatriotDelivers</a></p></div>'
++'<p>Patriot has sold thousands of vehicles to buyers in all 50 states and multiple countries. Here is how buying a Ram 1500 from us works without leaving home.</p>'
++'<a class="r" href="/prices-are-real">#PricesAreReal</a><a class="w" href="/ship-your-vehicle-to-your-door">#PatriotDelivers</a></div>'
 
 +'<h2>Why Buy Your Ram 1500 From Patriot?</h2>'
 +'<p>Half-ton trucks are some of the most shopped vehicles in America, and plenty of dealers price them the same way: a low number online that grows once you are in the chair. We post the price we will actually sell the truck for. Each one shows MSRP, our discount and every rebate as its own line, and our dealer fee is already in the advertised price. You do not have to trade in, you do not have to finance with us, and nobody is going to bolt on paint protection or nitrogen in the tires to make the deal work.</p>'
