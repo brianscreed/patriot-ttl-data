@@ -5,6 +5,7 @@
 if(window.__ptrModel1500)return;window.__ptrModel1500=1;
 var PATHS=/^\/cars\/new-ram-1500-trucks(-preview)?\/?$/;
 if(!PATHS.test(location.pathname))return;
+window.__ptrDelBtn='<a class="b" href="/cars/new-ram-1500-trucks">Shop New Ram 1500s</a><a class="b b2" href="/cars/used-ram-1500">Shop Used Ram 1500s</a>';
 if(/[?&]page=([2-9]|\d\d)/.test(location.search))return;
 
 var CSS='.p15{font-family:inherit;color:#1d2733;grid-column:1/-1;width:100%;box-sizing:border-box;margin:18px auto 26px;max-width:1100px}'
@@ -59,7 +60,7 @@ var H=''
 +'<p>You also get a bigger pick than one local lot carries. Our three stores share inventory, so the right cab, bed, engine and color is usually here even when your dealer back home has to &ldquo;locate one.&rdquo;</p>'
 
 +'<h2>Which Ram 1500 Engine Fits How You Use It?</h2>'
-+'<p>For 2027 the Ram 1500 offers seven engine choices. Here is how they line up, using Ram&rsquo;s published numbers for a properly equipped truck.</p>'
++'<p>For 2027 Ram offers seven engine versions in the 1500. These are the five you will see most often, using Ram&rsquo;s published numbers for a properly equipped truck. The Rumble Bee family adds HEMI V8 options of its own.</p>'
 +'<div class="p15-wrap"><table class="p15-eng"><thead><tr><th>Engine</th><th>Power</th><th>Max towing</th><th>Who it fits</th></tr></thead><tbody>'
 +'<tr><td>3.6L Pentastar V6 with eTorque</td><td>305 hp</td><td>8,100 lbs</td><td>Work trucks and daily drivers. Highest payload in the lineup, up to 2,340 lbs.</td></tr>'
 +'<tr><td>5.7L HEMI V8</td><td>395 hp, 410 lb-ft</td><td>11,470 lbs</td><td>Buyers who want the V8 sound and a proven engine for boats and campers.</td></tr>'

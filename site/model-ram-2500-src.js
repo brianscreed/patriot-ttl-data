@@ -4,6 +4,7 @@
 (function(){
 if(window.__ptrModel2500)return;window.__ptrModel2500=1;
 if(!/^\/cars\/new-2500s(-preview)?\/?$/.test(location.pathname))return;
+window.__ptrDelBtn='<a class="b" href="/cars/new-2500s">Shop New Ram 2500s</a><a class="b b2" href="/cars/all-ram-2500-inventory">Shop New &amp; Used Ram 2500s</a>';
 if(/[?&]page=([2-9]|\d\d)/.test(location.search))return;
 
 var CSS='.h25{font-family:inherit;color:#1f262e;grid-column:1/-1;width:100%;max-width:1100px;margin:18px auto 28px;box-sizing:border-box}'

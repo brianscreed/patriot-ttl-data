@@ -4,6 +4,7 @@
 (function(){
 if(window.__ptrModel3500)return;window.__ptrModel3500=1;
 if(!/^\/cars\/new-3500s(-preview)?\/?$/.test(location.pathname))return;
+window.__ptrDelBtn='<a class="b" href="/cars/new-3500s">Shop New Ram 3500s</a><a class="b b2" href="/cars/all-ram-3500-inventory">Shop New &amp; Used Ram 3500s</a>';
 if(/[?&]page=([2-9]|\d\d)/.test(location.search))return;
 
 var CSS='.k35{font-family:inherit;color:#20252b;grid-column:1/-1;width:100%;max-width:1100px;margin:18px auto 28px;box-sizing:border-box}'
