@@ -1,6 +1,6 @@
 /* PTR model page content: New Ram 2500 (Tulsa 141). Built 12/29/2026.
    Written for the heavy-duty buyer: diesel vs HEMI, hard-to-find builds, business buyers.
-   Preview path only until Brian approves. */
+   Approved by Brian 12/29/2026. */
 (function(){
 if(window.__ptrModel2500)return;window.__ptrModel2500=1;
 if(!/^\/cars\/new-2500s(-preview)?\/?$/.test(location.pathname))return;
@@ -70,6 +70,7 @@ var H=''
 +'<h2 class="t">Getting a 2500 to Your Door</h2>'
 +'<p>Your truck rides on our own open steel trailer, pulled by our own insured driver, one truck at a time. Delivery is included within 100 miles of our Tulsa store. Farther out, the ZIP code tool below shows your price in seconds, with no name or phone number needed. Most deliveries arrive in 2 to 5 days, and we deliver in all 50 states. A real person on our team quotes Alaska and Hawaii.</p>'
 +'<div id="ptr-del-zip"><h3>What Will Delivery Cost?</h3><p>Enter your home ZIP code and see your delivery price in seconds.</p></div>'
++'<p>Ram 2500s leave our lot for farms, job sites and RV pads across the country, and we run them often to <a href="/vehicle-delivery-illinois">Illinois</a>, <a href="/vehicle-delivery-texas">Texas</a>, <a href="/vehicle-delivery-arkansas">Arkansas</a>, <a href="/vehicle-delivery-kansas">Kansas</a>, <a href="/vehicle-delivery-missouri">Missouri</a>, <a href="/vehicle-delivery-new-mexico">New Mexico</a> and <a href="/vehicle-delivery-colorado">Colorado</a>. Each state page covers that state&rsquo;s tax and registration in plain terms.</p>'
 
 +'<h2 class="t">Truck Buyers From Out of State</h2>'
 +'<div class="h25-rv">'

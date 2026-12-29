@@ -1,6 +1,6 @@
 /* PTR model page content: New Ram 3500 (Tulsa 141). Built 12/29/2026.
    Written for the one-ton buyer: trailer-first sizing, dually vs single rear wheel, payload.
-   Preview path only until Brian approves. */
+   Approved by Brian 12/29/2026. */
 (function(){
 if(window.__ptrModel3500)return;window.__ptrModel3500=1;
 if(!/^\/cars\/new-3500s(-preview)?\/?$/.test(location.pathname))return;
@@ -74,6 +74,7 @@ var H=''
 +'<li><b>Get it</b>Most deliveries arrive in 2 to 5 days.</li>'
 +'</ol>'
 +'<div id="ptr-del-zip"><h3>What Will Delivery Cost?</h3><p>Enter your ZIP code and see your delivery price in seconds. No name, phone number or email.</p></div>'
++'<p>Duallies and one-tons from our lot end up hooked to stock trailers and fifth-wheels all over the map. Buyers in <a href="/vehicle-delivery-texas">Texas</a>, <a href="/vehicle-delivery-arkansas">Arkansas</a>, <a href="/vehicle-delivery-missouri">Missouri</a>, <a href="/vehicle-delivery-kansas">Kansas</a>, <a href="/vehicle-delivery-new-mexico">New Mexico</a>, <a href="/vehicle-delivery-colorado">Colorado</a> and <a href="/vehicle-delivery-illinois">Illinois</a> can see how registration works where they live on our state delivery pages.</p>'
 
 +'<h2 class="s">From One-Ton and Long-Distance Buyers</h2>'
 +'<div class="k35-rv">'
