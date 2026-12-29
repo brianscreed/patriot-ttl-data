@@ -1954,3 +1954,12 @@ el.querySelector('button').addEventListener('click',go);inp.addEventListener('ke
 function scan(){var el=document.getElementById('ptr-del-zip');if(el)build(el);}
 if(window.ptrReg)window.ptrReg(scan);else{(window.__ptrQ=window.__ptrQ||[]).push(scan);}setTimeout(scan,1500);
 })();}catch(e){try{console.warn('PTR module DELZIP',e)}catch(_){}}
+/* [CAREDGE] Footer: CarEdge Certified compact badge, not clickable, image only (no CarEdge script) (12/29/2026) */
+try{(function(){if(window.__ptrCE)return;window.__ptrCE=1;
+var SRC='https://caredge.com/dti-api/badge/patriot-chrysler-dodge-jeep-ram--3831004751046276657/image?format=pill&variant=light';
+function add(){var f=document.querySelector('footer');if(!f||document.getElementById('ptr-ce-foot'))return;var cap=f.querySelector('[class*="CaptchaNotice-module"]');
+var d=document.createElement('div');d.id='ptr-ce-foot';d.style.cssText='text-align:center;padding:14px 12px 4px';
+d.innerHTML='<img src="'+SRC+'" alt="CarEdge Certified for pricing transparency: Patriot Chrysler Dodge Jeep RAM of Tulsa" width="200" height="46" loading="lazy" decoding="async" style="width:200px;height:46px;display:inline-block">';
+if(cap)f.insertBefore(d,cap);else f.appendChild(d);}
+if(window.ptrReg)window.ptrReg(add);else{(window.__ptrQ=window.__ptrQ||[]).push(add);}setTimeout(add,2500);
+})();}catch(e){try{console.warn('PTR module CAREDGE',e)}catch(_){}}
