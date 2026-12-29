@@ -24,7 +24,7 @@ var CSS='.wrx{font-family:inherit;color:#20252b;grid-column:1/-1;width:100%;max-
 +'.wrx-dr dt{font-weight:700;color:#5a6573}.wrx-dr dd{margin:0}'
 +'.wrx-en{width:100%;border-collapse:collapse;margin:8px 0;font-size:15px}'
 +'.wrx-en th,.wrx-en td{padding:11px 12px;text-align:left;vertical-align:top;border-bottom:1px solid #d6dde8}'
-+'.wrx-en th{background:#5b6b3a;color:#fff}.wrx-en td:first-child{font-weight:700;color:#0A3161}'
++'.wrx-en th{background:#5b6b3a;color:#fff}.wrx-en td:nth-child(2),.wrx-en td:first-child{white-space:nowrap}.wrx-en td:first-child{font-weight:700;color:#0A3161}'
 +'.wrx-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}'
 +'.wrx-tr{margin:10px 0;border-left:4px solid #d6dde8;padding-left:18px}'
 +'.wrx-tr div{position:relative;margin:0 0 16px}'
