@@ -127,7 +127,7 @@ function cOk(sh){if(D.c)return true;if(free()){var fz=sh.querySelector('.cz'),fv
 function vehCtx(){var b=[].slice.call(document.querySelectorAll('[class*="PricingDisplay-module"][class*="__pricingDisplay"]')).filter(function(x){return x.getBoundingClientRect().height>0&&x.querySelector('.ptrBD-li');})[0];
   if(!vdp()||!b)return {lab:D.lv?D.lv.lab:'(deal built on a search page)',rows:'',v:D.lv||{}};var v=veh(b)||{},vin=(location.pathname.match(/([A-HJ-NPR-Z0-9]{17})/i)||[])[1]||v.vin||'';
   var lv={y:v.make_year||v.year||'',mk:v.make||'',md:v.model||'',tr:v.trim||'',vin:vin,lab:(document.title||'').split(' at ')[0].replace(/[\u00ae\u2122]/g,'')+(v.stock_number?' | Stock '+v.stock_number:'')+(vin?' | VIN '+vin:'')};D.lv=lv;save();
-  var rows=[].slice.call(b.querySelectorAll(':scope > .ptrBD-li')).filter(function(r){return !r.classList.contains('ptrBD-tmr')&&!r.classList.contains('ptrBD-pmr');}).map(function(r){return r.innerText.replace(/\s*\n\s*/g,' ').replace(/\(Figure now\)|\bedit\b/g,'').replace(/\s+/g,' ').trim();});
+  var rows=[].slice.call(b.querySelectorAll(':scope > .ptrBD-li')).filter(function(r){return !r.classList.contains('ptrBD-tmr')&&!r.classList.contains('ptrBD-pmr');}).map(function(r){return r.innerText.replace(/\s*\n\s*/g,' ').replace(/\(Figure now\)|\bedit\b|Enter ZIP/g,'').replace(/\s+/g,' ').trim();});
   return {lab:lv.lab,rows:rows.join(' | '),v:lv};}
 function sendLead(step){if(!D.c||PV)return;try{if(D.c.f==='Test Brian'&&D.c.l==='Test Creed'&&localStorage.getItem('ptrNoLead')==='1')return;}catch(e){}var cx=vehCtx(),P=payP(),T=D.trade;
   var txt=('BUILD MY DEAL ('+step+') | '+cx.lab+' | '+cx.rows+(T&&T.src==='motive'?' | Motive trade range '+money(T.min)+'-'+money(T.max):'')+(T&&T.src==='manual'?' | Trade (needs appraisal): '+[T.yr,T.mk,T.md].join(' ')+(T.mi?', '+T.mi+' mi':'')+', '+T.cd:'')+(D.cash?' | Paying cash':' | Credit '+TIERS[P.t][0]+' ('+TIERS[P.t][1]+'), down '+(P.m==='%'?P.v+'%':money(P.v))+(D.term?', term '+D.term:''))+(D.c.pref?' | Contact pref: '+D.c.pref:'')).slice(0,950);
@@ -232,7 +232,7 @@ function build(box){
   else if(tx&&!tx.ok)h+=row('TT&amp;L '+fn('tax','edit'),'Figured with your deal for '+(SN[D.st]||'your state'),'<span class="ptrBD-z">$0</span>');
   else h+=row('TT&amp;L '+fn('tax','(Figure now)'),'','<span class="ptrBD-z">Not figured</span>');
   if(sc)h+=row('Shipping '+fn('ship','edit'),esc((D.sz?D.scity:D.city)||D.sz||D.zip)+((D.sz?D.sst:D.st)?', '+(D.sz?D.sst:D.st):'')+' \u00b7 '+(sc.amt?LBL[D.ship]:'about '+sc.m+' mi'),sc.amt?'+'+money(sc.amt):'<span class="ptrBD-g">Included</span>');
-  else h+=row('Shipping '+fn('ship','(Figure now)'),'','<span class="ptrBD-z">$0</span>');
+  else h+=row('Shipping','',fn('ship','Enter ZIP'));/* 12/30/2026: was "(Figure now) $0" */
   if(T&&T.src==='motive')h+=row('Trade-In '+fn('trade','edit'),esc(T.veh),'<span class="ptrBD-g">\u2212'+money(tv)+'</span>');
   else if(T)h+=row('Trade-In '+fn('trade','edit'),'Value pending appraisal','<span class="ptrBD-z">$0</span>');
   else h+=row('Trade-In '+fn('trade','(Figure now)'),'','<span class="ptrBD-z">$0</span>');
