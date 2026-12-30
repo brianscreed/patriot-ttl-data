@@ -1,10 +1,9 @@
 /* PTR model page content: New Jeep Cherokee (Tulsa 141). Built 12/30/2026.
    Written for the Cherokee shopper: a hybrid that is still a Jeep. Range and mpg, the seven-trim lineup,
-   Trailhawk hardware, cargo, and how out-of-state buyers get one delivered. Preview first, Brian approves
-   before live. Runs on the preview URL only until approved. */
+   Trailhawk hardware, cargo, and how out-of-state buyers get one delivered. Approved by Brian and live 12/30/2026. */
 (function(){
 if(window.__ptrModelCH)return;window.__ptrModelCH=1;
-if(!/^\/cars\/new-jeep-cherokee-preview\/?$/.test(location.pathname))return;
+if(!/^\/cars\/new-jeep-cherokee(-preview)?\/?$/.test(location.pathname))return;
 window.__ptrDelBtn='<a class="b" href="/cars/new-jeep-cherokee">Shop New Cherokees</a><a class="b b2" href="/cars/new-jeep">Shop All New Jeeps</a>';
 if(/[?&]page=([2-9]|\d\d)/.test(location.search))return;
 

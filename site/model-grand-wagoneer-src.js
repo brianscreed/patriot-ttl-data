@@ -1,10 +1,10 @@
 /* PTR model page content: New Jeep Grand Wagoneer (Tulsa 141). Built 12/30/2026.
    Written for the full-size luxury SUV buyer: Hurricane power, 10,000-lb towing, the 2027 trim ladder
    (plus the 2026 trims still in stock), regular vs. L, and white-glove delivery to other states.
-   Preview first, Brian approves before live. Runs on the preview URL only until approved. */
+   Approved by Brian and live 12/30/2026. */
 (function(){
 if(window.__ptrModelGW)return;window.__ptrModelGW=1;
-if(!/^\/cars\/new-grand-wagoneer-preview\/?$/.test(location.pathname))return;
+if(!/^\/cars\/new-grand-wagoneer(-preview)?\/?$/.test(location.pathname))return;
 window.__ptrDelBtn='<a class="b" href="/cars/new-grand-wagoneer">Shop New Grand Wagoneers</a><a class="b b2" href="/cars/new-grand-wagoneer-and-grand-wagoneer-l">Shop Grand Wagoneer &amp; L</a>';
 if(/[?&]page=([2-9]|\d\d)/.test(location.search))return;
 

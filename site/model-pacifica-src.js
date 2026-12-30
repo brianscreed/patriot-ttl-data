@@ -1,10 +1,9 @@
 /* PTR model page content: New Chrysler Pacifica (Tulsa 141). Built 12/30/2026.
    Written for the minivan family: Stow 'n Go by trim, seating 7 or 8, AWD, cargo, towing, what changed
-   for 2027, and how out-of-state families get one delivered. Preview first, Brian approves before live.
-   Runs on the preview URL only until approved. */
+   for 2027, and how out-of-state families get one delivered. Approved by Brian and live 12/30/2026. */
 (function(){
 if(window.__ptrModelPF)return;window.__ptrModelPF=1;
-if(!/^\/cars\/pacifica-preview\/?$/.test(location.pathname))return;
+if(!/^\/cars\/pacifica(-preview)?\/?$/.test(location.pathname))return;
 window.__ptrDelBtn='<a class="b" href="/cars/pacifica">Shop New Pacificas</a><a class="b b2" href="/cars/all-chrysler-pacifica-inventory">Shop New &amp; Used Pacificas</a>';
 if(/[?&]page=([2-9]|\d\d)/.test(location.search))return;
 
