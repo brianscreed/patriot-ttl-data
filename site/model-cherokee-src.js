@@ -36,6 +36,7 @@ var CSS='.chx{font-family:inherit;color:#20252b;grid-column:1/-1;width:100%;max-
 +'.chx-faq summary{cursor:pointer;font-weight:700;font-size:17px;color:#0A3161}'
 +'.chx-faq details p{margin:8px 0 0;font-size:15.5px}'
 +'.chx-go{columns:2;column-gap:28px;margin:8px 0;padding-left:20px}.chx-go li{margin:0 0 8px;font-size:15.5px}'
++'.chx-rv{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:14px;margin:12px 0}.chx-rv>div{border:2px solid #d6dde8;border-top:5px solid #0A3161;border-radius:12px;padding:16px 18px;background:#fff}.chx-rv .st{color:#f5a623;font-size:17px;margin:0 0 6px}.chx-rv p{font-size:15.5px;margin:0 0 10px}.chx-rv span{font-size:13.5px;color:#5a6573}@media(max-width:860px){.chx-rv{grid-template-columns:1fr}}'
 +'@media(max-width:860px){.chx-fx,.chx-st{grid-template-columns:1fr 1fr}.chx-th{grid-template-columns:1fr 1fr}}'
 +'@media(max-width:640px){.chx-hero{grid-template-columns:1fr}.chx-th{grid-template-columns:1fr}.chx-go{columns:1}}';
 
@@ -92,6 +93,9 @@ var H=''
 +'<p>Each state page explains taxes, title and registration where you live:</p>'
 +'<div class="chx-st">'+stTiles+'</div>'
 +'<p>See what other buyers say on our <a href="/car-delivery-reviews">delivery reviews</a> page, or read <a href="/how-a-remote-car-deal-works">how a remote deal works</a>.</p>'
+
++'<h2 class="s">What Buyers Say About Patriot</h2>'
++'<div class="chx-rv"><div><p class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</p><p>&ldquo;Thank you Tyjun Brown for being very patient and helpful in locating our brand new Jeep Cherokee.&rdquo;</p><span>joeallendoty57 &middot; DealerRater</span></div><div><p class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</p><p>&ldquo;I live in Wichita, KS so I had to do all of my negotiating over the phone to make the process at the dealer quick and easy. The staff were all outstanding&hellip;&rdquo;</p><span>Kyle K. &middot; Google review</span></div><div><p class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</p><p>&ldquo;Worked with Micah by phone to arrange this purchase (we live in Missouri) before coming to the dealership. I must say Micah made this a seamless transaction.&rdquo;</p><span>Dwayne H. &middot; Google review</span></div></div>'
 
 +'<h2 class="s">Cherokee Questions</h2>'
 +'<div class="chx-faq">'

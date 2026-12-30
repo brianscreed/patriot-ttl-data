@@ -38,6 +38,7 @@ var CSS='.pfx{font-family:inherit;color:#20252b;grid-column:1/-1;width:100%;max-
 +'.pfx-faq details p{margin:8px 0 0;font-size:15.5px}'
 +'.pfx-go{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0;padding:0;list-style:none}'
 +'.pfx-go a{display:block;padding:10px 12px;border-radius:8px;background:#fff;border:1px solid #d6dde8;text-decoration:none;font-size:14.5px;height:100%}'
++'.pfx-rv{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:14px;margin:12px 0}.pfx-rv>div{background:#eef3fb;border-radius:14px;padding:18px}.pfx-rv .st{color:#f5a623;font-size:17px;margin:0 0 6px}.pfx-rv p{font-size:15.5px;margin:0 0 10px}.pfx-rv span{font-size:13.5px;color:#5a6573}@media(max-width:860px){.pfx-rv{grid-template-columns:1fr}}'
 +'@media(max-width:860px){.pfx-st,.pfx-go{grid-template-columns:1fr 1fr}}'
 +'@media(max-width:640px){.pfx-cg,.pfx-ls{grid-template-columns:1fr}.pfx-hero{padding:26px 18px}}';
 
@@ -91,6 +92,9 @@ var H=''
 +'<p>Pick your state for local tax, title and registration details:</p>'
 +'<div class="pfx-st">'+stTiles+'</div>'
 +'<p>Read what other families say on our <a href="/car-delivery-reviews">delivery reviews</a> page.</p>'
+
++'<h2 class="s">Families Who Bought From Patriot</h2>'
++'<div class="pfx-rv"><div><p class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</p><p>&ldquo;Excellent experience start to finish. Patriot CDJR of Tulsa made my long distance buy (from Florida) effortless.&rdquo;</p><span>warrenallmon7 &middot; DealerRater</span></div><div><p class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</p><p>&ldquo;I have never done an out of state purchase like this fully remote and he was there every step of the way.&rdquo;</p><span>wduck74 &middot; DealerRater</span></div><div><p class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</p><p>&ldquo;This was the absolute best car buying experience that I have ever had. It was definitely worth the drive from Texas.&rdquo;</p><span>Patrick H. &middot; Google review</span></div></div>'
 
 +'<h2 class="s">Pacifica Questions</h2>'
 +'<div class="pfx-faq">'

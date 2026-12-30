@@ -37,6 +37,7 @@ var CSS='.gwx{font-family:inherit;color:#1c1f24;grid-column:1/-1;width:100%;max-
 +'.gwx-faq summary{cursor:pointer;font-weight:700;font-size:17px;color:#15181d}'
 +'.gwx-faq details p{margin:8px 0 0;font-size:15.5px}'
 +'.gwx-go{columns:2;column-gap:28px;margin:8px 0;padding-left:20px}.gwx-go li{margin:0 0 8px;font-size:15.5px}'
++'.gwx-rv{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:14px;margin:12px 0}.gwx-rv>div{background:#f6f4ef;border-radius:12px;padding:18px;border-left:4px solid #b8975a}.gwx-rv .st{color:#b8975a;font-size:17px;margin:0 0 6px}.gwx-rv p{font-size:15.5px;margin:0 0 10px;font-style:italic}.gwx-rv span{font-size:13.5px;color:#5a6070}@media(max-width:860px){.gwx-rv{grid-template-columns:1fr}}'
 +'@media(max-width:860px){.gwx-tr{grid-template-columns:1fr 1fr}.gwx-st{grid-template-columns:1fr 1fr}}'
 +'@media(max-width:640px){.gwx-pw,.gwx-tr{grid-template-columns:1fr}.gwx-go{columns:1}.gwx-hero{padding:28px 18px}}';
 
@@ -89,6 +90,9 @@ var H=''
 +'<p>Choose your state for tax, title and registration details:</p>'
 +'<div class="gwx-st">'+stTiles+'</div>'
 +'<p>See what other out-of-town buyers say on our <a href="/car-delivery-reviews">delivery reviews</a> page.</p>'
+
++'<h2 class="s">What Buyers Say About Patriot</h2>'
++'<div class="gwx-rv"><div><p class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</p><p>&ldquo;Less than 24 hours later the deal was done. All by phone, text, and DocuSign&hellip; I can&rsquo;t recommend these guys highly enough, even if you&rsquo;re out of state.&rdquo;</p><span>Mike Wall &middot; Google review</span></div><div><p class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</p><p>&ldquo;I came all the way from Texas and they made it the smoothest car buying process I&rsquo;ve ever been a part of. A+ across the board.&rdquo;</p><span>Khyler P. &middot; Google review</span></div><div><p class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</p><p>&ldquo;Friendly, easy, fair and seamless!! Everyone made the whole experience so easy from Texas!!&rdquo;</p><span>Freda S. &middot; Google review</span></div></div>'
 
 +'<h2 class="s">Grand Wagoneer Questions</h2>'
 +'<div class="gwx-faq">'
