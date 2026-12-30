@@ -1,10 +1,10 @@
 /* PTR model page content: New Jeep Compass (Tulsa 141). Built 12/30/2026.
    Written for the Compass shopper: a first new Jeep, a commuter, a student's car. Standard 4x4,
    the 2027 standard-equipment story, the trim ladder, real numbers, Trailhawk. Preview first,
-   Brian approves before live. Runs on the preview URL only until approved. */
+   Approved by Brian and live 12/30/2026. */
 (function(){
 if(window.__ptrModelCP)return;window.__ptrModelCP=1;
-if(!/^\/cars\/new-compass-preview\/?$/.test(location.pathname))return;
+if(!/^\/cars\/new-compass(-preview)?\/?$/.test(location.pathname))return;
 window.__ptrDelBtn='<a class="b" href="/cars/new-compass">Shop New Compass SUVs</a><a class="b b2" href="/cars/new-jeep">Shop All New Jeeps</a>';
 if(/[?&]page=([2-9]|\d\d)/.test(location.search))return;
 
@@ -51,6 +51,7 @@ var H=''
 +'<p>The Compass is the most affordable way into a new Jeep, and for 2027 every one comes with four-wheel drive, a turbo engine and adaptive cruise control. Find the trim you want, see the real price on the exact SUV, and drive it home or have us bring it to you.</p>'
 +'<a class="r" href="/prices-are-real">#PricesAreReal</a><a class="w" href="/ship-your-vehicle-to-your-door">#PatriotDelivers</a></div>'
 
++'<p><strong>The 2027 Jeep Compass</strong> is Jeep&rsquo;s compact SUV: five seats, standard 4x4, a 200-horsepower 2.0L turbo four-cylinder with an eight-speed automatic, up to 2,000 pounds of towing and 59.8 cubic feet of cargo space. It comes in five trims, Latitude, Latitude Altitude, Limited, Limited Altitude and the Trail Rated Trailhawk. At Patriot Chrysler Dodge Jeep Ram of Tulsa, every Compass is listed with its real price, and we deliver to all 50 states.</p>'
 +'<h2 class="s">What Comes on Every 2027 Compass</h2>'
 +'<p>There is no front-wheel-drive Compass and no base engine to step up from. Whether you buy a Latitude or a Limited Altitude, you get the same powertrain and 4x4 system.</p>'
 +'<div class="cpx-ch">'
@@ -113,6 +114,9 @@ var H=''
 +'<details><summary>Does the Compass have a CVT?</summary><p>No. It uses a conventional eight-speed automatic transmission.</p></details>'
 +'<details><summary>How much can a Jeep Compass tow?</summary><p>Up to 2,000 pounds when properly equipped.</p></details>'
 +'<details><summary>What is new on the 2027 Compass?</summary><p>Adaptive cruise control is now standard on every trim, and the Limited, Limited Altitude and Trailhawk add standard wireless phone charging and second-row USB ports.</p></details>'
++'<details><summary>How many people does the Jeep Compass seat?</summary><p>Five, in two rows. If you need a third row, look at the <a href="/cars/new-durango">Dodge Durango</a> or Jeep Grand Cherokee L.</p></details>'
++'<details><summary>What gas mileage does the 2027 Compass get?</summary><p>The EPA estimate is 21 mpg city, 29 highway and 24 combined. Your actual mileage will vary.</p></details>'
++'<details><summary>Can I buy a Compass from Patriot if I live outside Tulsa?</summary><p>Yes. Delivery is included within 100 miles of our Tulsa store and across the Oklahoma City metro, and we deliver to all 50 states. The deal can be done by phone, text and email and signed electronically. You pay your home state&rsquo;s tax and register it where you live.</p></details>'
 +'<details><summary>Which Compass is best off road?</summary><p>The Trailhawk. It is the only Trail Rated Compass, with Active Drive Low, Rock mode, hill descent control and a 30.4-degree approach angle.</p></details>'
 +'</div>'
 
