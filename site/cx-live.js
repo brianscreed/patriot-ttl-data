@@ -10,7 +10,7 @@
     if(localStorage.getItem('ptrCX')==='0')return;
   }catch(e){}
 
-  var RED='#D84022',NAVY='#0A3161';
+  var RED='#B31111',NAVY='#25345D';
   function ga(n,p){try{window.gtag&&gtag('event',n,p||{});}catch(e){}try{(window.dataLayer=window.dataLayer||[]).push(Object.assign({event:n},p||{}));}catch(e){}}
   function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   function cap(s){s=String(s||'').trim();return s?s.charAt(0).toUpperCase()+s.slice(1):'';}
@@ -42,7 +42,7 @@
   '.ptrCX-sh label{display:block;font-size:13px;font-weight:700;margin:10px 0 4px;color:#333}.ptrCX-sh input,.ptrCX-sh textarea{width:100%;box-sizing:border-box;border:1px solid #bbb;border-radius:8px;padding:12px;font-size:16px;min-height:44px}'+
   '.ptrCX-sh .r2{display:flex;gap:10px}.ptrCX-sh .r2>div{flex:1}'+
   '.ptrCX-sh .go{display:block;width:100%;margin:16px 0 8px;background:'+RED+';color:#fff;border:0;border-radius:10px;padding:14px;font-size:17px;font-weight:800;min-height:48px;cursor:pointer}'+
-  '.ptrCX-sh .er{color:#b00020;font-size:14px;margin-top:8px;display:none}.ptrCX-sh .ft{font-size:11.5px;line-height:1.4;color:#666}.ptrCX-sh .rp{font-size:13px;color:#2e7d32;font-weight:700;text-align:center;margin:4px 0 8px}'+
+  '.ptrCX-sh .er{color:#b00020;font-size:14px;margin-top:8px;display:none}.ptrCX-sh .ft{font-size:11.5px;line-height:1.4;color:#666}.ptrCX-sh .rp{font-size:13px;color:#25345D;font-weight:700;text-align:center;margin:4px 0 8px}'+
   '.ptrCX-x{float:right;background:none;border:0;font-size:26px;line-height:1;color:#666;cursor:pointer;margin:-8px -6px 0 8px}'+
   '.ptrCX-who{background:#f3f6fa;border:1px solid #dbe3ee;border-radius:10px;padding:10px 12px;font-size:14px;margin:0 0 12px;color:#222}.ptrCX-who a{color:'+NAVY+';font-weight:700;margin-left:6px;cursor:pointer;text-decoration:underline}'+
   '.ptrCX-chip{display:flex;align-items:center;justify-content:center;gap:8px;margin:10px auto;max-width:640px;background:'+NAVY+';color:#fff;border:0;border-radius:999px;padding:12px 18px;font-size:15px;font-weight:800;cursor:pointer;min-height:44px}'+
@@ -160,7 +160,7 @@
   var P250=false;
   try{if(/[?&]ptr250=1/.test(Q))localStorage.setItem('ptr250prev','1');if(/[?&]ptr250=0/.test(Q))localStorage.setItem('ptr250prev','0');P250=localStorage.getItem('ptr250prev')!=='0';var cm=Q.match(/[?&]ptr250c=(red|green)/);if(cm)localStorage.setItem('ptr250c',cm[1]);}catch(e){}
   var P250C='green';try{P250C=localStorage.getItem('ptr250c')||'green';}catch(e){}
-  var STORE='Patriot Chrysler Dodge Jeep Ram of Tulsa',SITE='www.GoPatriotTulsa.com',GRN='#1a7f37';
+  var STORE='Patriot Chrysler Dodge Jeep Ram of Tulsa',SITE='www.GoPatriotTulsa.com',GRN='#25345D';
   var FP250='Good toward the purchase of any new or used vehicle in our inventory. No cash value. Valid only for the named individual, who must be on the purchase agreement, through the expiration date. Must be presented at time of purchase. Not valid with any other website coupon or discount. Limit one per household. Not valid on prior sales.';
   function cpGet(){try{var c=JSON.parse(localStorage.getItem('ptr250')||'null');if(c&&c.x>Date.now())return c;}catch(e){}return null;}
   function msUnit(){return !!document.querySelector('.qmsB,.qmsBar,.qmsO');}
@@ -170,7 +170,7 @@
   function vehName(){return location.pathname.indexOf('/inventory/')===0?(document.title||'').split(' at ')[0].replace(/[\u00ae\u2122]/g,'').replace(/\s+/g,' ').trim():'';}
   function stockNo(){var m=(document.body.innerText||'').match(/Stock #:?\s*([A-Z0-9-]+)/i);return m?m[1]:'';}
   var css250=document.createElement('style');
-  css250.textContent='.ptrCX-chip.p250o{flex-direction:column;gap:2px;line-height:1.1;padding:12px 30px;min-width:250px;border-radius:12px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.3);animation:p250p 2.2s ease-in-out infinite}'+'.ptrCX-chip.p250o.g{background:linear-gradient(180deg,#43b04d,#35973f);box-shadow:0 0 0 0 rgba(53,151,63,.55)}.ptrCX-chip.p250o.r{background:linear-gradient(180deg,#ff2a2a,#c8102e);box-shadow:0 0 0 0 rgba(200,16,46,.55)}'+'.ptrCX-chip.p250o b{font-size:22px;font-weight:900;letter-spacing:1px}.ptrCX-chip.p250o i{font-size:14px;font-weight:700;text-decoration:underline}'+'@keyframes p250p{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(0,0,0,0)}50%{transform:scale(1.04);box-shadow:0 0 0 8px rgba(255,200,0,.35)}}@media(prefers-reduced-motion:reduce){.ptrCX-chip.p250o{animation:none}}'+'.ptr250-nc{border:0;background:none;padding:12px 4px;margin:-12px 0;color:#35973f!important;font-weight:900;font-size:inherit;text-decoration:underline;cursor:pointer;font-family:inherit;letter-spacing:.3px}'+
+  css250.textContent='.ptrCX-chip.p250o{flex-direction:column;gap:2px;line-height:1.1;padding:12px 30px;min-width:250px;border-radius:12px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.3);animation:p250p 2.2s ease-in-out infinite}'+'.ptrCX-chip.p250o.g{background:linear-gradient(180deg,#3a4f86,#25345D);box-shadow:0 0 0 0 rgba(37,52,93,.55)}.ptrCX-chip.p250o.r{background:linear-gradient(180deg,#ff2a2a,#B31111);box-shadow:0 0 0 0 rgba(200,16,46,.55)}'+'.ptrCX-chip.p250o b{font-size:22px;font-weight:900;letter-spacing:1px}.ptrCX-chip.p250o i{font-size:14px;font-weight:700;text-decoration:underline}'+'@keyframes p250p{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(0,0,0,0)}50%{transform:scale(1.04);box-shadow:0 0 0 8px rgba(255,200,0,.35)}}@media(prefers-reduced-motion:reduce){.ptrCX-chip.p250o{animation:none}}'+'.ptr250-nc{border:0;background:none;padding:12px 4px;margin:-12px 0;color:#25345D!important;font-weight:900;font-size:inherit;text-decoration:underline;cursor:pointer;font-family:inherit;letter-spacing:.3px}'+
   '.ptrCX-chip.p250m{background:#33F533;color:#111;text-shadow:1px 1px 0 #8a8a8a;flex-direction:column;gap:0;line-height:1.2;padding:10px 18px}.ptrCX-chip.p250m small{font-size:12px;font-weight:600}'+
   '.ptrCX-chip.p250h{background:#fff;color:'+GRN+';border:2px dashed '+GRN+';border-radius:12px;font-size:14px;flex-direction:column;gap:0;line-height:1.25;padding:8px 14px}.ptrCX-chip.p250h small{font-size:12px;font-weight:600;color:#444}'+
   '.p250C{border:3px dashed '+GRN+';border-radius:12px;padding:16px 12px;text-align:center;margin:0 0 12px;background:#fff}.p250C .st{font-size:14px;font-weight:700;color:'+NAVY+';margin:0 0 10px}.p250C .big{font-size:44px;font-weight:900;color:'+GRN+';line-height:1}.p250C .ms{font-size:13px;font-weight:800;letter-spacing:2px;color:'+GRN+';margin:4px 0 12px}'+
