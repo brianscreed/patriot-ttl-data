@@ -713,6 +713,10 @@ var MIN=50,W=['Popular!','Hot!','In High Demand!'],OFF=Math.floor(Math.random()*
 var CSS='.ptrHot{position:absolute;top:auto;bottom:12px;left:8px;z-index:4;display:inline-flex;align-items:center;gap:5px;max-width:calc(100% - 20px);box-sizing:border-box;background:#B31111;color:#fff!important;border-radius:999px;padding:5px 11px 5px 8px;font-family:inherit;font-size:13px;font-weight:800;line-height:1.15;box-shadow:0 2px 8px rgba(0,0,0,.3);pointer-events:none;white-space:nowrap}'+
 '.ptrHot.vp{z-index:1}@media(min-width:1024px){.ptrHot.vp{font-size:15px;padding:7px 15px 7px 11px;bottom:14px;left:14px}}.ptrHot.vp{bottom:12px}.ptrHot:not(.vp):not(.v){font-size:11px;padding:4px 8px 4px 6px;gap:4px}.ptrHot .w{display:inline-block}.ptrHot .n{font-weight:600;overflow:hidden;text-overflow:ellipsis}'+
 '.ptrHot.v{position:relative;top:auto;bottom:auto;left:auto;margin:0 0 12px;font-size:15px;padding:8px 15px 8px 11px;pointer-events:none}'+
+'.ptrHot.vr{position:static;inset:auto;margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:6px;height:28px;max-width:none;padding:0 12px 0 9px;font-size:14px;font-weight:800;white-space:nowrap;z-index:auto;animation:ptrRing 2.2s ease-out infinite}'+
+'.ptrHot.vr>span:first-child{display:inline-block;transform-origin:50% 90%;animation:ptrFl 1.1s ease-in-out infinite}'+
+'@keyframes ptrFl{0%,100%{transform:scale(1) rotate(0)}30%{transform:scale(1.18) rotate(-6deg)}60%{transform:scale(.95) rotate(5deg)}}@keyframes ptrRing{0%{box-shadow:0 0 0 0 rgba(179,17,17,.45)}70%,100%{box-shadow:0 0 0 9px rgba(179,17,17,0)}}'+
+'@media(prefers-reduced-motion:reduce){.ptrHot.vr,.ptrHot.vr>span{animation:none}}.ptrHot-rw{display:flex;justify-content:flex-end;margin:0 0 10px}'+
 '@media(max-width:820px){.ptrHot{font-size:12px;padding:4px 9px 4px 7px;bottom:10px;left:8px}.ptrHot.vp{bottom:10px}.ptrHot.v{font-size:14px;padding:7px 13px 7px 10px;margin:4px 0 10px}}';
 var st=document.createElement('style');st.id='ptr-hot-css';st.textContent=CSS;document.head.appendChild(st);
 var C={};
@@ -725,7 +729,7 @@ function look(m,v,nw){return nw?(m.n[v]||0):(m.u[v]||0);}
 function vinOf(u){var m=String(u||'').split('?')[0].match(/([A-HJ-NPR-Z0-9]{17})\/?$/i);return m?m[1].toUpperCase():null;}
 function fmt(n){return n.toLocaleString('en-US');}
 function badge(n,k,v,nw){var b=document.createElement('div');b.className='ptrHot'+(v?' v':'');b.setAttribute('data-k',k);
-  b.innerHTML='<span aria-hidden="true">&#128293;</span><span class="n">'+fmt(Math.floor(n/10)*10)+'+ shopper views</span>';return b;}
+  b.innerHTML='<span aria-hidden="true">&#128293;</span><span class="n">'+fmt(Math.floor(n/10)*10)+'+ Recent Views</span>';return b;}
 function srp(m){
   var cs=document.querySelectorAll('[aria-label="Vehicle Card"]');
   for(var i=0;i<cs.length;i++){var c=cs[i];var a=c.querySelector('a[href*="/inventory/"]');var v=a&&vinOf(a.getAttribute('href'));
@@ -743,11 +747,19 @@ function photoHost(){
   var im=m.querySelectorAll('img');for(var j=0;j<im.length;j++){var r=im[j].getBoundingClientRect();if(r.width>250&&r.height>150){var a=im[j].parentElement;while(a&&a!==m&&getComputedStyle(a).position==='static')a=a.parentElement;if(a&&a!==m)return a;}}
   return null;}
 function vdp(m){
-  var v=vinOf(location.pathname);var old=document.querySelectorAll('.ptrHot.v,.ptrHot.vp');
+  var v=vinOf(location.pathname);var old=document.querySelectorAll('.ptrHot.v,.ptrHot.vp,.ptrHot.vr');
   var nw=isNewPath(location.pathname);var n=v&&look(m,v,nw);
   if(!n||!/^\/inventory\//.test(location.pathname)){for(var j=0;j<old.length;j++)(old[j].closest('.ptrHot-wrap')||old[j]).remove();return;}
   for(var k=0;k<old.length;k++){if(old[k].getAttribute('data-vin')!==v)(old[k].closest('.ptrHot-wrap')||old[k]).remove();}
-  if(document.querySelector('.ptrHot.v[data-vin="'+v+'"],.ptrHot.vp[data-vin="'+v+'"]'))return;
+  if(document.querySelector('.ptrHot.vr[data-vin="'+v+'"]'))return;for(var q=0;q<old.length;q++)if(old[q].isConnected&&!old[q].classList.contains('vr'))(old[q].closest('.ptrHot-wrap')||old[q]).remove();
+  /* 1/1/2027 (Brian): off the photo. Used cars: right side of the Carfax row. New cars (no Carfax row): its own row, right-aligned, above the price box. */
+  var rb=badge(n,1,false,nw);rb.classList.add('vr');rb.setAttribute('data-vin',v);
+  var row=document.querySelector('[class*="VdpBadgeRow-module"] [class*="SideScroller-module"][class*="__ctn"]');
+  if(row){row.style.width='100%';row.appendChild(rb);return;}
+  var info=document.querySelector('[class*="SingleCTA-module"][class*="__vehicleInfo"]');
+  var pc=info&&[].slice.call(info.children).find(function(c){return /MSRP|PATRIOT PRICE|Vehicle Price/i.test(c.innerText||'');});
+  if(pc){var rw=document.createElement('div');rw.className='ptrHot-rw ptrHot-wrap';rw.appendChild(rb);info.insertBefore(rw,pc);return;}
+  return;
   if(true){var ph=photoHost();if(ph){if(getComputedStyle(ph).position==='static')ph.style.position='relative';ph.style.isolation='isolate';var pb=badge(n,1,false,nw);pb.classList.add('vp');pb.setAttribute('data-vin',v);ph.appendChild(pb);return;}}
   var anchor=null,vc=document.querySelector('[class*="ViewCountCard-module"]');
   if(vc)anchor=vc.closest('[class*="VDPCard-module"][class*="__vdpCard"]')||vc;
