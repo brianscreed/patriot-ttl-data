@@ -265,6 +265,7 @@ function ppSwap(pp,np){try{var old=pp.querySelector('.ptr250-old'),nw=pp.querySe
   if(!np){if(nw)nw.remove();if(old)old.classList.remove('ptr250-old');return;}
   if(!old){old=[].slice.call(pp.querySelectorAll('*')).filter(function(e){return e.children.length===0&&/^\$[\d,]+$/.test((e.textContent||'').trim());}).pop();if(!old)return;old.classList.add('ptr250-old');}
   if(!nw){nw=document.createElement(old.tagName);nw.className=old.className.replace(/\bptr250-old\b/,'').trim()+' ptr250-new';old.parentNode.insertBefore(nw,old.nextSibling);}
+  var st=old.getAttribute('style')||'';if((nw.getAttribute('style')||'')!==st)nw.setAttribute('style',st);
   var t=money(np);if(nw.textContent!==t)nw.textContent=t;}catch(e){}}
 function tsel(){var ps=document.getElementById('ptrP-sh');if(!ps)return;var go=ps.querySelector('.go');if(!go)return;var w=ps.querySelector('.ptrBD-tsel');
   if(!w){w=document.createElement('div');w.className='ptrBD-tsel';w.innerHTML='<div style="font-size:14px;font-weight:700;margin-bottom:6px">Term (months)</div><div class="ptrBD-tms" style="margin-bottom:6px">'+TERMS.map(function(x){return '<button type="button" class="ptrBD-tm" data-t="'+x+'">'+x+'</button>';}).join('')+'</div><div style="font-size:11px;color:#777;margin-bottom:12px">Older vehicles use the longest term they qualify for.</div>';go.parentNode.insertBefore(w,go);}
