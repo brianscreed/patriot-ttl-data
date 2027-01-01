@@ -716,7 +716,7 @@ var CSS='.ptrHot{position:absolute;top:auto;bottom:12px;left:8px;z-index:4;displ
 '.ptrHot.vr{position:static;inset:auto;margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:6px;height:28px;max-width:none;padding:0 12px 0 9px;font-size:14px;font-weight:800;white-space:nowrap;z-index:auto;animation:ptrRing 2.2s ease-out infinite}'+
 '.ptrHot.vr>span:first-child{display:inline-block;transform-origin:50% 90%;animation:ptrFl 1.1s ease-in-out infinite}'+
 '@keyframes ptrFl{0%,100%{transform:scale(1) rotate(0)}30%{transform:scale(1.18) rotate(-6deg)}60%{transform:scale(.95) rotate(5deg)}}@keyframes ptrRing{0%{box-shadow:0 0 0 0 rgba(179,17,17,.45)}70%,100%{box-shadow:0 0 0 9px rgba(179,17,17,0)}}'+
-'@media(prefers-reduced-motion:reduce){.ptrHot.vr,.ptrHot.vr>span{animation:none}}.ptrHot-rw{display:flex;justify-content:flex-end;margin:0 0 10px}.ptrHot-rw.m{justify-content:center}.ptrHot-rw.m .ptrHot.vr{margin:0}'+
+'@media(prefers-reduced-motion:reduce){.ptrHot.vr,.ptrHot.vr>span{animation:none}}.ptrHot-rw{display:flex;justify-content:flex-end;margin:0 0 10px}.ptrHot-rw.m{justify-content:center}.ptr-fit [class*="SideScroller-module"][class*="__chevron"]{display:none!important}.ptrHot-rw.m .ptrHot.vr{margin:0}'+
 '@media(max-width:820px){.ptrHot{font-size:12px;padding:4px 9px 4px 7px;bottom:10px;left:8px}.ptrHot.vp{bottom:10px}.ptrHot.v{font-size:14px;padding:7px 13px 7px 10px;margin:4px 0 10px}}';
 var st=document.createElement('style');st.id='ptr-hot-css';st.textContent=CSS;document.head.appendChild(st);
 var C={};
@@ -765,7 +765,7 @@ function vdp(m){
   /* 1/1/2027: beside Carfax on every screen size; fitR shrinks the pill's text to fit the space left in the row.
      Only if it can't fit even at 11px does it drop to its own centered row above the price box. */
   var ph2=false;
-  if(row){row.style.width='100%';row.appendChild(rb);if(!fitR(rb,row)){ph2=true;}else return;}
+  if(row){row.style.width='100%';row.appendChild(rb);var brow=row.closest('[class*="VdpBadgeRow-module"]');if(brow)brow.classList.add('ptr-fit');if(!fitR(rb,row)){ph2=true;}else return;}
   var info=document.querySelector('[class*="SingleCTA-module"][class*="__vehicleInfo"]');
   var pc=info&&[].slice.call(info.children).find(function(c){return /MSRP|PATRIOT PRICE|Vehicle Price/i.test(c.innerText||'');});
   if(pc){var rw=document.createElement('div');rw.className='ptrHot-rw ptrHot-wrap'+(ph2?' m':'');rw.appendChild(rb);info.insertBefore(rw,pc);return;}
