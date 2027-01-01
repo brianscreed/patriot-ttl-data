@@ -48,7 +48,7 @@ function preload(){if(!has||!mine())return;var done=false,EV=['scroll','touchsta
   if(document.readyState==='complete')arm();else window.addEventListener('load',arm);}
 function check(){fetch('https://api.dealermade-next.com/v4/rest/'+DG+'/'+VIN+'/does-vehicle-have-hd-viewer',{method:'GET'}).then(function(r){if(r.ok){has=true;place();preload();}}).catch(function(){});}
 function start(){var st=document.createElement('style');st.id='ptr360-css';st.textContent=CSS;document.head.appendChild(st);
-  var ric=window.requestIdleCallback||function(f){return setTimeout(f,1500);};ric(check,{timeout:4000});
+  check();
   (window.ptrReg||function(f){(window.__ptrQ=window.__ptrQ||[]).push(f);})(place);}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
