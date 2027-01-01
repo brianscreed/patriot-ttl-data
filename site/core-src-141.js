@@ -1271,25 +1271,7 @@ try{
 })();
 
 }catch(e){try{console.warn('PTR module 10884',e)}catch(_){}}
-/* [10888] */
-try{
-(function(){
-  function num(s){return parseFloat(String(s).replace(/[^\d.]/g,''))||0;}
-  function run(){
-    var cards=document.querySelectorAll('[aria-label="Vehicle Card"]');
-    for(var i=0;i<cards.length;i++){var c=cards[i]; if(c.dataset.ptrNp||c.dataset.ptrNpc)continue;
-      var t=c.innerText||''; if(/\$/.test(t))c.dataset.ptrNpc='1'; if(!/Request More Photos/i.test(t))continue;
-      var pm=t.match(/PATRIOT PRICE\s*\$([\d,]+)/i)||t.match(/\$([\d,]{4,})/); var price=pm?num(pm[1]):0;
-      var mm=t.match(/([\d.]+)\s*(k)?\s*mi\b/i); var miles=mm?num(mm[1])*(mm[2]?1000:1):0;
-      if((price>0&&price<20000)||miles>150000){
-        var box=c.closest('[class*="VehicleCard-module"][class*="__ctn"]')||c;
-        box.style.setProperty('display','none','important'); c.dataset.ptrNp='1';}
-    }
-  }
-  (window.ptrReg||function(f){(window.__ptrQ=window.__ptrQ||[]).push(f);})(run);
-})();
-
-}catch(e){try{console.warn('PTR module 10888',e)}catch(_){}}
+/* [10888] removed 1/1/2027: used cards with no photos under $20k or over 150k miles are no longer hidden (Seth wants every unit shown) */
 /* [10889] */
 try{
 (function(){
