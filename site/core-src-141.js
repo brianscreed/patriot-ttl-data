@@ -1980,32 +1980,37 @@ document.addEventListener('click',function(e){try{var pt=pgt();if(!pt||!e.target
 var n=nm(el),a=area(el),k=n+'|'+a,t=Date.now();if(k===last&&t-lt<1000)return;last=k;lt=t;
 if(window.gtag)gtag('event','ptr_click',{ptr_button:n,ptr_area:a,ptr_page_type:pt,send_to:GA});}catch(x){}},true);
 })();}catch(e){try{console.warn('PTR module PTRCLICK',e)}catch(_){}}
-/* [REBTEST] 1/1/2027: home-region rebate TEST, only with ?ptrreb=1 (?ptrreb=0 turns it off). Shoppers never see it.
-   Simple proof first: 2027 Ram 2500/3500, December programs from DealerCONNECT's Incentives Configurator (VIN + ZIP), which includes BC bonus cash the Summary misses (Brian approved publishing this data). The live price
-   already includes Southwest BC cash ($1,000) from vAuto; this swaps in the shopper's home-BC cash. */
+/* [REBTEST] 1/1/2027: home-region rebate test panel, only with ?ptrreb=1 (?ptrreb=0 off). Shoppers never see it.
+   Reads site/rebates-141.json (weekly DealerCONNECT Incentives Configurator pull, consumer cash only; Brian approved
+   publishing program names, codes, end dates and amounts). The live price already includes Tulsa-area regional cash
+   from vAuto; this shows the shopper's home-region/state cash instead. National and VIN cash never change. */
 try{(function(){if(window.__ptrRebT)return;window.__ptrRebT=1;
 var on=false;try{var qs=location.search;if(/[?&]ptrreb=1/.test(qs))localStorage.setItem('ptrRebPrev','1');if(/[?&]ptrreb=0/.test(qs))localStorage.removeItem('ptrRebPrev');on=localStorage.getItem('ptrRebPrev')==='1';}catch(x){}
 if(!on)return;
-var BCN={SW:'Southwest',W:'West',MW:'Midwest',GL:'Great Lakes',SE:'Southeast',NE:'Northeast'};
-var ST={SW:'AL AR LA MS NM OK TX',W:'AK AZ CA CO HI ID MT NV OR UT WA WY',MW:'IL IA KS MN MO NE ND SD WI',GL:'IN KY MI OH TN WV',SE:'DC FL GA MD NC SC VA',NE:'CT DE ME MA NH NJ NY PA RI VT'};
+var URL_='https://cdn.jsdelivr.net/gh/brianscreed/patriot-ttl-data@623220890fa8f970d3d4bcfb3d81f1b2c3e4ba40/site/rebates-141.json',DATA=null;
+var BCN={SW:'Southwest',W:'West',MW:'Midwest',GL:'Great Lakes',SE:'Southeast',FL:'Florida',NE:'Northeast',TX:'Texas'};
+var ST={SW:'AL AR LA MS NM OK',W:'AK AZ CA CO HI ID MT NV OR UT WA WY',MW:'IL IA KS MN MO NE ND SD WI',GL:'IN KY MI OH TN WV',SE:'DC GA MD NC SC VA',FL:'FL',NE:'CT DE ME MA NH NJ NY PA RI VT',TX:'TX'};
 function bcOf(s){for(var k in ST)if((' '+ST[k]+' ').indexOf(' '+s+' ')>=0)return k;return '';}
-var LINES=[{re:/3C63R5CL5TG365755$/i,name:'2026 Ram 2500 Tradesman (stock 260832)',keep:'Red Bow $1,500 + EP+ bonus $2,250 stay in every region',cash:{SW:750,W:0,MW:1500,GL:1500,SE:1000,NE:0},code:{SW:'SWCTA1',MW:'MWCTA1',GL:'GLCTA',SE:'SECTA1'},ends:'01/04/2027'},{re:/^\/inventory\/New-2027-Ram-(2500|3500)-/i,name:'2027 Ram 2500/3500',cash:{SW:1000,W:0,MW:2000,GL:0,SE:0,NE:0},code:{SW:'SWCV1',MW:'MWCVA'},ends:'01/04/2027'}];
-var HOME='SW';
-function line(){for(var i=0;i<LINES.length;i++)if(LINES[i].re.test(location.pathname))return LINES[i];return null;}
 function money(n){return '$'+Math.round(n).toLocaleString('en-US');}
+function sum(a){return (a||[]).reduce(function(t,x){return t+(+x[1]||0);},0);}
+function vinOf(){var m=location.pathname.match(/([A-HJ-NPR-Z0-9]{17})\/?$/i);return m?m[1].toUpperCase():'';}
+function rec(){var v=vinOf();if(!v||!DATA)return null;var k=(DATA.map&&DATA.map[v])||v;return DATA.r&&DATA.r[k]||null;}
 function pp(){var t=(document.querySelector('main')||document.body).innerText||'';var m=t.match(/PATRIOT PRICE\s*\$([\d,]{4,})/i);return m?+m[1].replace(/,/g,''):0;}
-var css='.ptrRT{position:fixed;left:12px;bottom:12px;z-index:2147483000;width:300px;background:#fff;border:2px solid #0A3161;border-radius:10px;box-shadow:0 4px 18px rgba(0,0,0,.25);font:14px/1.35 inherit;color:#111;padding:10px 12px}.ptrRT b.h{display:block;color:#0A3161;margin:0 0 6px}.ptrRT input{width:110px;padding:5px 8px;border:1px solid #999;border-radius:6px;font:inherit}.ptrRT button.go{margin-left:6px;padding:5px 10px;border:0;border-radius:6px;background:#B31111;color:#fff;font-weight:700;cursor:pointer}.ptrRT .o{margin-top:8px}.ptrRT .x{position:absolute;right:8px;top:4px;background:none;border:0;color:#555;font-size:18px;cursor:pointer}';
-function show(){var L=line();var old=document.querySelector('.ptrRT');if(!L){if(old)old.remove();return;}if(old&&old.dataset.p===location.pathname)return;if(old)old.remove();
+function list(a){return (a||[]).map(function(x){var n=DATA.names&&DATA.names[x[0]];return x[0]+' '+money(x[1])+(n&&n.e?' (ends '+n.e+')':'');}).join(', ')||'none';}
+var css='.ptrRT{position:fixed;left:12px;bottom:12px;z-index:2147483000;width:310px;background:#fff;border:2px solid #0A3161;border-radius:10px;box-shadow:0 4px 18px rgba(0,0,0,.25);font:14px/1.35 inherit;color:#111;padding:10px 12px}.ptrRT b.h{display:block;color:#0A3161;margin:0 0 6px}.ptrRT input{width:110px;padding:5px 8px;border:1px solid #999;border-radius:6px;font:inherit}.ptrRT button.go{margin-left:6px;padding:5px 10px;border:0;border-radius:6px;background:#B31111;color:#fff;font-weight:700;cursor:pointer}.ptrRT .o{margin-top:8px}.ptrRT .x{position:absolute;right:8px;top:4px;background:none;border:0;color:#555;font-size:18px;cursor:pointer}';
+function show(){var old=document.querySelector('.ptrRT');if(location.pathname.indexOf('/inventory/New-')!==0){if(old)old.remove();return;}if(old&&old.dataset.p===location.pathname)return;if(old)old.remove();
+  var R=rec();
   if(!document.getElementById('ptrRTcss')){var s=document.createElement('style');s.id='ptrRTcss';s.textContent=css;document.head.appendChild(s);}
   var d=document.createElement('div');d.className='ptrRT';d.dataset.p=location.pathname;
-  d.innerHTML='<button class="x" aria-label="Close">\u00d7</button><b class="h">Rebate Test (only you see this)</b>'+L.name+'. Tulsa price includes '+money(L.cash[HOME])+' '+BCN[HOME]+' cash ('+(L.code[HOME]||'')+').'+(L.keep?'<br><span style="color:#555;font-size:12px">'+L.keep+'.</span>':'')+'<div style="margin-top:8px"><input inputmode="numeric" maxlength="5" placeholder="Shopper ZIP"><button class="go">Check</button></div><div class="o"></div>';
+  d.innerHTML='<button class="x" aria-label="Close">\u00d7</button><b class="h">Rebate Test (only you see this)</b>'+(R?'Tulsa price includes regional cash: '+list(R.home)+'.':'No rebate data for this VIN yet.')+'<div style="margin-top:8px"><input inputmode="numeric" maxlength="5" placeholder="Shopper ZIP"><button class="go">Check</button></div><div class="o"></div>'+(DATA?'<div style="color:#777;font-size:11px;margin-top:6px">Data pulled '+DATA.v+'</div>':'');
   document.body.appendChild(d);var inp=d.querySelector('input'),o=d.querySelector('.o');
   d.querySelector('.x').onclick=function(){d.remove();};
-  function go(){var z=(inp.value||'').replace(/\D/g,'');if(z.length!==5){o.textContent='Enter a 5-digit ZIP.';return;}o.textContent='Looking up '+z+'...';
+  function go(){if(!R){o.textContent='No rebate data for this VIN.';return;}var z=(inp.value||'').replace(/\D/g,'');if(z.length!==5){o.textContent='Enter a 5-digit ZIP.';return;}o.textContent='Looking up '+z+'...';
     fetch('https://api.zippopotam.us/us/'+z).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){var p=j.places&&j.places[0];var st=p&&p['state abbreviation'];var bc=bcOf(st);if(!bc){o.textContent='No business center for '+st+'.';return;}
-      var c=L.cash[bc]||0,diff=c-L.cash[HOME],cur=pp();
-      o.innerHTML='<b>'+z+'</b> ('+p['place name']+', '+st+') \u2192 <b>'+BCN[bc]+'</b><br>Regional cash: <b>'+money(c)+'</b>'+(L.code[bc]?' ('+L.code[bc]+')':'')+(diff?'<br>Difference vs Tulsa: <b>'+(diff>0?'-':'+')+money(Math.abs(diff))+'</b>':'<br>Same as Tulsa')+(cur?'<br>Their Patriot Price: <b>'+money(cur-diff)+'</b> (site now '+money(cur)+')':'')+'<br><span style="color:#555;font-size:12px">Programs end '+L.ends+'.</span>';
+      var sh=R[bc]||[],diff=sum(sh)-sum(R.home),cur=pp();
+      o.innerHTML='<b>'+z+'</b> ('+p['place name']+', '+st+') \u2192 <b>'+BCN[bc]+'</b><br>Their regional cash: <b>'+list(sh)+'</b>'+(diff?'<br>Difference vs Tulsa: <b>'+(diff>0?'\u2212':'+')+money(Math.abs(diff))+'</b>':'<br>Same as Tulsa')+(cur?'<br>Their Patriot Price: <b>'+money(cur-diff)+'</b> (site now '+money(cur)+')':'');
     }).catch(function(){o.textContent='ZIP not found.';});}
   d.querySelector('.go').onclick=go;inp.addEventListener('keydown',function(e){if(e.key==='Enter')go();});}
+fetch(URL_).then(function(r){return r.json();}).then(function(j){DATA=j;var o=document.querySelector('.ptrRT');if(o)o.remove();show();}).catch(function(){});
 var lp='';setInterval(function(){if(location.pathname!==lp){lp=location.pathname;setTimeout(show,800);}},500);
 })();}catch(e){try{console.warn('PTR REBTEST',e)}catch(_){}}

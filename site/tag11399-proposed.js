@@ -76,6 +76,17 @@ function load(){var d={};try{d=JSON.parse(SS().getItem(SK())||'{}')||{};}catch(e
 var B0='{}';function snap(){try{B0=JSON.stringify(D);}catch(e){}}
 function save(){try{var b=JSON.parse(B0||'{}')||{},f=load(),k,ch=0;for(k in D){if(JSON.stringify(D[k])!==JSON.stringify(b[k])){f[k]=D[k];ch=1;}}for(k in b){if(!(k in D)){delete f[k];ch=1;}}D=f;if(ch)SS().setItem(SK(),JSON.stringify(D));snap();}catch(e){}}
 var D=load();snap();
+/* 1/1/2027 Home-ZIP rebates (Brian): the Patriot Price includes Tulsa-area (Southwest) regional cash from vAuto.
+   For a shopper ZIP, swap in that shopper's regional/state cash from site/rebates-141.json (weekly DealerCONNECT
+   Incentives Configurator pull, consumer cash only). National and VIN cash (Red Bow etc.) never change.
+   Test only with ?ptrreb=1 until launch (?ptrreb=0 off). */
+var REBON=false;try{if(/[?&]ptrreb=1/.test(location.search))localStorage.setItem('ptrRebPrev','1');if(/[?&]ptrreb=0/.test(location.search))localStorage.removeItem('ptrRebPrev');REBON=localStorage.getItem('ptrRebPrev')==='1';}catch(x){}
+var REBURL='https://cdn.jsdelivr.net/gh/brianscreed/patriot-ttl-data@623220890fa8f970d3d4bcfb3d81f1b2c3e4ba40/site/rebates-141.json',REB=null,REBL=0;
+var RBC={SW:'AL AR LA MS NM OK',W:'AK AZ CA CO HI ID MT NV OR UT WA WY',MW:'IL IA KS MN MO NE ND SD WI',GL:'IN KY MI OH TN WV',SE:'DC GA MD NC SC VA',FL:'FL',NE:'CT DE ME MA NH NJ NY PA RI VT',TX:'TX'};
+var RBN={SW:'Southwest',W:'West',MW:'Midwest',GL:'Great Lakes',SE:'Southeast',FL:'Florida',NE:'Northeast',TX:'Texas'};
+function rebLoad(){if(REBL)return;REBL=1;fetch(REBURL).then(function(r){return r.json();}).then(function(j){REB=j;try{refresh();}catch(x){}}).catch(function(){});}
+function rebFor(vin,st){if(!vin||!st)return null;if(!REB){rebLoad();return null;}var k=(REB.map&&REB.map[vin])||vin,R=REB.r&&REB.r[k];if(!R)return null;var bc='';for(var b in RBC)if((' '+RBC[b]+' ').indexOf(' '+String(st).toUpperCase()+' ')>=0)bc=b;if(!bc)return null;
+  var sum=function(a){return (a||[]).reduce(function(t,x){return t+(+x[1]||0);},0);};var sh=R[bc]||[],hm=R.home||[];return {bc:bc,name:RBN[bc],lines:sh,delta:sum(sh)-sum(hm)};}
 function money(n){return '$'+Math.round(n).toLocaleString('en-US');}
 function pmt(a,apr,n){var r=apr/1200;return r?a*r/(1-Math.pow(1+r,-n)):a/n;}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
@@ -221,7 +232,8 @@ function build(box){
   var isNew=/new/i.test(v.car_condition||''),y=v.make_year||v.year,T=D.trade,tv=T&&T.src==='motive'?T.min:0,po=D.payoff||0;
   /* 1/1/2027 $250 Patriot Discount test (cx tag, ?ptr250=1): VDP only, never on Manager Special units */
   var CP=null;try{CP=vdp()&&window.ptr250&&!window.ptr250.ms()?window.ptr250.get():null;}catch(x){}var cpo=CP?250:0;
-  var tx=D.tax?taxes(price-cpo,tv,isNew,y,v):null,sc=shipCost();
+  var rb=null;try{rb=REBON&&vdp()&&isNew&&D.zip&&D.st?rebFor(v.vin,D.st):null;}catch(x){}var rd=rb?rb.delta:0;
+  var tx=D.tax?taxes(price-cpo-rd,tv,isNew,y,v):null,sc=shipCost();
   function row(lab,sub,val,cls){return '<li class="'+tmpl.className+' ptrBD-li'+(cls?' '+cls:'')+'"><div class="'+ls.className+'"><span class="'+sp.className+'">'+lab+(sub?'<span class="ptrBD-sub">'+sub+'</span>':'')+'</span></div><div class="'+rs.className+'"><span class="'+sp.className+'">'+val+'</span></div></li>';}
   function fn(k,t){return '<button type="button" class="ptrBD-fn" data-k="'+k+'">'+t+'</button>';}
   var h='',vd=vdp(),any=!!(tx||sc||T||po||CP);
@@ -229,6 +241,7 @@ function build(box){
   if(!vd&&!any&&!D.term&&!cash)return null;
   if(vd){
   try{var sp1=[v.stock_number?'Stock #'+esc(v.stock_number):'',esc(String(v.engine||'').replace(/\s+\d+V\b.*$/,'')),esc(v.drivetrain||''),esc(v.generic_exterior_color||v.exterior_color||'')].filter(Boolean).join(' \u00b7 ');var ws=isNew&&v.vin&&/^(chrysler|dodge|jeep|ram|fiat|alfa romeo|wagoneer)$/i.test(String(v.make||'').trim())?'<a class="ptrBD-ws" href="https://www.chrysler.com/hostd/windowsticker/getWindowStickerPdf.do?vin='+encodeURIComponent(v.vin)+'" target="_blank" rel="noopener">Window Sticker \u25b8</a>':'';specTop(sp1,ws,box);}catch(x){}
+  if(rb)h+=row('Rebates For Your ZIP',esc(rb.name)+' \u00b7 '+esc(D.zip),rd>0?'<span class="ptrBD-g">\u2212'+money(rd)+'</span>':rd<0?'+'+money(-rd):'<span class="ptrBD-z">No change</span>','ptrBD-reb');
   if(tx&&tx.ok)h+=row('TT&amp;L '+fn('tax','edit'),esc(tx.opt||D.city||'')+(D.st?', '+D.st:'')+(tx.est?' \u00b7 estimate':''),'+'+money(tx.amt));
   else if(tx&&tx.load)h+=row('TT&amp;L '+fn('tax','edit'),esc(D.city||'')+(D.st?', '+D.st:''),'<span class="ptrBD-z">Figuring\u2026</span>');
   else if(tx&&!tx.ok)h+=row('TT&amp;L '+fn('tax','edit'),'Figured with your deal for '+(SN[D.st]||'your state'),'<span class="ptrBD-z">$0</span>');
@@ -240,9 +253,9 @@ function build(box){
   else h+=row('Trade-In '+fn('trade','(Figure now)'),'','<span class="ptrBD-z">$0</span>');
   if(po)h+=row('Trade payoff','',T&&T.src==='manual'?'<span class="ptrBD-z">pending</span>':'+'+money(po));
   }
-  var total=price-cpo+(tx&&tx.ok?tx.amt:0)+(sc?sc.amt:0)-tv+(T&&T.src==='manual'?0:po);
+  var total=price-cpo-rd+(tx&&tx.ok?tx.amt:0)+(sc?sc.amt:0)-tv+(T&&T.src==='manual'?0:po);
   if(any||cash)h+=row((cash?(tx&&tx.ok?'CASH OUT-THE-DOOR':'CASH PRICE'):(tx&&tx.ok?'EST. OUT-THE-DOOR':'YOUR PRICE'))+(vd?'':' '+fn('menu','edit')),vd?(tx&&tx.ok?'':'Before TT&amp;L'):[tx&&tx.ok?'TT&amp;L':'',sc?'shipping':'',T||po?'trade':''].filter(Boolean).join(', ')+(tx&&tx.ok?'':' \u00b7 before TT&amp;L'),money(total),'ptrBD-tot');
-  if(vd&&D.st&&String(D.st).toUpperCase()!=='OK'&&D.zip)h+='<li class="'+tmpl.className+' ptrBD-li ptrBD-rbn"><span>Rebates shown are for Oklahoma buyers. We\u2019ll confirm the rebates for your ZIP ('+esc(D.zip)+').</span></li>';/* 12/14/2026 out-of-state registration note */
+  if(vd&&!rb&&D.st&&String(D.st).toUpperCase()!=='OK'&&D.zip)h+='<li class="'+tmpl.className+' ptrBD-li ptrBD-rbn"><span>Rebates shown are for Oklahoma buyers. We\u2019ll confirm the rebates for your ZIP ('+esc(D.zip)+').</span></li>';/* 12/14/2026 out-of-state registration note */
   try{box.setAttribute('data-ptr-tot',any?String(Math.round(total)):'');box.setAttribute('data-ptr-otd',tx&&tx.ok?'1':'');}catch(e){}
   var lab=box.querySelector('.ptrP-lab'),hasPay=!!lab&&!/Contact us/i.test(lab.textContent||'');
   if(vd)h+='<li class="'+tmpl.className+' ptrBD-li ptrBD-pmr"><div class="'+ls.className+'"><span class="'+sp.className+'">Paying</span></div><div class="'+rs.className+'"><span class="ptrBD-tms"><button type="button" class="ptrBD-tm ptrBD-pm'+(cash?'':' on')+'" data-pm="f">Finance</button><button type="button" class="ptrBD-tm ptrBD-pm'+(cash?' on':'')+'" data-pm="c">I\u2019m Paying Cash</button></span></div></li>';
