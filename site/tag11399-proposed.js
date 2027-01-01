@@ -287,6 +287,8 @@ function run(){
     (r.pp.nextElementSibling&&r.pp.nextElementSibling.classList.contains('ptr-offer-top')?r.pp.nextElementSibling:r.pp).insertAdjacentHTML('afterend',r.h);if(r.c&&r.doc)r.doc.insertAdjacentHTML('afterend',r.c);ppSwap(r.pp,r.c&&r.doc?r.np:0);box.classList.toggle('ptrBD-has',r.h.indexOf('ptrBD-pay')>=0);box.classList.toggle('ptrBD-cash',!!D.cash);
     box.__ptrB={k:K,l:lk,n:box.querySelectorAll(':scope > .ptrBD-li').length};
   });
+  /* 1/1/2027: phone sticky bar shows the same coupon Patriot Price */
+  try{if(vdp()){var sb=document.querySelector('[class*="MobileStickyCTA-module"]'),vb=[].slice.call(boxes).filter(function(b){return b.offsetParent;})[0]||boxes[0],nn=0;if(vb){var nw=vb.querySelector('.ptr250-new'),od=vb.querySelector('.ptr250-old');if(nw&&od)nn=num(nw.textContent);}if(sb)ppSwap(sb,nn);}}catch(e){}
 }
 function refresh(){try{run();}catch(e){}}
 window.ptrSetCash=function(c){if(!!D.cash===!!c)return;if(c)D.cash=1;else delete D.cash;save();ga('ptr_deal_set',{step:'pay_method',method:c?'cash':'finance'});refresh();};
