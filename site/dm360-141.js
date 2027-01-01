@@ -17,7 +17,7 @@ var VIN='',has=false,busy=false,btn=null,CHK=0;
 var CSS='.ptr360{position:absolute;top:12px;right:12px;z-index:10;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border:0;border-radius:999px;background:rgba(10,49,97,.92);color:#fff;font:700 14px/1 inherit;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.3)}'+
 '.ptr360 svg{width:18px;height:18px;flex:none}.ptr360[aria-busy=true]{opacity:.85;cursor:progress}'+
 'html.ptr-vmodal .ptr360{display:none}'+
-'.ptr360c{position:absolute;top:10px;right:10px;z-index:6;display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 10px;border:0;border-radius:999px;background:rgba(10,49,97,.92);color:#fff;font:700 13px/1 inherit;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.3)}.ptr360c svg{width:16px;height:16px;flex:none}';
+'.ptr360c{position:absolute;top:10px;right:10px;z-index:12;display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 10px;border:0;border-radius:999px;background:rgba(10,49,97,.92);color:#fff;font:700 13px/1 inherit;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.3)}.ptr360c svg{width:16px;height:16px;flex:none}';
 /* added only when we load DealerMade ourselves: its small inline preview never shows, only the full viewer */
 var MINI='#dealermade-next-hd-viewer-mini-viewer{display:none!important}';
 var ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="4"/><path d="M15 6.5l2 2.2-2.6 1.1"/></svg>';
