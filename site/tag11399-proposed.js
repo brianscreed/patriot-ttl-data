@@ -252,7 +252,7 @@ function build(box){
       /* payment itself now lives in the main red payment (tag 11354 reads data-ptr-tot) */
       if(vd)h+=row('Rate <button type="button" class="ptrP-ed ptrBD-cmr" data-wiz="1" data-src="deal_rate_row">Change My Rate \u25b8</button>',TIERS[P.t][0]+' credit ('+TIERS[P.t][1]+')','<b class="ptrBD-apr">'+apr.toFixed(2)+'% APR'+(P.t===4?' est.':'')+'</b>','ptrBD-rater');
       if(vd)h+='<li class="'+tmpl.className+' ptrBD-li ptrBD-tmr"><div class="'+ls.className+'"><span class="'+sp.className+'">Term</span></div><div class="'+rs.className+'"><span class="ptrBD-tms">'+TL.map(function(x){return '<button type="button" class="ptrBD-tm'+(x===term?' on':'')+'" data-t="'+x+'">'+x+'</button>';}).join('')+'</span></div></li>';}}
-  if(vd&&V==='d')h+=D.c?row('Deal saved','We\u2019ll reach you by '+esc((D.c.pref||'text').toLowerCase()),'<span class="ptrBD-g">\u2713</span>'):row(fn('save','Save &amp; Text Me This Deal \u25b8'),'','');
+  /* 1/1/2027: Save & Text Me This Deal row removed (Brian: it does nothing) */
   /* 1/1/2027: $250 Coupon row sits in Motive's math box right under Doc/Admin Fee; when claimed the Patriot Price shows $250 less */
   var c='';if(vd){var OF=false;try{OF=!CP&&window.ptr250&&window.ptr250.offer&&window.ptr250.offer();}catch(x){}
     if(CP)c=row('$250 Coupon','Code '+esc(CP.c)+' \u00b7 expires '+esc(String(CP.d).replace(/^\w+, /,'')),'<span class="ptrBD-g">\u2212$250</span>','ptr250-row');
