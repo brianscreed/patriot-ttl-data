@@ -746,6 +746,11 @@ function photoHost(){
     var h=e.offsetParent;while(h&&h.getBoundingClientRect().width<200)h=h.offsetParent;if(h&&h!==document.body&&h.getBoundingClientRect().height>120)return h;}
   var im=m.querySelectorAll('img');for(var j=0;j<im.length;j++){var r=im[j].getBoundingClientRect();if(r.width>250&&r.height>150){var a=im[j].parentElement;while(a&&a!==m&&getComputedStyle(a).position==='static')a=a.parentElement;if(a&&a!==m)return a;}}
   return null;}
+function fitR(b,row){var fs=14;b.style.fontSize='';b.style.padding='';b.style.height='';
+  function avail(){var g=parseFloat(getComputedStyle(row).columnGap)||8,w=row.clientWidth;[].forEach.call(row.children,function(c){if(c!==b)w-=c.offsetWidth+g;});return w;}
+  while(b.offsetWidth>avail()&&fs>11){fs-=.5;b.style.fontSize=fs+'px';if(fs<13){b.style.padding='0 9px 0 7px';b.style.height='26px';}}
+  return b.offsetWidth<=avail();}
+var rzT=0;window.addEventListener('resize',function(){clearTimeout(rzT);rzT=setTimeout(function(){var b=document.querySelector('.ptrHot.vr');if(!b)return;var w=b.closest('.ptrHot-rw');if(w)w.remove();else b.remove();try{vdp(map());}catch(e){}},250);});
 function vdp(m){
   var v=vinOf(location.pathname);var old=document.querySelectorAll('.ptrHot.v,.ptrHot.vp,.ptrHot.vr');
   var nw=isNewPath(location.pathname);var n=v&&look(m,v,nw);
@@ -755,9 +760,10 @@ function vdp(m){
   /* 1/1/2027 (Brian): off the photo. Used cars: right side of the Carfax row. New cars (no Carfax row): its own row, right-aligned, above the price box. */
   var rb=badge(n,1,false,nw);rb.classList.add('vr');var rn=rb.querySelector('.n');if(rn)rn.textContent='This Vehicle has '+rn.textContent;rb.setAttribute('data-vin',v);
   var row=document.querySelector('[class*="VdpBadgeRow-module"] [class*="SideScroller-module"][class*="__ctn"]');
-  /* phones: no room beside Carfax (the row side-scrolls and hides it), so it gets its own centered row */
-  var ph2=window.matchMedia('(max-width:600px)').matches;
-  if(row&&!ph2){row.style.width='100%';row.appendChild(rb);return;}
+  /* 1/1/2027: beside Carfax on every screen size; fitR shrinks the pill's text to fit the space left in the row.
+     Only if it can't fit even at 11px does it drop to its own centered row above the price box. */
+  var ph2=false;
+  if(row){row.style.width='100%';row.appendChild(rb);if(!fitR(rb,row)){ph2=true;}else return;}
   var info=document.querySelector('[class*="SingleCTA-module"][class*="__vehicleInfo"]');
   var pc=info&&[].slice.call(info.children).find(function(c){return /MSRP|PATRIOT PRICE|Vehicle Price/i.test(c.innerText||'');});
   if(pc){var rw=document.createElement('div');rw.className='ptrHot-rw ptrHot-wrap'+(ph2?' m':'');rw.appendChild(rb);info.insertBefore(rw,pc);return;}
