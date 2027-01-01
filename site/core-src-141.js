@@ -716,7 +716,7 @@ var CSS='.ptrHot{position:absolute;top:auto;bottom:12px;left:8px;z-index:4;displ
 '.ptrHot.vr{position:static;inset:auto;margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:6px;height:28px;max-width:none;padding:0 12px 0 9px;font-size:14px;font-weight:800;white-space:nowrap;z-index:auto;animation:ptrRing 2.2s ease-out infinite}'+
 '.ptrHot.vr>span:first-child{display:inline-block;transform-origin:50% 90%;animation:ptrFl 1.1s ease-in-out infinite}'+
 '@keyframes ptrFl{0%,100%{transform:scale(1) rotate(0)}30%{transform:scale(1.18) rotate(-6deg)}60%{transform:scale(.95) rotate(5deg)}}@keyframes ptrRing{0%{box-shadow:0 0 0 0 rgba(179,17,17,.45)}70%,100%{box-shadow:0 0 0 9px rgba(179,17,17,0)}}'+
-'@media(prefers-reduced-motion:reduce){.ptrHot.vr,.ptrHot.vr>span{animation:none}}.ptrHot-rw{display:flex;justify-content:flex-end;margin:0 0 10px}'+
+'@media(max-width:480px){.ptrHot.vr{font-size:12.5px;padding:0 10px 0 8px;gap:5px}}@media(prefers-reduced-motion:reduce){.ptrHot.vr,.ptrHot.vr>span{animation:none}}.ptrHot-rw{display:flex;justify-content:flex-end;margin:0 0 10px}'+
 '@media(max-width:820px){.ptrHot{font-size:12px;padding:4px 9px 4px 7px;bottom:10px;left:8px}.ptrHot.vp{bottom:10px}.ptrHot.v{font-size:14px;padding:7px 13px 7px 10px;margin:4px 0 10px}}';
 var st=document.createElement('style');st.id='ptr-hot-css';st.textContent=CSS;document.head.appendChild(st);
 var C={};
@@ -753,7 +753,7 @@ function vdp(m){
   for(var k=0;k<old.length;k++){if(old[k].getAttribute('data-vin')!==v)(old[k].closest('.ptrHot-wrap')||old[k]).remove();}
   if(document.querySelector('.ptrHot.vr[data-vin="'+v+'"]'))return;for(var q=0;q<old.length;q++)if(old[q].isConnected&&!old[q].classList.contains('vr'))(old[q].closest('.ptrHot-wrap')||old[q]).remove();
   /* 1/1/2027 (Brian): off the photo. Used cars: right side of the Carfax row. New cars (no Carfax row): its own row, right-aligned, above the price box. */
-  var rb=badge(n,1,false,nw);rb.classList.add('vr');rb.setAttribute('data-vin',v);
+  var rb=badge(n,1,false,nw);rb.classList.add('vr');var rn=rb.querySelector('.n');if(rn)rn.textContent='This Vehicle has '+rn.textContent;rb.setAttribute('data-vin',v);
   var row=document.querySelector('[class*="VdpBadgeRow-module"] [class*="SideScroller-module"][class*="__ctn"]');
   if(row){row.style.width='100%';row.appendChild(rb);return;}
   var info=document.querySelector('[class*="SingleCTA-module"][class*="__vehicleInfo"]');
