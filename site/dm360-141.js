@@ -35,7 +35,10 @@ function place(){if(!has||!mine()||(window.DealermadeNextHdViewer&&!window.__ptr
   if(getComputedStyle(h).position==='static')h.style.position='relative';h.appendChild(btn);}
 function label(t,b){if(!btn)return;btn.querySelector('span').textContent=t;btn.setAttribute('aria-busy',b?'true':'false');}
 function ga(n){try{if(window.gtag)gtag('event',n,{vehicle_vin:VIN});}catch(e){}}
-function ready(cb){var n=0;(function w(){var A=window.DealermadeNextHdViewer,ok=false;try{ok=!!(A&&A.isLoaded&&A.isLoaded());}catch(e){}if(ok)return cb(A);if(++n>120)return cb(null);setTimeout(w,100);})();}
+/* 1/1/2027: DealerMade says it is loaded before the vehicle's spin data is in, and opening then shows a stuck
+   "Loading..." screen. Wait until its (hidden) mini preview has its first image, then open. */
+function miniReady(){var m=document.getElementById('dealermade-next-hd-viewer-mini-viewer');var i=m&&m.querySelector('img');return !!(i&&i.complete&&i.naturalWidth);}
+function ready(cb){var n=0;(function w(){var A=window.DealermadeNextHdViewer,ok=false;try{ok=!!(A&&A.isLoaded&&A.isLoaded());}catch(e){}if(ok&&(miniReady()||n>80))return setTimeout(function(){cb(A);},150);if(++n>150)return cb(ok?A:null);setTimeout(w,100);})();}
 function load(){var st2=document.getElementById('ptr360-css');if(st2&&st2.textContent.indexOf(MINI)<0)st2.textContent+=MINI;
   window.__ptr360load=1;
   if(!document.querySelector('script[src="'+LOADER+'"]')){var s=document.createElement('script');s.src=LOADER;s.async=true;document.body.appendChild(s);}}
