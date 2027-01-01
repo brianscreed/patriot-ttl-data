@@ -709,11 +709,11 @@ q();window.addEventListener('resize',q);setTimeout(q,1200);
 try{
 (function(){
 var MIN=50,W=['Popular!','Hot!','In High Demand!'],OFF=Math.floor(Math.random()*3);
-/* 1/1/2027: moved from top left to bottom left (Brian) - 360 badge owns the top right. On list cards it sits just above the photo dots. */
-var CSS='.ptrHot{position:absolute;top:auto;bottom:40px;left:10px;z-index:4;display:inline-flex;align-items:center;gap:5px;max-width:calc(100% - 20px);box-sizing:border-box;background:#B31111;color:#fff!important;border-radius:999px;padding:5px 11px 5px 8px;font-family:inherit;font-size:13px;font-weight:800;line-height:1.15;box-shadow:0 2px 8px rgba(0,0,0,.3);pointer-events:none;white-space:nowrap}'+
-'.ptrHot.vp{z-index:1}@media(min-width:1024px){.ptrHot.vp{font-size:15px;padding:7px 15px 7px 11px;bottom:14px;left:14px}}.ptrHot.vp{bottom:12px}.ptrHot .w{display:inline-block}.ptrHot .n{font-weight:600;overflow:hidden;text-overflow:ellipsis}'+
+/* 1/1/2027: moved from top left to bottom left (Brian) - 360 badge owns the top right. On list cards it sits level with the photo dots, sized so it ends before the first dot. */
+var CSS='.ptrHot{position:absolute;top:auto;bottom:12px;left:8px;z-index:4;display:inline-flex;align-items:center;gap:5px;max-width:calc(100% - 20px);box-sizing:border-box;background:#B31111;color:#fff!important;border-radius:999px;padding:5px 11px 5px 8px;font-family:inherit;font-size:13px;font-weight:800;line-height:1.15;box-shadow:0 2px 8px rgba(0,0,0,.3);pointer-events:none;white-space:nowrap}'+
+'.ptrHot.vp{z-index:1}@media(min-width:1024px){.ptrHot.vp{font-size:15px;padding:7px 15px 7px 11px;bottom:14px;left:14px}}.ptrHot.vp{bottom:12px}.ptrHot:not(.vp):not(.v){font-size:12px;padding:4px 9px 4px 7px}.ptrHot .w{display:inline-block}.ptrHot .n{font-weight:600;overflow:hidden;text-overflow:ellipsis}'+
 '.ptrHot.v{position:relative;top:auto;bottom:auto;left:auto;margin:0 0 12px;font-size:15px;padding:8px 15px 8px 11px;pointer-events:none}'+
-'@media(max-width:820px){.ptrHot{font-size:12px;padding:4px 9px 4px 7px;bottom:36px;left:8px}.ptrHot.vp{bottom:10px}.ptrHot.v{font-size:14px;padding:7px 13px 7px 10px;margin:4px 0 10px}}';
+'@media(max-width:820px){.ptrHot{font-size:12px;padding:4px 9px 4px 7px;bottom:10px;left:8px}.ptrHot.vp{bottom:10px}.ptrHot.v{font-size:14px;padding:7px 13px 7px 10px;margin:4px 0 10px}}';
 var st=document.createElement('style');st.id='ptr-hot-css';st.textContent=CSS;document.head.appendChild(st);
 var C={};
 function parse(s){var o={};String(s||'').split(',').forEach(function(p){var a=p.split(':');if(a.length===2){var n=parseInt(a[1],10);if(n>=MIN)o[a[0].toUpperCase()]=n;}});return o;}
