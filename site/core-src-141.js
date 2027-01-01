@@ -1981,7 +1981,7 @@ var n=nm(el),a=area(el),k=n+'|'+a,t=Date.now();if(k===last&&t-lt<1000)return;las
 if(window.gtag)gtag('event','ptr_click',{ptr_button:n,ptr_area:a,ptr_page_type:pt,send_to:GA});}catch(x){}},true);
 })();}catch(e){try{console.warn('PTR module PTRCLICK',e)}catch(_){}}
 /* [REBTEST] 1/1/2027: home-region rebate TEST, only with ?ptrreb=1 (?ptrreb=0 turns it off). Shoppers never see it.
-   Simple proof first: 2027 Ram 2500/3500, December programs (Brian approved publishing this data). The live price
+   Simple proof first: 2027 Ram 2500/3500, December programs from DealerCONNECT's Incentives Configurator (VIN + ZIP), which includes BC bonus cash the Summary misses (Brian approved publishing this data). The live price
    already includes Southwest BC cash ($1,000) from vAuto; this swaps in the shopper's home-BC cash. */
 try{(function(){if(window.__ptrRebT)return;window.__ptrRebT=1;
 var on=false;try{var qs=location.search;if(/[?&]ptrreb=1/.test(qs))localStorage.setItem('ptrRebPrev','1');if(/[?&]ptrreb=0/.test(qs))localStorage.removeItem('ptrRebPrev');on=localStorage.getItem('ptrRebPrev')==='1';}catch(x){}
@@ -1989,7 +1989,7 @@ if(!on)return;
 var BCN={SW:'Southwest',W:'West',MW:'Midwest',GL:'Great Lakes',SE:'Southeast',NE:'Northeast'};
 var ST={SW:'AL AR LA MS NM OK TX',W:'AK AZ CA CO HI ID MT NV OR UT WA WY',MW:'IL IA KS MN MO NE ND SD WI',GL:'IN KY MI OH TN WV',SE:'DC FL GA MD NC SC VA',NE:'CT DE ME MA NH NJ NY PA RI VT'};
 function bcOf(s){for(var k in ST)if((' '+ST[k]+' ').indexOf(' '+s+' ')>=0)return k;return '';}
-var LINES=[{re:/^\/inventory\/New-2027-Ram-(2500|3500)-/i,name:'2027 Ram 2500/3500',cash:{SW:1000,W:0,MW:0,GL:0,SE:0,NE:0},code:{SW:'SWCV1'},ends:'01/04/2027'}];
+var LINES=[{re:/^\/inventory\/New-2027-Ram-(2500|3500)-/i,name:'2027 Ram 2500/3500',cash:{SW:1000,W:0,MW:2000,GL:0,SE:0,NE:0},code:{SW:'SWCV1',MW:'MWCVA'},ends:'01/04/2027'}];
 var HOME='SW';
 function line(){for(var i=0;i<LINES.length;i++)if(LINES[i].re.test(location.pathname))return LINES[i];return null;}
 function money(n){return '$'+Math.round(n).toLocaleString('en-US');}
