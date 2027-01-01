@@ -16,7 +16,8 @@ function curVin(){var m=location.pathname.match(/^\/inventory\/.*?([A-HJ-NPR-Z0-
 var VIN='',has=false,busy=false,btn=null,CHK=0;
 var CSS='.ptr360{position:absolute;top:12px;right:12px;z-index:10;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border:0;border-radius:999px;background:rgba(10,49,97,.92);color:#fff;font:700 14px/1 inherit;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.3)}'+
 '.ptr360 svg{width:18px;height:18px;flex:none}.ptr360[aria-busy=true]{opacity:.85;cursor:progress}'+
-'html.ptr-vmodal .ptr360{display:none}';
+'html.ptr-vmodal .ptr360{display:none}'+
+'.ptr360c{position:absolute;top:10px;right:10px;z-index:6;display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 10px;border:0;border-radius:999px;background:rgba(10,49,97,.92);color:#fff;font:700 13px/1 inherit;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.3)}.ptr360c svg{width:16px;height:16px;flex:none}';
 /* added only when we load DealerMade ourselves: its small inline preview never shows, only the full viewer */
 var MINI='#dealermade-next-hd-viewer-mini-viewer{display:none!important}';
 var ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="4"/><path d="M15 6.5l2 2.2-2.6 1.1"/></svg>';
@@ -51,10 +52,26 @@ function preload(){if(!has||!mine())return;var done=false,EV=['scroll','touchsta
     var ric=window.requestIdleCallback||function(f){return setTimeout(f,200);};ric(load,{timeout:4000});};
   var arm=function(){EV.forEach(function(n){window.addEventListener(n,go,{capture:true,passive:true,once:true});});};
   if(document.readyState==='complete')arm();else window.addEventListener('load',arm);}
-function check(){var v=VIN,id=++CHK;fetch('https://api.dealermade-next.com/v4/rest/'+DG+'/'+v+'/does-vehicle-have-hd-viewer',{method:'GET'}).then(function(r){if(id!==CHK||v!==VIN)return;if(r.ok){has=true;place();preload();}}).catch(function(){});}
-function sync(){var v=curVin();if(v!==VIN){VIN=v;has=false;if(btn&&btn.parentNode)btn.parentNode.removeChild(btn);if(VIN)check();}if(VIN)place();}
+function check(){var v=VIN,id=++CHK;fetch('https://api.dealermade-next.com/v4/rest/'+DG+'/'+v+'/does-vehicle-have-hd-viewer',{method:'GET'}).then(function(r){if(id!==CHK||v!==VIN)return;if(r.ok){has=true;place();preload();auto();}}).catch(function(){});}
+/* 1/1/2027: tapping the 360 badge on an inventory-list card opens that vehicle, then the spin opens by itself. */
+function auto(){var f='';try{f=sessionStorage.getItem('ptr360auto')||'';}catch(x){}if(!f||f!==VIN)return;try{sessionStorage.removeItem('ptr360auto');}catch(x){}
+  var n=0,v=VIN;(function w(){if(v!==VIN)return;if(btn&&btn.isConnected){ga('ptr_360_from_list');open();return;}if(++n<50)setTimeout(w,100);})();}
+/* list cards: small 360 badge on cards whose vehicle has a DealerMade spin */
+var HAS={},Q=[],RUN=0;
+function cvin(card){var a=card.querySelector('a[href*="/inventory/"]');var m=a&&a.getAttribute('href').match(/([A-HJ-NPR-Z0-9]{17})\/?(?:[?#].*)?$/i);return m?m[1].toUpperCase():'';}
+function pump(){while(RUN<4&&Q.length){(function(v){RUN++;fetch('https://api.dealermade-next.com/v4/rest/'+DG+'/'+v+'/does-vehicle-have-hd-viewer',{method:'GET'}).then(function(r){HAS[v]=r.ok?1:0;}).catch(function(){HAS[v]=0;}).then(function(){RUN--;badges();pump();});})(Q.shift());}}
+function badges(){var cards=document.querySelectorAll('[aria-label="Vehicle Card"]');for(var i=0;i<cards.length;i++){var c=cards[i];var v=cvin(c);if(!v)continue;
+  if(HAS[v]===undefined){HAS[v]=-1;Q.push(v);continue;}
+  var h=c.querySelector('[class*="VehicleCarousel-module"][class*="__vehicleCarousel"]');if(!h)continue;var old=h.querySelector('.ptr360c');
+  if(HAS[v]!==1){if(old)old.remove();continue;}if(old&&old.dataset.vin===v)continue;if(old)old.remove();
+  var b=document.createElement('button');b.type='button';b.className='ptr360c';b.dataset.vin=v;b.setAttribute('aria-label','Open this vehicle and its 360 degree view');b.innerHTML=ICON+'<span>360°</span>';
+  b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();if(e.stopImmediatePropagation)e.stopImmediatePropagation();var card=this.closest('[aria-label="Vehicle Card"]');var vv=this.dataset.vin;try{sessionStorage.setItem('ptr360auto',vv);}catch(x){}ga('ptr_360_list_tap');var a=card&&card.querySelector('a[href*="/inventory/"]');if(a)a.click();},true);
+  ['pointerdown','mousedown','touchstart'].forEach(function(n){b.addEventListener(n,function(e){e.stopPropagation();},{passive:true});});
+  if(getComputedStyle(h).position==='static')h.style.position='relative';h.appendChild(b);}
+  pump();}
+function sync(){badges();var v=curVin();if(v!==VIN){VIN=v;has=false;if(btn&&btn.parentNode)btn.parentNode.removeChild(btn);if(VIN)check();}if(VIN)place();}
 function start(){var st=document.createElement('style');st.id='ptr360-css';st.textContent=CSS;document.head.appendChild(st);
-  sync();var lp=location.pathname;setInterval(function(){if(location.pathname!==lp){lp=location.pathname;sync();}},400);
+  sync();var lp=location.pathname;setInterval(function(){if(location.pathname!==lp){lp=location.pathname;sync();}},400);setInterval(function(){if(!document.hidden)badges();},1500);
   (window.ptrReg||function(f){(window.__ptrQ=window.__ptrQ||[]).push(f);})(sync);}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
