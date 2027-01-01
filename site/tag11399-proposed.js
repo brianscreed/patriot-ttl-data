@@ -232,7 +232,7 @@ function build(box){
   var isNew=/new/i.test(v.car_condition||''),y=v.make_year||v.year,T=D.trade,tv=T&&T.src==='motive'?T.min:0,po=D.payoff||0;
   /* 1/1/2027 $250 Patriot Discount test (cx tag, ?ptr250=1): VDP only, never on Manager Special units */
   var CP=null;try{CP=vdp()&&window.ptr250&&!window.ptr250.ms()?window.ptr250.get():null;}catch(x){}var cpo=CP?250:0;
-  var rb=null;try{rb=REBON&&vdp()&&isNew&&D.zip&&D.st?rebFor(v.vin,D.st):null;}catch(x){}var rd=rb?rb.delta:0;
+  var rb=null,rz=D.zip||D.sz,rst=D.st||D.sst;try{rb=REBON&&vdp()&&isNew&&rz&&rst?rebFor(v.vin,rst):null;}catch(x){}var rd=rb?rb.delta:0;
   var tx=D.tax?taxes(price-cpo-rd,tv,isNew,y,v):null,sc=shipCost();
   function row(lab,sub,val,cls){return '<li class="'+tmpl.className+' ptrBD-li'+(cls?' '+cls:'')+'"><div class="'+ls.className+'"><span class="'+sp.className+'">'+lab+(sub?'<span class="ptrBD-sub">'+sub+'</span>':'')+'</span></div><div class="'+rs.className+'"><span class="'+sp.className+'">'+val+'</span></div></li>';}
   function fn(k,t){return '<button type="button" class="ptrBD-fn" data-k="'+k+'">'+t+'</button>';}
@@ -241,7 +241,7 @@ function build(box){
   if(!vd&&!any&&!D.term&&!cash)return null;
   if(vd){
   try{var sp1=[v.stock_number?'Stock #'+esc(v.stock_number):'',esc(String(v.engine||'').replace(/\s+\d+V\b.*$/,'')),esc(v.drivetrain||''),esc(v.generic_exterior_color||v.exterior_color||'')].filter(Boolean).join(' \u00b7 ');var ws=isNew&&v.vin&&/^(chrysler|dodge|jeep|ram|fiat|alfa romeo|wagoneer)$/i.test(String(v.make||'').trim())?'<a class="ptrBD-ws" href="https://www.chrysler.com/hostd/windowsticker/getWindowStickerPdf.do?vin='+encodeURIComponent(v.vin)+'" target="_blank" rel="noopener">Window Sticker \u25b8</a>':'';specTop(sp1,ws,box);}catch(x){}
-  if(rb)h+=row('Rebates For Your ZIP',esc(rb.name)+' \u00b7 '+esc(D.zip),rd>0?'<span class="ptrBD-g">\u2212'+money(rd)+'</span>':rd<0?'+'+money(-rd):'<span class="ptrBD-z">No change</span>','ptrBD-reb');
+  if(rb)h+=row('Rebates For Your ZIP',esc(rb.name)+' \u00b7 '+esc(rz),rd>0?'<span class="ptrBD-g">\u2212'+money(rd)+'</span>':rd<0?'+'+money(-rd):'<span class="ptrBD-z">No change</span>','ptrBD-reb');
   if(tx&&tx.ok)h+=row('TT&amp;L '+fn('tax','edit'),esc(tx.opt||D.city||'')+(D.st?', '+D.st:'')+(tx.est?' \u00b7 estimate':''),'+'+money(tx.amt));
   else if(tx&&tx.load)h+=row('TT&amp;L '+fn('tax','edit'),esc(D.city||'')+(D.st?', '+D.st:''),'<span class="ptrBD-z">Figuring\u2026</span>');
   else if(tx&&!tx.ok)h+=row('TT&amp;L '+fn('tax','edit'),'Figured with your deal for '+(SN[D.st]||'your state'),'<span class="ptrBD-z">$0</span>');
