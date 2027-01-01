@@ -153,15 +153,15 @@
   }
 
   /* ---------- $250 PATRIOT DISCOUNT TEST (1/1/2027) ----------
-     PREVIEW ONLY until Brian approves: ?ptr250=1 turns it on in one browser, ?ptr250=0 turns it off.
+     LIVE FOR EVERYONE 1/1/2027 (Brian approved). ?ptr250=0 turns it off in one browser, ?ptr250=1 back on.
      With it on: no contact gate on TT&L / Shipping; the Customize button is replaced by "Save $250 Now"
      (shows on VDPs once a ZIP is known and we don't have their contact yet). Manager Special units get the
      Manager Special coupon button in that spot instead. Claimed coupon: 7 days, any vehicle, not with other site coupons. */
   var P250=false;
-  try{if(/[?&]ptr250=1/.test(Q))localStorage.setItem('ptr250prev','1');if(/[?&]ptr250=0/.test(Q))localStorage.removeItem('ptr250prev');P250=localStorage.getItem('ptr250prev')==='1';var cm=Q.match(/[?&]ptr250c=(red|green)/);if(cm)localStorage.setItem('ptr250c',cm[1]);}catch(e){}
+  try{if(/[?&]ptr250=1/.test(Q))localStorage.setItem('ptr250prev','1');if(/[?&]ptr250=0/.test(Q))localStorage.setItem('ptr250prev','0');P250=localStorage.getItem('ptr250prev')!=='0';var cm=Q.match(/[?&]ptr250c=(red|green)/);if(cm)localStorage.setItem('ptr250c',cm[1]);}catch(e){}
   var P250C='green';try{P250C=localStorage.getItem('ptr250c')||'green';}catch(e){}
   var STORE='Patriot Chrysler Dodge Jeep Ram of Tulsa',SITE='www.GoPatriotTulsa.com',GRN='#1a7f37';
-  var FP250='Good toward the purchase of any new or used vehicle in our inventory. No cash value. Valid only for the named individual, who must be on the purchase agreement, through the expiration date. Must be presented at time of purchase. Not valid with the Manager\u2019s Special coupon or any other website coupon. Limit one per household. Not valid on prior sales.';
+  var FP250='Good toward the purchase of any new or used vehicle in our inventory. No cash value. Valid only for the named individual, who must be on the purchase agreement, through the expiration date. Must be presented at time of purchase. Not valid with any other website coupon or discount. Limit one per household. Not valid on prior sales.';
   function cpGet(){try{var c=JSON.parse(localStorage.getItem('ptr250')||'null');if(c&&c.x>Date.now())return c;}catch(e){}return null;}
   function msUnit(){return !!document.querySelector('.qmsB,.qmsBar,.qmsO');}
   function zipKnown(){try{var b=JSON.parse(localStorage.getItem('ptrBMD')||'{}');if(b.zip||b.sz)return true;}catch(e){}var c=getC();return !!(c&&c.z);}
@@ -188,7 +188,7 @@
       '<div class="r2"><div><label>First name</label><input class="f" autocomplete="given-name"></div><div><label>Last name</label><input class="l" autocomplete="family-name"></div></div>'+
       '<div class="r2"><div><label>Cell phone</label><input class="p" type="tel" inputmode="tel" autocomplete="tel"></div><div><label>Email</label><input class="e" type="email" autocomplete="email"></div></div>'+
       (zc?'<input class="z" type="hidden">':'<label>ZIP code</label><input class="z" inputmode="numeric" maxlength="5" autocomplete="postal-code">')+'<div class="er"></div><button class="go">Claim My $250</button>'+
-      '<div class="ft">By tapping Claim My $250, I agree to the <a href="/privacy-policy" target="_blank">Privacy Policy</a> and that Patriot Auto Group, and Patriot Auto Group dealers and/or their vendors may use the number provided to make telemarketing calls or texts via automated technology. Carrier charges may apply. Not valid with the Manager\u2019s Special coupon or any other website coupon.</div>',
+      '<div class="ft">By tapping Claim My $250, I agree to the <a href="/privacy-policy" target="_blank">Privacy Policy</a> and that Patriot Auto Group, and Patriot Auto Group dealers and/or their vendors may use the number provided to make telemarketing calls or texts via automated technology. Carrier charges may apply. Not valid with any other website coupon or discount.</div>',
     function(sh,close){
       var c=getC()||{};if(!c.z&&zc)c.z=zc;['f','l','p','z','e'].forEach(function(k){var i=sh.querySelector('.'+k);if(i&&c[k])i.value=c[k];});
       sh.querySelector('.go').onclick=function(){
