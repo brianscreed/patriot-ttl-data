@@ -239,7 +239,8 @@ function build(box){
   else if(T)h+=row('Trade-In '+fn('trade','edit'),'Value pending appraisal','<span class="ptrBD-z">$0</span>');
   else h+=row('Trade-In '+fn('trade','(Figure now)'),'','<span class="ptrBD-z">$0</span>');
   if(po)h+=row('Trade payoff','',T&&T.src==='manual'?'<span class="ptrBD-z">pending</span>':'+'+money(po));
-  if(CP)h+=row('$250 Patriot Discount','Code '+esc(CP.c)+' \u00b7 expires '+esc(String(CP.d).replace(/^\w+, /,'')),'<span class="ptrBD-g">\u2212$250</span>');
+  if(CP)h+=row('$250 Coupon','Code '+esc(CP.c)+' \u00b7 expires '+esc(String(CP.d).replace(/^\w+, /,'')),'<span class="ptrBD-g">\u2212$250</span>');
+  else{var OF=false;try{OF=window.ptr250&&window.ptr250.offer&&window.ptr250.offer();}catch(x){}if(OF)h+=row('$250 Coupon','','<button type="button" class="ptr250-nc">NOT CLAIMED</button>');}
   }
   var total=price-cpo+(tx&&tx.ok?tx.amt:0)+(sc?sc.amt:0)-tv+(T&&T.src==='manual'?0:po);
   if(any||cash)h+=row((cash?(tx&&tx.ok?'CASH OUT-THE-DOOR':'CASH PRICE'):(tx&&tx.ok?'EST. OUT-THE-DOOR':'YOUR PRICE'))+(vd?'':' '+fn('menu','edit')),vd?(tx&&tx.ok?'':'Before TT&amp;L'):[tx&&tx.ok?'TT&amp;L':'',sc?'shipping':'',T||po?'trade':''].filter(Boolean).join(', ')+(tx&&tx.ok?'':' \u00b7 before TT&amp;L'),money(total),'ptrBD-tot');
@@ -264,7 +265,7 @@ function tsel(){var ps=document.getElementById('ptrP-sh');if(!ps)return;var go=p
   if(dw.__h!==dh){dw.innerHTML=dh;dw.__h=dh;}}
 function run(){
   try{fillMotive();}catch(e){}try{tsel();}catch(e){}
-  var boxes=document.querySelectorAll('[class*="PricingDisplay-module"][class*="__pricingDisplay"]'),K=JSON.stringify(D)+localStorage.getItem('ptrPay')+TTLN;try{if(window.ptr250&&window.ptr250.on)K+=JSON.stringify(window.ptr250.get())+window.ptr250.ms();}catch(e){}
+  var boxes=document.querySelectorAll('[class*="PricingDisplay-module"][class*="__pricingDisplay"]'),K=JSON.stringify(D)+localStorage.getItem('ptrPay')+TTLN;try{if(window.ptr250&&window.ptr250.on)K+=JSON.stringify(window.ptr250.get())+window.ptr250.ms()+(window.ptr250.offer?window.ptr250.offer():'');}catch(e){}
   [].forEach.call(boxes,function(box){
     if(box.__ptrB&&box.__ptrB.n>0){[].forEach.call(box.querySelectorAll('li'),function(li){if(/Tax, Title, & License Extra/i.test(li.textContent||'')&&!li.classList.contains('ptrBD-hid'))li.classList.add('ptrBD-hid');});}
     var lab=box.querySelector('.ptrP-lab'),lk=lab?lab.textContent:'',mine=box.querySelectorAll(':scope > .ptrBD-li'),c=box.__ptrB;
