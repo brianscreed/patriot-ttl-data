@@ -18,8 +18,9 @@
     "msrp": 34150,
     "hp": 17.5
    },
-   "expect": 1853.95,
-   "option": "Birmingham"
+   "expect": 1864.2,
+   "option": "Birmingham",
+   "source": "1/1/2027: ad valorem at ADOR statewide avg 42 mills"
   },
   {
    "zip": "35203",
@@ -38,8 +39,9 @@
     "msrp": 58000,
     "hp": 30
    },
-   "expect": 2158.5,
-   "option": "Birmingham"
+   "expect": 2175.9,
+   "option": "Birmingham",
+   "source": "1/1/2027: ad valorem at ADOR statewide avg 42 mills"
   },
   {
    "zip": "36602",
@@ -58,8 +60,9 @@
     "msrp": 34150,
     "hp": 17.5
    },
-   "expect": 2189.96,
-   "option": "Mobile"
+   "expect": 2200.21,
+   "option": "Mobile",
+   "source": "1/1/2027: ad valorem at ADOR statewide avg 42 mills"
   }
  ]
 }

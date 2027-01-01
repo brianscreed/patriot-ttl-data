@@ -63,3 +63,12 @@
 - tests/official_spotcheck_2026-12-15.tsv: Compass deal vs CA DMV fee calculator (14), NY DMV estimator + Pub 718 (8), MO DOR tax calculator (13), ADOR vehicle use tax calculator (24), WA DOR address rate API (21), Ohio Finder (13), Utah MVP fee estimator (2), NE DMV estimator (4), SC county auditor estimators (2).
 - Fixed: AZ cities whose vehicle use tax is ADOR code 729 (Glendale 2.2%, Buckeye 1.1%, Goodyear 1.2%); NY registration fee at 3,700 lb ($61.50) and county use tax for Westchester/Suffolk ($60) and Nassau ($30); CA county/district fee calibrated (now within ~$10 of DMV).
 - Open: Salt Lake City (Utah estimator taxes at 7.45%, our data 8.45%); other AZ cities may have code-729 rates; WA 98001 options miss Auburn.
+
+## 2027-01-01 — Tightening pass (branch ttl-tighten, not live)
+- WA: extra motor vehicle tax is 0.5% (was 0.3%; raised 1/1/2026 by SB 5814). Local rates rebuilt from DOR's Q1 2027 motor-vehicle location rates (Car Dealers flyer), which differ from regular retail rates in many places and include the 1/1/2027 King County/Seattle changes. Added Auburn (98001/98002/98092, 10.61% + 0.5%). Seattle Compass +$104, Tacoma/Spokane +$67, Yakima -$34.
+- MT: county option tax by county (zips/MT.json): none in Big Horn, Deer Lodge, Flathead, Granite, Phillips, Richland (MT Legislative Fiscal Division); 0.5% elsewhere.
+- AL: ad valorem uses ADOR's published statewide average 42 mills (was 40 assumed).
+- SC: kept 400 mills; documented against the two county estimator checks (Columbia ~473, Greenville ~338) and SCDOR's 349.8 all-property average.
+- MS: Legislative Tag Credit % is unpublished (State Auditor, Jan 2026); 5% statutory base kept.
+- UT Salt Lake City already correct at 7.45% (within $8 of the Utah MVP estimator).
+- Open: other states' 1/1/2027 quarterly local rate changes (SST states, CA, etc.) not yet pulled; ~65 smaller AZ cities not checked against the ADOR calculator; WA Aberdeen/Hoquiam MV rates not parsed (left at retail).

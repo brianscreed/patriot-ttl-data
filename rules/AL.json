@@ -11,14 +11,22 @@
   "issuance": 15,
   "title": 15,
   "ad_valorem_assess": 15,
-  "ad_valorem_mills": 40,
-  "ad_valorem_notes": "Prorated ad valorem at first registration varies by county millage; 40 mills x 15% assessed value used as an estimate.",
+  "ad_valorem_mills": 42,
+  "ad_valorem_notes": "Prorated ad valorem at first registration varies by county and city millage. Uses ADOR's published statewide average of 42 mills (including the state's 6.5) x 15% assessed value. County-level millage is in ADOR's MILLS26 schedule if we want to go finer.",
   "ev": 200,
   "hybrid": 100
  },
  "sources": [
   "https://www.revenue.alabama.gov/wp-content/uploads/2022/06/Automotive_Sales_Use_Lease_Tax_Guide.pdf",
-  "https://www.revenue.alabama.gov/sales-use/local-cities-and-counties-tax-rates-text-file/"
+  "https://www.revenue.alabama.gov/sales-use/local-cities-and-counties-tax-rates-text-file/",
+  {
+   "what": "Statewide average millage 42 mills",
+   "url": "https://www.revenue.alabama.gov/?p=44582"
+  },
+  {
+   "what": "County and city millage schedule, October 2026",
+   "url": "https://www.revenue.alabama.gov/wp-content/uploads/2026/11/MILLS26-Final-11.16.26.pdf"
+  }
  ],
- "verified": "2026-12-15"
+ "verified": "2027-01-01"
 }

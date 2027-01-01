@@ -4,8 +4,9 @@
  "method": "wa",
  "tax": {
   "state_rate": 6.5,
-  "mv_rate": 0.3,
-  "base": "price before manufacturer rebate minus trade"
+  "mv_rate": 0.5,
+  "base": "price before manufacturer rebate minus trade",
+  "mv_notes": "Extra motor vehicle sales/lease tax is 0.5% (raised from 0.3% on 1/1/2026, SB 5814). Local rates are DOR's motor-vehicle location rates, which are lower than regular retail rates in many places."
  },
  "fees": {
   "license": 30,
@@ -69,7 +70,11 @@
   "https://app.leg.wa.gov/RCW/default.aspx?cite=46.17.365",
   "https://app.leg.wa.gov/RCW/default.aspx?cite=46.17.355",
   "https://www.soundtransit.org/get-to-know-us/taxes-financial-information/taxes",
-  "https://www.streamlinedsalestax.org/Shared-Pages/rate-and-boundary-files"
+  "https://www.streamlinedsalestax.org/Shared-Pages/rate-and-boundary-files",
+  {
+   "what": "Q1 2027 motor vehicle local sales/use tax rates and the .005 additional motor vehicle tax",
+   "url": "https://dor.wa.gov/sites/default/files/2026-11/Q127_MVET-flyer-by-county.pdf"
+  }
  ],
- "verified": "2026-12-15"
+ "verified": "2027-01-01"
 }

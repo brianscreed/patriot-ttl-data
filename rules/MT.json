@@ -26,13 +26,21 @@
   "plate": 10.3,
   "admin_pct": 3,
   "county_option_pct": 0.5,
-  "county_option_notes": "Most counties levy a local option tax on depreciated MSRP; 0.5% used as an estimate.",
+  "county_option_notes": "County option tax on depreciated MSRP, by county from zips/MT.json: none in Big Horn, Deer Lodge, Flathead, Granite, Phillips and Richland; 0.5% elsewhere. 0.5% is the fallback if the ZIP isn't found.",
   "ev": 130,
   "phev": 70
  },
  "sources": [
   "https://mca.legmt.gov/bills/2007/mca/61/3/61-3-321.htm",
-  "https://www.yellowstonecountymt.gov/Treasurer/MotorV/schedules.asp"
+  "https://www.yellowstonecountymt.gov/Treasurer/MotorV/schedules.asp",
+  {
+   "what": "Counties with no local option vehicle tax",
+   "url": "https://archive.legmt.gov/content/publications/fiscal/2023-Interim/Aug-2021/Vehicle-Fee-Brochure.pdf"
+  },
+  {
+   "what": "County option tax 0.5% of depreciated MSRP (Yellowstone)",
+   "url": "https://www.yellowstonecountymt.gov/Treasurer/MotorV/schedules.asp"
+  }
  ],
- "verified": "2026-12-15"
+ "verified": "2027-01-01"
 }

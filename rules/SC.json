@@ -15,11 +15,19 @@
   "ev": 120,
   "property_assess": 6,
   "property_mills": 400,
-  "property_notes": "County vehicle property tax (6% assessment x local millage) is paid before registration; 400 mills used as a statewide estimate."
+  "property_notes": "County vehicle property tax (6% assessment x local millage) is paid before registration. 400 mills kept as the statewide figure: it lands between the two official county estimator checks (Columbia/Richland about 473 effective mills, Greenville about 338). SCDOR's all-property statewide average is 349.8 mills, which would understate Columbia by about $225. County and city millage is in the SC Association of Counties report if we want to go finer."
  },
  "sources": [
   "https://www.dmv.sc.gov/fees",
-  "https://www.dor.sc.gov/sites/dor/files/Documents/Policy%20Manuals/sales-and-use-tax-auto-and-truck-dealers-guide.pdf"
+  "https://www.dor.sc.gov/sites/dor/files/Documents/Policy%20Manuals/sales-and-use-tax-auto-and-truck-dealers-guide.pdf",
+  {
+   "what": "Statewide average millage 349.8 mills (SCDOR, Sept 2025)",
+   "url": "https://dor.sc.gov/resources-site/lawandpolicy/Documents/SCTIED-2025/Chapter%204-Business%20Property%20Tax%20and%20Exemptions.pdf"
+  },
+  {
+   "what": "Millage by county and city (SC Association of Counties, 2025)",
+   "url": "https://www.sccounties.org/sites/default/files/uploads/publications/property-tax-rates-by-county-2025.pdf"
+  }
  ],
- "verified": "2026-12-15"
+ "verified": "2027-01-01"
 }

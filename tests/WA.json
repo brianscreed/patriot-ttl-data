@@ -18,8 +18,9 @@
     "msrp": 34150,
     "hp": 17.5
    },
-   "expect": 4307.61,
-   "option": "Seattle"
+   "expect": 4411.77,
+   "option": "Seattle",
+   "source": " | 1/1/2027: Q1 2027 DOR motor vehicle rates + 0.5% MV tax"
   },
   {
    "zip": "98101",
@@ -38,8 +39,9 @@
     "msrp": 58000,
     "hp": 30
    },
-   "expect": 5299.25,
-   "option": "Seattle"
+   "expect": 5423.25,
+   "option": "Seattle",
+   "source": " | 1/1/2027: Q1 2027 DOR motor vehicle rates + 0.5% MV tax"
   },
   {
    "zip": "98402",
@@ -58,8 +60,9 @@
     "msrp": 34150,
     "hp": 17.5
    },
-   "expect": 4260.81,
-   "option": "Tacoma"
+   "expect": 4328.01,
+   "option": "Tacoma",
+   "source": " | 1/1/2027: Q1 2027 DOR motor vehicle rates + 0.5% MV tax"
   },
   {
    "zip": "99201",
@@ -78,8 +81,9 @@
     "msrp": 34150,
     "hp": 17.5
    },
-   "expect": 3414.74,
-   "option": "Spokane"
+   "expect": 3481.95,
+   "option": "Spokane",
+   "source": " | 1/1/2027: Q1 2027 DOR motor vehicle rates + 0.5% MV tax"
   }
  ]
 }

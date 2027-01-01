@@ -448,7 +448,7 @@
     var x = {}, f = R.fees, a = ageY(d);
     var base = tier(f.reg_by_age, a) + f.mhp + f.title + f.plate + fuelFee(f, d);
     x.registration = r2(base * (1 + f.admin_pct / 100));
-    x.county_option = r2((d.msrp || d.price) * f.county_option_pct / 100); return x;
+    x.county_option = r2((d.msrp || d.price) * (o && o.cop != null ? o.cop : f.county_option_pct) / 100); return x;
   };
 
   M.id = function (R, o, d) {
