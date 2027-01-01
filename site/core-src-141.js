@@ -1989,7 +1989,7 @@ if(!on)return;
 var BCN={SW:'Southwest',W:'West',MW:'Midwest',GL:'Great Lakes',SE:'Southeast',NE:'Northeast'};
 var ST={SW:'AL AR LA MS NM OK TX',W:'AK AZ CA CO HI ID MT NV OR UT WA WY',MW:'IL IA KS MN MO NE ND SD WI',GL:'IN KY MI OH TN WV',SE:'DC FL GA MD NC SC VA',NE:'CT DE ME MA NH NJ NY PA RI VT'};
 function bcOf(s){for(var k in ST)if((' '+ST[k]+' ').indexOf(' '+s+' ')>=0)return k;return '';}
-var LINES=[{re:/^\/inventory\/New-2027-Ram-(2500|3500)-/i,name:'2027 Ram 2500/3500',cash:{SW:1000,W:0,MW:2000,GL:0,SE:0,NE:0},code:{SW:'SWCV1',MW:'MWCVA'},ends:'01/04/2027'}];
+var LINES=[{re:/3C63R5CL5TG365755$/i,name:'2026 Ram 2500 Tradesman (stock 260832)',keep:'Red Bow $1,500 + EP+ bonus $2,250 stay in every region',cash:{SW:750,W:0,MW:1500,GL:1500,SE:1000,NE:0},code:{SW:'SWCTA1',MW:'MWCTA1',GL:'GLCTA',SE:'SECTA1'},ends:'01/04/2027'},{re:/^\/inventory\/New-2027-Ram-(2500|3500)-/i,name:'2027 Ram 2500/3500',cash:{SW:1000,W:0,MW:2000,GL:0,SE:0,NE:0},code:{SW:'SWCV1',MW:'MWCVA'},ends:'01/04/2027'}];
 var HOME='SW';
 function line(){for(var i=0;i<LINES.length;i++)if(LINES[i].re.test(location.pathname))return LINES[i];return null;}
 function money(n){return '$'+Math.round(n).toLocaleString('en-US');}
@@ -1998,7 +1998,7 @@ var css='.ptrRT{position:fixed;left:12px;bottom:12px;z-index:2147483000;width:30
 function show(){var L=line();var old=document.querySelector('.ptrRT');if(!L){if(old)old.remove();return;}if(old&&old.dataset.p===location.pathname)return;if(old)old.remove();
   if(!document.getElementById('ptrRTcss')){var s=document.createElement('style');s.id='ptrRTcss';s.textContent=css;document.head.appendChild(s);}
   var d=document.createElement('div');d.className='ptrRT';d.dataset.p=location.pathname;
-  d.innerHTML='<button class="x" aria-label="Close">\u00d7</button><b class="h">Rebate Test (only you see this)</b>'+L.name+'. Tulsa price includes '+money(L.cash[HOME])+' '+BCN[HOME]+' cash ('+(L.code[HOME]||'')+').<div style="margin-top:8px"><input inputmode="numeric" maxlength="5" placeholder="Shopper ZIP"><button class="go">Check</button></div><div class="o"></div>';
+  d.innerHTML='<button class="x" aria-label="Close">\u00d7</button><b class="h">Rebate Test (only you see this)</b>'+L.name+'. Tulsa price includes '+money(L.cash[HOME])+' '+BCN[HOME]+' cash ('+(L.code[HOME]||'')+').'+(L.keep?'<br><span style="color:#555;font-size:12px">'+L.keep+'.</span>':'')+'<div style="margin-top:8px"><input inputmode="numeric" maxlength="5" placeholder="Shopper ZIP"><button class="go">Check</button></div><div class="o"></div>';
   document.body.appendChild(d);var inp=d.querySelector('input'),o=d.querySelector('.o');
   d.querySelector('.x').onclick=function(){d.remove();};
   function go(){var z=(inp.value||'').replace(/\D/g,'');if(z.length!==5){o.textContent='Enter a 5-digit ZIP.';return;}o.textContent='Looking up '+z+'...';
