@@ -199,7 +199,7 @@
         setC({f:f,l:l,p:p,e:e,z:z});try{localStorage.setItem('ptr250',JSON.stringify(cp));}catch(e2){}
         ga('ptr_250_claim',{page:location.pathname});
         sendCX('SAVE $250 COUPON | Code '+cp.c+' | $250 Patriot Discount, any vehicle, not with other website coupons | Expires '+cp.d,'ptr_250_lead');
-        close();tick();cpShow(cp);
+        try{sessionStorage.setItem('ptrCXwb','1');}catch(e3){}close();tick();cpShow(cp);
       };
     });
   }
