@@ -1944,3 +1944,15 @@ d.innerHTML='<img src="'+SRC+'" alt="CarEdge Certified for pricing transparency:
 if(cap&&cap.parentNode)cap.parentNode.insertBefore(d,cap);else f.appendChild(d);}
 if(window.ptrReg)window.ptrReg(add);else{(window.__ptrQ=window.__ptrQ||[]).push(add);}setTimeout(add,2500);
 })();}catch(e){try{console.warn('PTR module CAREDGE',e)}catch(_){}}
+/* [PTRCLICK] 1/1/2027: what shoppers tap on vehicle and search pages -> GA4 "ptr_click" (button name, where on the page, page type). Motive's own click events don't send the button name. */
+try{(function(){if(window.__ptrClk)return;window.__ptrClk=1;var GA='G-TXM5JHRWND',last='',lt=0;
+function pgt(){var p=location.pathname;if(/^\/inventory\/./.test(p))return 'vdp';if(/^\/(cars|collections)\//.test(p)||/^\/inventory\/?$/.test(p))return /used/i.test(p)?'srp_used':'srp';return '';}
+function area(el){if(el.closest('[aria-label="Vehicle Card"]'))return 'card';if(el.closest('.ptrCX-ov,.qmsOv,#ptrBD-sh,.ptrQ-ov,[role=dialog],[aria-modal=true]'))return 'popup';if(el.closest('header,nav'))return 'header';if(el.closest('footer'))return 'footer';if(el.closest('[class*="MobileStickyCTA"],[class*="StickyCTA"],.qmsBar'))return 'sticky_bar';if(el.closest('[class*="PricingDisplay-module"],.ptrBD-li,.ptrCX-chip'))return 'price_box';if(el.closest('[class*="VehicleCarousel"],[class*="Gallery"],[class*="gallery"]'))return 'photos';if(el.closest('[class*="ilter"],aside'))return 'filters';return 'page';}
+function nm(el){var h=el.tagName==='A'?(el.getAttribute('href')||''):'';if(h&&/\/inventory\/[^/?#]+/.test(h)&&el.closest('[aria-label="Vehicle Card"]')&&(el.querySelector('img')||/^\s*(19|20)\d\d\b/.test(el.textContent||'')))return 'Open Vehicle';
+var tx=(el.innerText||el.textContent||'').replace(/\s+/g,' ').trim(),al=(el.getAttribute('aria-label')||el.getAttribute('title')||'').trim(),n=tx&&tx.length<=70?tx:(al||tx);
+try{var c=window.ptrCX&&window.ptrCX.who&&window.ptrCX.who();if(c&&c.f){var f=String(c.f).trim();f=f.charAt(0).toUpperCase()+f.slice(1);n=n.split(f+'\u2019s ').join('').split(f+', ').join('').split(', '+f).join('');}}catch(e){}
+return n.replace(/\$\s?[\d,]+(\.\d+)?/g,'$#').replace(/\b\d{3,}\b/g,'#').slice(0,60)||el.tagName.toLowerCase();}
+document.addEventListener('click',function(e){try{var pt=pgt();if(!pt||!e.target.closest)return;var el=e.target.closest('a,button,[role=button],summary,select,input[type=checkbox],input[type=radio]');if(!el)return;
+var n=nm(el),a=area(el),k=n+'|'+a,t=Date.now();if(k===last&&t-lt<1000)return;last=k;lt=t;
+if(window.gtag)gtag('event','ptr_click',{ptr_button:n,ptr_area:a,ptr_page_type:pt,send_to:GA});}catch(x){}},true);
+})();}catch(e){try{console.warn('PTR module PTRCLICK',e)}catch(_){}}

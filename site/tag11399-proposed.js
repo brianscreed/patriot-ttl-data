@@ -219,10 +219,12 @@ function build(box){
   var ls=tmpl.querySelector('[class*="lineLeft"]'),rs=tmpl.querySelector('[class*="lineRight"]'),sp=tmpl.querySelector('[class*="lineText"]');if(!ls||!rs||!sp)return null;
   var hr=L.filter(function(x){return x.tagName==='HR';})[0];
   var isNew=/new/i.test(v.car_condition||''),y=v.make_year||v.year,T=D.trade,tv=T&&T.src==='motive'?T.min:0,po=D.payoff||0;
-  var tx=D.tax?taxes(price,tv,isNew,y,v):null,sc=shipCost();
+  /* 1/1/2027 $250 Patriot Discount test (cx tag, ?ptr250=1): VDP only, never on Manager Special units */
+  var CP=null;try{CP=vdp()&&window.ptr250&&!window.ptr250.ms()?window.ptr250.get():null;}catch(x){}var cpo=CP?250:0;
+  var tx=D.tax?taxes(price-cpo,tv,isNew,y,v):null,sc=shipCost();
   function row(lab,sub,val,cls){return '<li class="'+tmpl.className+' ptrBD-li'+(cls?' '+cls:'')+'"><div class="'+ls.className+'"><span class="'+sp.className+'">'+lab+(sub?'<span class="ptrBD-sub">'+sub+'</span>':'')+'</span></div><div class="'+rs.className+'"><span class="'+sp.className+'">'+val+'</span></div></li>';}
   function fn(k,t){return '<button type="button" class="ptrBD-fn" data-k="'+k+'">'+t+'</button>';}
-  var h='',vd=vdp(),any=!!(tx||sc||T||po);
+  var h='',vd=vdp(),any=!!(tx||sc||T||po||CP);
   var cash=!!D.cash;
   if(!vd&&!any&&!D.term&&!cash)return null;
   if(vd){
@@ -237,8 +239,9 @@ function build(box){
   else if(T)h+=row('Trade-In '+fn('trade','edit'),'Value pending appraisal','<span class="ptrBD-z">$0</span>');
   else h+=row('Trade-In '+fn('trade','(Figure now)'),'','<span class="ptrBD-z">$0</span>');
   if(po)h+=row('Trade payoff','',T&&T.src==='manual'?'<span class="ptrBD-z">pending</span>':'+'+money(po));
+  if(CP)h+=row('$250 Patriot Discount','Code '+esc(CP.c)+' \u00b7 expires '+esc(String(CP.d).replace(/^\w+, /,'')),'<span class="ptrBD-g">\u2212$250</span>');
   }
-  var total=price+(tx&&tx.ok?tx.amt:0)+(sc?sc.amt:0)-tv+(T&&T.src==='manual'?0:po);
+  var total=price-cpo+(tx&&tx.ok?tx.amt:0)+(sc?sc.amt:0)-tv+(T&&T.src==='manual'?0:po);
   if(any||cash)h+=row((cash?(tx&&tx.ok?'CASH OUT-THE-DOOR':'CASH PRICE'):(tx&&tx.ok?'EST. OUT-THE-DOOR':'YOUR PRICE'))+(vd?'':' '+fn('menu','edit')),vd?(tx&&tx.ok?'':'Before TT&amp;L'):[tx&&tx.ok?'TT&amp;L':'',sc?'shipping':'',T||po?'trade':''].filter(Boolean).join(', ')+(tx&&tx.ok?'':' \u00b7 before TT&amp;L'),money(total),'ptrBD-tot');
   if(vd&&D.st&&String(D.st).toUpperCase()!=='OK'&&D.zip)h+='<li class="'+tmpl.className+' ptrBD-li ptrBD-rbn"><span>Rebates shown are for Oklahoma buyers. We\u2019ll confirm the rebates for your ZIP ('+esc(D.zip)+').</span></li>';/* 12/14/2026 out-of-state registration note */
   try{box.setAttribute('data-ptr-tot',any?String(Math.round(total)):'');box.setAttribute('data-ptr-otd',tx&&tx.ok?'1':'');}catch(e){}
@@ -261,7 +264,7 @@ function tsel(){var ps=document.getElementById('ptrP-sh');if(!ps)return;var go=p
   if(dw.__h!==dh){dw.innerHTML=dh;dw.__h=dh;}}
 function run(){
   try{fillMotive();}catch(e){}try{tsel();}catch(e){}
-  var boxes=document.querySelectorAll('[class*="PricingDisplay-module"][class*="__pricingDisplay"]'),K=JSON.stringify(D)+localStorage.getItem('ptrPay')+TTLN;
+  var boxes=document.querySelectorAll('[class*="PricingDisplay-module"][class*="__pricingDisplay"]'),K=JSON.stringify(D)+localStorage.getItem('ptrPay')+TTLN;try{if(window.ptr250&&window.ptr250.on)K+=JSON.stringify(window.ptr250.get())+window.ptr250.ms();}catch(e){}
   [].forEach.call(boxes,function(box){
     if(box.__ptrB&&box.__ptrB.n>0){[].forEach.call(box.querySelectorAll('li'),function(li){if(/Tax, Title, & License Extra/i.test(li.textContent||'')&&!li.classList.contains('ptrBD-hid'))li.classList.add('ptrBD-hid');});}
     var lab=box.querySelector('.ptrP-lab'),lk=lab?lab.textContent:'',mine=box.querySelectorAll(':scope > .ptrBD-li'),c=box.__ptrB;

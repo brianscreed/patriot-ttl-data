@@ -80,14 +80,14 @@
     });
   }
   /* sends the one lead through the same hidden Motive form Build My Deal uses */
-  function sendCX(src){
+  function sendCX(src,ev){
     var c=getC();if(!c)return;try{if(c.f==='Test Brian'&&c.l==='Test Creed'&&localStorage.getItem('ptrNoLead')==='1')return;}catch(e){}
     var veh=(location.pathname.indexOf('/inventory/')===0?(document.title||'').split(' at ')[0].replace(/[\u00ae\u2122]/g,'')+' | ':'');
     var txt=((src||'CUSTOMIZE MY EXPERIENCE')+' | '+veh+'Page: '+location.pathname+' | ZIP '+c.z).slice(0,950);
     var fr=document.createElement('iframe');fr.setAttribute('aria-hidden','true');fr.tabIndex=-1;fr.style.cssText='position:fixed;left:-10000px;top:0;width:390px;height:900px;opacity:0;pointer-events:none;border:0';
     fr.src='/lf-wyd-deal-'+(window.matchMedia('(max-width: 767px)').matches?'m':'d')+'?embed=1';document.body.appendChild(fr);var n=0,clicked=0;
     var iv=setInterval(function(){n++;try{var d=fr.contentWindow.document,w=fr.contentWindow,fm=d.querySelector('main form')||d.querySelector('form');
-      if(clicked){if(n>clicked+12){clearInterval(iv);fr.remove();ga('ptr_cx_lead',{src:src||'CUSTOMIZE MY EXPERIENCE'});}return;}
+      if(clicked){if(n>clicked+12){clearInterval(iv);fr.remove();ga(ev||'ptr_cx_lead',{src:src||'CUSTOMIZE MY EXPERIENCE'});}return;}
       if(!fm||!fm.querySelector('input[type=tel]')){if(n>60){clearInterval(iv);fr.remove();}return;}
       var set=Object.getOwnPropertyDescriptor(w.HTMLInputElement.prototype,'value').set,V={'Vehicle':txt,'First Name':c.f,'Last Name':c.l,'Cell Phone':c.p,'Email':c.e,'ZIP Code':c.z};
       [].slice.call(fm.querySelectorAll('input')).forEach(function(i){if(i.type==='checkbox'||i.type==='hidden')return;var lb=lab(i,fm),val=V[lb];if(val==null)return;set.call(i,val);i.dispatchEvent(new w.Event('input',{bubbles:true}));i.dispatchEvent(new w.Event('change',{bubbles:true}));});
@@ -152,8 +152,77 @@
     }
   }
 
+  /* ---------- $250 PATRIOT DISCOUNT TEST (1/1/2027) ----------
+     PREVIEW ONLY until Brian approves: ?ptr250=1 turns it on in one browser, ?ptr250=0 turns it off.
+     With it on: no contact gate on TT&L / Shipping; the Customize button is replaced by "Save $250 Now"
+     (shows on VDPs once a ZIP is known and we don't have their contact yet). Manager Special units get the
+     Manager Special coupon button in that spot instead. Claimed coupon: 7 days, any vehicle, not with other site coupons. */
+  var P250=false;
+  try{if(/[?&]ptr250=1/.test(Q))localStorage.setItem('ptr250prev','1');if(/[?&]ptr250=0/.test(Q))localStorage.removeItem('ptr250prev');P250=localStorage.getItem('ptr250prev')==='1';}catch(e){}
+  var STORE='Patriot Chrysler Dodge Jeep Ram of Tulsa',SITE='www.GoPatriotTulsa.com',GRN='#1a7f37';
+  var FP250='Good toward the purchase of any new or used vehicle in our inventory. No cash value. Valid only for the named individual, who must be on the purchase agreement, through the expiration date. Must be presented at time of purchase. Not valid with the Manager\u2019s Special coupon or any other website coupon. Limit one per household. Not valid on prior sales.';
+  function cpGet(){try{var c=JSON.parse(localStorage.getItem('ptr250')||'null');if(c&&c.x>Date.now())return c;}catch(e){}return null;}
+  function msUnit(){return !!document.querySelector('.qmsB,.qmsBar,.qmsO');}
+  function zipKnown(){try{var b=JSON.parse(localStorage.getItem('ptrBMD')||'{}');if(b.zip||b.sz)return true;}catch(e){}var c=getC();return !!(c&&c.z);}
+  function ctDate(ms){return new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',weekday:'short',month:'short',day:'numeric',year:'numeric'}).format(new Date(ms));}
+  function ctYMD(ms){var p={};new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(ms)).forEach(function(x){p[x.type]=x.value;});return p;}
+  function vehName(){return location.pathname.indexOf('/inventory/')===0?(document.title||'').split(' at ')[0].replace(/[\u00ae\u2122]/g,'').replace(/\s+/g,' ').trim():'';}
+  function stockNo(){var m=(document.body.innerText||'').match(/Stock #:?\s*([A-Z0-9-]+)/i);return m?m[1]:'';}
+  var css250=document.createElement('style');
+  css250.textContent='.ptrCX-chip.p250o{background:'+RED+';flex-direction:column;gap:0;line-height:1.2;padding:10px 18px}.ptrCX-chip.p250o small{font-size:12px;font-weight:600;opacity:.95}'+
+  '.ptrCX-chip.p250m{background:#33F533;color:#111;text-shadow:1px 1px 0 #8a8a8a;flex-direction:column;gap:0;line-height:1.2;padding:10px 18px}.ptrCX-chip.p250m small{font-size:12px;font-weight:600}'+
+  '.ptrCX-chip.p250h{background:#fff;color:'+GRN+';border:2px dashed '+GRN+';border-radius:12px;font-size:14px;flex-direction:column;gap:0;line-height:1.25;padding:8px 14px}.ptrCX-chip.p250h small{font-size:12px;font-weight:600;color:#444}'+
+  '.p250C{border:3px dashed '+GRN+';border-radius:12px;padding:16px 12px;text-align:center;margin:0 0 12px;background:#fff}.p250C .st{font-size:14px;font-weight:700;color:'+NAVY+';margin:0 0 10px}.p250C .big{font-size:44px;font-weight:900;color:'+GRN+';line-height:1}.p250C .ms{font-size:13px;font-weight:800;letter-spacing:2px;color:'+GRN+';margin:4px 0 12px}'+
+  '.p250C .cd{display:inline-block;font-size:22px;font-weight:900;letter-spacing:1px;color:#111;border:2px solid #111;border-radius:8px;padding:6px 12px;margin:0 0 12px}.p250C .nm{font-size:16px;font-weight:700}.p250C .vh{font-size:13px;color:#555;margin:4px 0 0}.p250C .ex{font-size:15px;font-weight:800;color:'+GRN+';margin:10px 0 0}'+
+  '.p250C .ur{margin:10px 0 0;padding-top:8px;border-top:1px solid #e5e5e5;font-size:15px;font-weight:800;color:'+NAVY+'}.p250C .fp{margin:8px 0 0;font-size:10px;line-height:1.35;color:#777}.p250S{text-align:center;font-size:14px;font-weight:700;color:#333;margin:0 0 10px}';
+  document.head.appendChild(css250);
+  function cpShow(c){
+    ga('ptr_250_view',{page:location.pathname});
+    sheet('<button class="ptrCX-x" aria-label="Close">\u00d7</button><div class="p250C"><div class="st">'+esc(STORE)+'</div><div class="big">$250 OFF</div><div class="ms">PATRIOT DISCOUNT</div><div class="cd">'+esc(c.c)+'</div><div class="nm">'+esc(c.n)+'</div>'+(c.v?'<div class="vh">Claimed on '+esc(c.v)+'</div>':'')+'<div class="ex">Expires '+esc(c.d)+'</div><div class="ur">'+esc(SITE)+'</div><div class="fp">'+esc(FP250)+'</div></div>'+
+      '<div class="p250S">Take a screenshot and show it to your salesperson.</div><button class="go">Done</button>',function(sh,close){sh.querySelector('.go').onclick=close;});
+  }
+  function claim250(){
+    ga('ptr_250_open',{page:location.pathname});var zc='';try{var b=JSON.parse(localStorage.getItem('ptrBMD')||'{}');zc=b.zip||b.sz||'';}catch(e){}
+    sheet('<button class="ptrCX-x" aria-label="Close">\u00d7</button><h3>Save $250 Now</h3><p class="s">Claim a <b>$250 Patriot Discount</b> good on any vehicle in our inventory for 7 days. It shows in your price on every vehicle.</p>'+
+      '<div class="r2"><div><label>First name</label><input class="f" autocomplete="given-name"></div><div><label>Last name</label><input class="l" autocomplete="family-name"></div></div>'+
+      '<div class="r2"><div><label>Cell phone</label><input class="p" type="tel" inputmode="tel" autocomplete="tel"></div><div><label>ZIP code</label><input class="z" inputmode="numeric" maxlength="5" autocomplete="postal-code"></div></div>'+
+      '<label>Email</label><input class="e" type="email" autocomplete="email"><div class="er"></div><button class="go">Claim My $250</button>'+
+      '<div class="ft">By tapping Claim My $250, I agree to the <a href="/privacy-policy" target="_blank">Privacy Policy</a> and that Patriot Auto Group, and Patriot Auto Group dealers and/or their vendors may use the number provided to make telemarketing calls or texts via automated technology. Carrier charges may apply. Not valid with the Manager\u2019s Special coupon or any other website coupon.</div>',
+    function(sh,close){
+      var c=getC()||{};if(!c.z&&zc)c.z=zc;['f','l','p','z','e'].forEach(function(k){var i=sh.querySelector('.'+k);if(i&&c[k])i.value=c[k];});
+      sh.querySelector('.go').onclick=function(){
+        var v=function(k){return sh.querySelector('.'+k).value.trim();},f=v('f'),l=v('l'),p=v('p').replace(/\D/g,'').replace(/^1(?=\d{10}$)/,'').slice(-10),z=v('z').replace(/\D/g,''),e=v('e'),er=sh.querySelector('.er'),m='';
+        if(!f||!l)m='Enter your first and last name.';else if(p.length!==10)m='Enter a 10-digit cell phone number.';else if(z.length!==5)m='Enter a 5-digit ZIP code.';else if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e))m='Enter your email.';
+        if(m){er.textContent=m;er.style.display='block';return;}
+        var now=Date.now(),y=ctYMD(now+7*864e5),x=Date.parse(y.year+'-'+y.month+'-'+y.day+'T23:59:59-06:00'),t=ctYMD(now);
+        var cp={c:'P250-'+t.month+t.day+'-'+p.slice(-4),n:cap(f)+' '+cap(l),v:vehName()+(stockNo()?' \u00b7 #'+stockNo():''),d:ctDate(x),x:x,t:now};
+        setC({f:f,l:l,p:p,e:e,z:z});try{localStorage.setItem('ptr250',JSON.stringify(cp));}catch(e2){}
+        ga('ptr_250_claim',{page:location.pathname});
+        sendCX('SAVE $250 COUPON | Code '+cp.c+' | $250 Patriot Discount, any vehicle, not with other website coupons | Expires '+cp.d,'ptr_250_lead');
+        close();tick();cpShow(cp);
+      };
+    });
+  }
+  function chip250(){
+    [].slice.call(document.querySelectorAll('.ptrCX-chip:not(.p250)')).forEach(function(x){x.remove();});
+    if(location.pathname.indexOf('/inventory/')!==0){[].slice.call(document.querySelectorAll('.p250')).forEach(function(x){x.remove();});return;}
+    var cp=cpGet(),mode=msUnit()?'m':cp?'h':(!getC()&&zipKnown())?'o':'';
+    [].slice.call(document.querySelectorAll('[class*="PricingDisplay-module"][class*="__pricingDisplay"]')).forEach(function(host){
+      if(!host.parentNode||host.closest('[aria-label="Vehicle Card"]'))return;var ex=host.previousElementSibling;
+      if(ex&&ex.classList.contains('p250')){if(ex.getAttribute('data-m')===mode)return;ex.remove();}
+      if(!mode)return;
+      var b=document.createElement('button');b.type='button';b.className='ptrCX-chip p250 p250'+mode;b.setAttribute('data-m',mode);
+      if(mode==='o'){b.innerHTML='\ud83c\udff7 Save $250 Now \u25B8<small>Click Here To Claim Your Coupon</small>';b.onclick=claim250;if(!chip250.seen){chip250.seen=1;ga('ptr_250_seen',{page:location.pathname});}}
+      else if(mode==='m'){b.innerHTML='\ud83c\udff7 Claim $250 Manager Special Discount<small>Claim Your Coupon \u00b7 Limited Time Offer</small>';b.onclick=function(){ga('ptr_250_ms_click',{page:location.pathname});var t=document.querySelector('.qmsB')||document.querySelector('.qmsBar')||document.querySelector('.qmsO');if(t)t.click();};}
+      else{b.innerHTML='\u2713 $250 Patriot Discount Applied<small>Code '+esc(cp.c)+' \u00b7 Expires '+esc(cp.d)+' \u00b7 View Coupon</small>';b.onclick=function(){cpShow(cpGet()||cp);};}
+      host.parentNode.insertBefore(b,host);
+    });
+  }
+  window.ptr250={on:P250,get:function(){return P250?cpGet():null;},ms:msUnit};
+
   /* ---------- entry point for people we don't know yet ---------- */
   function chip(){
+    if(P250){chip250();return;}
     if(getC()){[].slice.call(document.querySelectorAll('.ptrCX-chip')).forEach(function(x){x.remove();});return;}
     if(location.pathname.indexOf('/inventory/')!==0)return; /* vehicle pages only, per Brian 12/17 - no chip on SRP */
     /* a VDP has two price boxes (one hidden by layout); put the button above each so whichever shows has it */
@@ -170,7 +239,7 @@
             ship:{title:'Customize Your Shipping Quote',btn:'Show My Shipping Quote',src:'CUSTOMIZE SHIPPING',intro:'You\u2019re one click away from customizing your shipping quote for every vehicle on our website.<br>You only have to do this once. We won\u2019t sell your info.<br><b>No spam. No games. No gimmicks.</b>'}};
   window.addEventListener('click',function(e){
     if(getC()||!e.target.closest)return;
-    if(GATE.pass)return;var b=e.target.closest('.ptrBD-fn[data-k="tax"],.ptrBD-fn[data-k="ship"],[data-g="tax"],[data-g="ship"]');if(!b)return;
+    if(GATE.pass||P250)return;var b=e.target.closest('.ptrBD-fn[data-k="tax"],.ptrBD-fn[data-k="ship"],[data-g="tax"],[data-g="ship"]');if(!b)return;
     var k=b.getAttribute('data-k')||b.getAttribute('data-g');if(!GATE[k])return;
     e.preventDefault();e.stopImmediatePropagation();
     var attr=b.hasAttribute('data-g')?'data-g':'data-k',sel=(attr==='data-k'?'.ptrBD-fn':'')+'['+attr+'="'+k+'"]';
@@ -202,7 +271,7 @@
   var LEADMAP={complete_offer_form:'Make An Offer',complete_check_availability_form:'Check Availability',
     complete_quick_qualify_form:'Pre-Qualify',complete_motive_trade_tool:'Value Your Trade',submit_contact_form:'Contact Us',
     submit_custom_form:'Lead Form',submit_parts_inquiry:'Parts',complete_chat_lead_form:'Chat',complete_deal_builder:'Deal Builder',
-    'complete_non-credit_deal_tool':'Deal Builder',submit_photo_request:'Photo Request',ptr_cx_lead:'Customize Your Experience',
+    'complete_non-credit_deal_tool':'Deal Builder',submit_photo_request:'Photo Request',ptr_cx_lead:'Customize Your Experience',ptr_250_lead:'Save $250 Coupon',
     ptr_deal_lead:'Build My Deal',complete_credit_application:'Credit Application',submit_credit_application:'Credit Application',
     asc_form_submission:'Form'};
   var lastLead=0,dlI=0;
