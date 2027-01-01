@@ -10,8 +10,10 @@
 if(window.__ptr360)return;window.__ptr360=1;
 var DG='d4927121-293b-47f2-bcc1-cbe89a402080';
 var LOADER='https://api.dealermade-next.com/v4/system-services/dm-next-hd-viewer-loader';
-var m=location.pathname.match(/^\/inventory\/.*?([A-HJ-NPR-Z0-9]{17})\/?$/i);if(!m)return;
-var VIN=m[1].toUpperCase(),has=false,busy=false,btn=null;
+/* 1/1/2027: the site changes pages without reloading, so the script now follows the vehicle in the address bar
+   (it used to lock onto the first vehicle opened and do nothing on the next ones). */
+function curVin(){var m=location.pathname.match(/^\/inventory\/.*?([A-HJ-NPR-Z0-9]{17})\/?$/i);return m?m[1].toUpperCase():'';}
+var VIN='',has=false,busy=false,btn=null,CHK=0;
 var CSS='.ptr360{position:absolute;top:12px;right:12px;z-index:10;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border:0;border-radius:999px;background:rgba(10,49,97,.92);color:#fff;font:700 14px/1 inherit;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.3)}'+
 '.ptr360 svg{width:18px;height:18px;flex:none}.ptr360[aria-busy=true]{opacity:.85;cursor:progress}'+
 'html.ptr-vmodal .ptr360{display:none}';
@@ -46,9 +48,10 @@ function preload(){if(!has||!mine())return;var done=false,EV=['scroll','touchsta
     var ric=window.requestIdleCallback||function(f){return setTimeout(f,200);};ric(load,{timeout:4000});};
   var arm=function(){EV.forEach(function(n){window.addEventListener(n,go,{capture:true,passive:true,once:true});});};
   if(document.readyState==='complete')arm();else window.addEventListener('load',arm);}
-function check(){fetch('https://api.dealermade-next.com/v4/rest/'+DG+'/'+VIN+'/does-vehicle-have-hd-viewer',{method:'GET'}).then(function(r){if(r.ok){has=true;place();preload();}}).catch(function(){});}
+function check(){var v=VIN,id=++CHK;fetch('https://api.dealermade-next.com/v4/rest/'+DG+'/'+v+'/does-vehicle-have-hd-viewer',{method:'GET'}).then(function(r){if(id!==CHK||v!==VIN)return;if(r.ok){has=true;place();preload();}}).catch(function(){});}
+function sync(){var v=curVin();if(v!==VIN){VIN=v;has=false;if(btn&&btn.parentNode)btn.parentNode.removeChild(btn);if(VIN)check();}if(VIN)place();}
 function start(){var st=document.createElement('style');st.id='ptr360-css';st.textContent=CSS;document.head.appendChild(st);
-  check();
-  (window.ptrReg||function(f){(window.__ptrQ=window.__ptrQ||[]).push(f);})(place);}
+  sync();var lp=location.pathname;setInterval(function(){if(location.pathname!==lp){lp=location.pathname;sync();}},400);
+  (window.ptrReg||function(f){(window.__ptrQ=window.__ptrQ||[]).push(f);})(sync);}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
