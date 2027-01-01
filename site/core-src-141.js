@@ -725,7 +725,7 @@ function look(m,v,nw){return nw?(m.n[v]||0):(m.u[v]||0);}
 function vinOf(u){var m=String(u||'').split('?')[0].match(/([A-HJ-NPR-Z0-9]{17})\/?$/i);return m?m[1].toUpperCase():null;}
 function fmt(n){return n.toLocaleString('en-US');}
 function badge(n,k,v,nw){var b=document.createElement('div');b.className='ptrHot'+(v?' v':'');b.setAttribute('data-k',k);
-  b.innerHTML='<span aria-hidden="true">&#128293;</span><span class="n">'+fmt(Math.floor(n/10)*10)+'+ recent views</span>';return b;}
+  b.innerHTML='<span aria-hidden="true">&#128293;</span><span class="n">'+fmt(Math.floor(n/10)*10)+'+ shopper views</span>';return b;}
 function srp(m){
   var cs=document.querySelectorAll('[aria-label="Vehicle Card"]');
   for(var i=0;i<cs.length;i++){var c=cs[i];var a=c.querySelector('a[href*="/inventory/"]');var v=a&&vinOf(a.getAttribute('href'));
@@ -767,7 +767,8 @@ function clipV(){var bs=document.querySelectorAll('.ptrHot.vp');if(!bs.length)re
 }
 var cr=0;function cq(){if(!cr)cr=requestAnimationFrame(function(){cr=0;clipV();});}
 window.addEventListener('scroll',cq,{passive:true});window.addEventListener('resize',cq);
-function go(){t=0;try{var m=map();if(!window.__ptrViews&&!window.__ptrViewsNew)return;srp(m);vdp(m);clipV();}catch(e){}}
+/* 1/1/2027 (Brian): vehicle pages only, no longer on inventory-list cards; label "shopper views". */
+function go(){t=0;try{var m=map();if(!window.__ptrViews&&!window.__ptrViewsNew)return;[].forEach.call(document.querySelectorAll('[aria-label="Vehicle Card"] .ptrHot'),function(x){x.remove();});vdp(m);clipV();}catch(e){}}
 var t=0;function q(){if(!t)t=setTimeout(go,250);}
 (window.ptrReg||function(f){(window.__ptrQ=window.__ptrQ||[]).push(f);})(q);
 /* page changes come from the shared PTR scheduler (tag 10925) */
