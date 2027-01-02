@@ -18,8 +18,9 @@
     "msrp": 33601,
     "hp": 17.5
    },
-   "expect": 3504.6,
-   "option": "New Orleans"
+   "expect": 3516.6,
+   "option": "New Orleans",
+   "updated": "2027-01-02 (Jan 2027 monthly check)"
   },
   {
    "zip": "71101",
@@ -38,8 +39,9 @@
     "msrp": 33601,
     "hp": 17.5
    },
-   "expect": 3370.2,
-   "option": "Shreveport"
+   "expect": 3382.2,
+   "option": "Shreveport",
+   "updated": "2027-01-02 (Jan 2027 monthly check)"
   },
   {
    "zip": "70112",
@@ -58,8 +60,9 @@
     "msrp": 58000,
     "hp": 40
    },
-   "expect": 3903.5,
-   "option": "New Orleans"
+   "expect": 3915.5,
+   "option": "New Orleans",
+   "updated": "2027-01-02 (Jan 2027 monthly check)"
   }
  ]
 }

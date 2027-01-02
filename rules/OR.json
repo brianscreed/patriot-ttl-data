@@ -11,8 +11,8 @@
   "reg_2yr": {
    "lt20": 126,
    "20to39": 136,
-   "40plus": 156,
-   "ev": 316
+   "40plus": 216,
+   "ev": 376
   },
   "title": {
    "lt20": 101,
@@ -21,11 +21,13 @@
    "ev": 192
   },
   "plate": 26,
-  "new_multiplier": 2
+  "new_multiplier": 2,
+  "reg_notes": "2-year registration per ODOT fee page (40+ MPG $216, EV $376 non-OReGO)."
  },
  "sources": [
   "https://www.oregon.gov/odot/dmv/pages/fees/vehicle.aspx",
-  "https://www.oregon.gov/ODOT/DMV/docs/Chapter_M.pdf"
+  "https://www.oregon.gov/ODOT/DMV/docs/Chapter_M.pdf",
+  "https://www.oregon.gov/odot/DMV/Pages/Fees/Vehicle.aspx"
  ],
- "verified": "2026-12-15"
+ "verified": "2027-01-02"
 }

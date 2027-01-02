@@ -27,12 +27,14 @@
    ]
   ],
   "service": 3,
-  "ev": 200,
-  "phev": 50
+  "ev": 0,
+  "phev": 0,
+  "ev_notes": "Florida has no EV/PHEV registration fee (SB 804 of 2026 died; HB 93 of 2027 not enacted)."
  },
  "sources": [
   "https://www.flhsmv.gov/fees",
-  "https://www.floridarevenue.com/Forms_library/current/dr15dss_27.pdf"
+  "https://www.floridarevenue.com/Forms_library/current/dr15dss_27.pdf",
+  "https://flsenate.gov/Session/Bill/2026/804"
  ],
- "verified": "2026-12-15"
+ "verified": "2027-01-02"
 }

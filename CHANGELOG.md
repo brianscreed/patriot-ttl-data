@@ -72,3 +72,26 @@
 - MS: Legislative Tag Credit % is unpublished (State Auditor, Jan 2026); 5% statutory base kept.
 - UT Salt Lake City already correct at 7.45% (within $8 of the Utah MVP estimator).
 - Open: other states' 1/1/2027 quarterly local rate changes (SST states, CA, etc.) not yet pulled; ~65 smaller AZ cities not checked against the ADOR calculator; WA Aberdeen/Hoquiam MV rates not parsed (left at retail).
+
+## 2027-01-02 — January monthly check (1/1/2027 changes)
+Local rates (zips):
+- AR: Boone Co 1.25→1.0%, Harrison 1.75→1.0%, Lafayette Co 2.25→1.625% (DFA Jan–Mar 2027 city/county table).
+- KS: Atchison Co 1.0→1.75%, Edwards Co 1.375→2.375%; cities Ashland +1.0, El Dorado 1.0→2.0, Haven +1.0, Ingalls +1.25, Medicine Lodge 0.75→0.5, St. John 1.0→0 (KDOR EDU-96 1/1/2027 notice, read via secondary summaries; old rates matched ours). New CIDs/STAR bond districts not modeled.
+- NE: Eagle 1.0→1.5%, Hay Springs 1.0→1.5%, Winside added at 1.0% (DOR rate changes, revenue.nebraska.gov/node/541). 4/1/2027 changes (Ashland, Ogallala, Scottsbluff, Kimball, Neligh, Big Springs, Uehling, Union, Hershey) not yet applied.
+- WY: Laramie and Crook counties 1.0→2.0% (6% total; WY DOR via Bloomberg Tax), Fremont 1.0→1.75% (sales.tax citing DOR chart; DOR chart not reachable).
+- UT: Davis Co +0.20% transit, St. George/Santa Clara +0.33% fire district, Monroe +0.10% zoo (Tax Commission 27q1 combined table via lookuptax; PDF not reachable). Kanarraville town option tax (no row) not added.
+- MO: Cass Co +0.25%, Columbia +1.0%, Rolla +0.25% (all apply to local use tax), Worth Co −0.375% and Verona −0.5% expirations (DOR TA0307 via lookuptax; DOR PDF not reachable). New fire/ambulance/port districts not modeled.
+- CO: Kiowa County new 1.5% (tax.colorado.gov/sales-tax-rate-changes). New fire districts (Adams Co, West Metro, Evergreen, Estes Valley, etc.), Sugar City, Larimer/Wheat Ridge/Edgewater changes not applied (no boundaries / old rates unknown).
+- AL: Sumter Co automotive use −1.0% (7060 2.0→1.5, 7860 1.0→0.5), Columbia (Henry) 1.0→2.0% (ALDOR local tax notices).
+- MN: wheelage Dakota, Isanti, Mower $10→$20 (DVS wheelage page).
+- WI: St. Croix Falls wheel tax $30 (WisDOT wheel tax list). Feb–Apr starts (Sheboygan, Mishicot, Amery, Mount Horeb, Barron) and Grand Chute (no row) pending.
+Statewide rules:
+- OH: registration $44 ($36 + $8 deputy fee), PHEV $150 (BMV fee page).
+- NJ: added 0.4% luxury / fuel-inefficient surcharge (new, $45,000+ or <19 mpg).
+- LA: VIP QR sticker $12 (2 × $6/yr, Act 701, from 1/1/2027).
+- PA: EV $259 / PHEV $65 road user charge. UT: EV $280 (HB 481). NM: new EV $70 / PHEV $35 (SB 2). NH: EV fee by GVWR, PHEV $50, hybrids $0. OR: 40+ MPG $216 / EV $376 (2-yr). GA: EV $238.59. MI: PHEV $113. FL: EV/PHEV fee removed (no such fee).
+- NY: Westchester/Suffolk county use $30 at ≤3,500 lb, $60 above (DMV).
+- Engine: NM/GA/NH EV fees, NJ luxury surcharge, LA vip_qr, NY weight-based county override.
+- Tests: engine-derived expected values updated for LA (3), NJ (1), OH (4), WY (2). No sourced test edited.
+- Baseline 12 ZIPs: unchanged.
+Not verified / open: NC FY2026-27 county/municipal rates (vehicle property tax) not loaded; NE.json city-to-ZIP mismatches (e.g. Ogallala in 68756, Springfield in 69347) need a rebuild; MS 2025-26 millage; IN Marion Co $100 surtax (amount unconfirmed); TN Union Co wheel tax ($30 vs reported $50); KY and MN EV fees; UT $0.50 registration increase (SB 91); VT base $91 vs statute $89; TX CY2027 county fee chart; LA parish changes (Claiborne, Goldonna) unofficial.

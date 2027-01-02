@@ -11,12 +11,14 @@
   "registration": 48,
   "lien": 36,
   "local_use": 5,
-  "ev": 250,
-  "phev": 50
+  "ev": 259,
+  "phev": 65,
+  "ev_notes": "Road user charge 2027: EV $259, PHEV $65 per year (CPI-indexed each year from 2027)."
  },
  "sources": [
   "https://www.pa.gov/agencies/dmv/resources/payments-and-fees",
-  "https://www.pa.gov/content/dam/copapwp-pagov/en/dmv/documents/business-partners/driver-and-vehicle-services-bulletin/bulletin-25-13.pdf"
+  "https://www.pa.gov/content/dam/copapwp-pagov/en/dmv/documents/business-partners/driver-and-vehicle-services-bulletin/bulletin-25-13.pdf",
+  "https://www.pa.gov/agencies/dmv/vehicle-services/road-user-charge"
  ],
- "verified": "2026-12-15"
+ "verified": "2027-01-02"
 }

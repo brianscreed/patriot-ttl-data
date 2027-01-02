@@ -9,12 +9,15 @@
  },
  "fees": {
   "title": 18,
-  "tag": 20
+  "tag": 20,
+  "ev": 238.59,
+  "ev_notes": "Alternative fuel (EV) annual fee, non-commercial, 7/1/2026-6/30/2027."
  },
  "sources": [
   "https://dor.georgia.gov/title-ad-valorem-tax-tavt-faq",
   "https://dor.georgia.gov/document/document/rule-560-11-14-01-definitions/download",
-  "https://dor.georgia.gov/motor-vehicles/motor-vehicle-titles-and-registration/motor-vehicles-fees-fines-and-penalties"
+  "https://dor.georgia.gov/motor-vehicles/motor-vehicle-titles-and-registration/motor-vehicles-fees-fines-and-penalties",
+  "https://dor.georgia.gov/node/58771"
  ],
- "verified": "2026-12-15"
+ "verified": "2027-01-02"
 }

@@ -9,15 +9,17 @@
  "fees": {
   "title": 18,
   "lien": 15,
-  "registration": 36,
-  "registration_notes": "$31 passenger + $5 deputy registrar fee; permissive tax by taxing district in zips p",
+  "registration": 44,
+  "registration_notes": "$36 passenger registration + $8 deputy registrar fee (1-year); permissive tax by taxing district in zips p",
   "ev": 200,
-  "hybrid": 100
+  "hybrid": 100,
+  "phev": 150
  },
  "sources": [
   "https://bmv.ohio.gov/links/bmv_Permissive_Tax_FAQs.pdf",
   "https://dam.assets.ohio.gov/image/upload/publicsafety.ohio.gov/Taxing-District-Code-Book.pdf",
-  "https://bmv.ohio.gov/vr-fees.aspx"
+  "https://bmv.ohio.gov/vr-fees.aspx",
+  "https://bmv.ohio.gov/doc-fees.aspx"
  ],
- "verified": "2026-12-15"
+ "verified": "2027-01-02"
 }

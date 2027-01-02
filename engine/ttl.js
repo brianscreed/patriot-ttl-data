@@ -93,6 +93,7 @@
     else reg = (w <= 2000 ? f.passenger.le2000 : w <= 3000 ? f.passenger['2001_3000'] : f.passenger.gt3000)[i];
     var p = f.per_registration; x.registration = r2(reg + p.admin + p.mfra + p.beautification + p.tire);
     x.title = r2(f.title.transaction + f.title.admin);
+    if (f.ev_fee && f.ev_fee[d.fuel]) x.ev = f.ev_fee[d.fuel];
     return x;
   };
 
@@ -180,7 +181,7 @@
     x.local = r2(b * (o ? o.r : 0) / 100);
     if (d.body === 'truck') x.plate = (d.gvwr || 7000) <= 6000 ? f.plate_truck_le6000 : f.plate_truck_6001_10000;
     else x.plate = 2 * Math.max(10, Math.floor(d.price / 1000 + 0.5));
-    x.title = f.title; x.handling = f.handling;
+    x.title = f.title; x.handling = f.handling; if (f.vip_qr) x.vip_qr = f.vip_qr;
     if (d.financed) x.lien = f.lien;
     if (f.road_usage[d.fuel]) x.road_usage = f.road_usage[d.fuel];
     return x;
@@ -235,7 +236,7 @@
   var ageY = function (d) { return d.isNew ? 0 : Math.max(0, yr(d) - d.modelYear); };
   var fuelFee = function (f, d) { return d.fuel === 'ev' ? (f.ev || 0) : d.fuel === 'phev' ? (f.phev || f.hybrid || 0) : d.fuel === 'hybrid' ? (f.hybrid || 0) : 0; };
 
-  M.ga = function (R, o, d) { var x = {}; x.tavt = r2(net(d) * R.tax.rate / 100); x.title = R.fees.title; x.tag = R.fees.tag; return x; };
+  M.ga = function (R, o, d) { var x = {}; x.tavt = r2(net(d) * R.tax.rate / 100); x.title = R.fees.title; x.tag = R.fees.tag; if (d.fuel === 'ev' && R.fees.ev) x.ev = R.fees.ev; return x; };
 
   M['in'] = function (R, o, d) {
     var x = {}, f = R.fees, a = Math.min(9, ageY(d));
@@ -282,6 +283,7 @@
     var t = (d.weight || 4000) < 3500 ? f.reg_new_4yr.le3500 : f.reg_new_4yr.gt3500;
     x.registration = d.isNew ? r2(t[0] + t[1] + t[2] + t[3]) : t[ageY(d) <= 2 ? 0 : 2];
     if (d.fuel === 'ev') x.zev = d.isNew ? f.zev_4yr : 270;
+    var L = R.tax.luxury; if (L && d.isNew && d.fuel !== 'ev' && (gross(d) >= L.price || (d.mpg && d.mpg < L.mpg))) x.luxury = r2(gross(d) * L.rate / 100);
     x.title = d.financed ? f.title_lien : f.title; return x;
   };
 
@@ -413,7 +415,7 @@
     x.tax = r2(Math.max(0, gross(d) - (d.trade || 0)) * (o ? o.r : 8) / 100);
     var reg = 26 + 1.45 * Math.max(0, Math.ceil((Math.min(w, 3550) - 1650) / 100)) + 3.975 * Math.max(0, Math.ceil((w - 3550) / 100));
     x.registration = r2(Math.min(140, reg));
-    x.use_tax = o && o.nyc ? f.nyc_use_2yr : (o && f.county_use_2yr_override && f.county_use_2yr_override[o.c]) || tier(f.county_use_2yr, w);
+    x.use_tax = o && o.nyc ? f.nyc_use_2yr : (o && f.county_use_2yr_override && f.county_use_2yr_override[o.c] !== undefined ? (Array.isArray(f.county_use_2yr_override[o.c]) ? tier(f.county_use_2yr_override[o.c], w) : f.county_use_2yr_override[o.c]) : tier(f.county_use_2yr, w));
     if (o && o.m) x.mctd = f.mctd_2yr;
     x.plate = f.plate; x.title = f.title; return x;
   };
@@ -433,7 +435,8 @@
   M.nh = function (R, o, d) {
     var x = {}, f = R.fees, a = Math.min(ageY(d), f.permit_mills.length - 1);
     x.town_permit = r2((d.msrp || d.price) * f.permit_mills[a] / 1000);
-    x.state_registration = tier(f.state_reg, d.body === 'truck' ? (d.gvwr || 6000) : (d.weight || 4000)) + fuelFee(f, d);
+    var e = d.fuel === 'ev' && f.ev_by_gvwr ? tier(f.ev_by_gvwr, d.gvwr || 5000) : fuelFee(f, d);
+    x.state_registration = tier(f.state_reg, d.body === 'truck' ? (d.gvwr || 6000) : (d.weight || 4000)) + e;
     x.title = f.title; x.plate = f.plate; return x;
   };
 

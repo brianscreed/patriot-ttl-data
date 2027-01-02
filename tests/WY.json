@@ -18,8 +18,9 @@
     "msrp": 33601,
     "hp": 17.5
    },
-   "expect": 2329.87,
-   "option": "Laramie County"
+   "expect": 2665.88,
+   "option": "Laramie County",
+   "updated": "2027-01-02 (Jan 2027 monthly check)"
   },
   {
    "zip": "82001",
@@ -38,8 +39,9 @@
     "msrp": 58000,
     "hp": 40
    },
-   "expect": 2939,
-   "option": "Laramie County"
+   "expect": 3309.0,
+   "option": "Laramie County",
+   "updated": "2027-01-02 (Jan 2027 monthly check)"
   }
  ]
 }

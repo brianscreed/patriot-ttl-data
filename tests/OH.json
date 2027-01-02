@@ -18,8 +18,9 @@
     "msrp": 34150,
     "hp": 17.5
    },
-   "expect": 2772.08,
-   "option": "Columbus"
+   "expect": 2780.08,
+   "option": "Columbus",
+   "updated": "2027-01-02 (Jan 2027 monthly check)"
   },
   {
    "zip": "43215",
@@ -38,8 +39,9 @@
     "msrp": 58000,
     "hp": 30
    },
-   "expect": 3299,
-   "option": "Columbus"
+   "expect": 3307.0,
+   "option": "Columbus",
+   "updated": "2027-01-02 (Jan 2027 monthly check)"
   },
   {
    "zip": "44114",
@@ -58,8 +60,9 @@
     "msrp": 34150,
     "hp": 17.5
    },
-   "expect": 2767.08,
-   "option": "Cleveland"
+   "expect": 2775.08,
+   "option": "Cleveland",
+   "updated": "2027-01-02 (Jan 2027 monthly check)"
   },
   {
    "zip": "45202",
@@ -78,8 +81,9 @@
     "msrp": 34150,
     "hp": 17.5
    },
-   "expect": 2704.88,
-   "option": "Cincinnati"
+   "expect": 2712.88,
+   "option": "Cincinnati",
+   "updated": "2027-01-02 (Jan 2027 monthly check)"
   }
  ]
 }

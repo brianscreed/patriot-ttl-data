@@ -1,7 +1,7 @@
 {
  "state": "LA",
  "name": "Louisiana",
- "verified": "2026-12-15",
+ "verified": "2027-01-02",
  "method": "la",
  "tax": {
   "state_rate": 5.0,
@@ -21,7 +21,9 @@
    "hybrid": 60,
    "phev": 60
   },
-  "local_office_fee_notes": "Some offices add up to $8 (not included)."
+  "local_office_fee_notes": "Some offices add up to $8 (not included).",
+  "vip_qr": 12,
+  "vip_qr_notes": "VIP QR sticker $6/yr from 1/1/2027 (Act 701 of 2026), collected with the registration cycle; 2-year cycle assumed."
  },
  "sources": [
   {
@@ -39,6 +41,7 @@
   {
    "what": "State rate 5% through 2029",
    "url": "https://revenue.louisiana.gov/"
-  }
+  },
+  "https://expresslane.la.gov/omv/vehicles/vip-qr-code-stickers/"
  ]
 }

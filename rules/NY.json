@@ -23,15 +23,34 @@
    ]
   ],
   "county_use_2yr_override": {
-   "Westchester": 60,
-   "Suffolk": 60,
+   "Westchester": [
+    [
+     3500,
+     30
+    ],
+    [
+     1000000000.0,
+     60
+    ]
+   ],
+   "Suffolk": [
+    [
+     3500,
+     30
+    ],
+    [
+     1000000000.0,
+     60
+    ]
+   ],
    "Nassau": 30
   }
  },
  "sources": [
   "https://www.tax.ny.gov/pdf/publications/sales/pub718.pdf",
   "https://dmvsearch.webnycdn.ny.gov/forms/mv202.pdf",
-  "https://dmv.ny.gov/registration/estimate-registration-fees-and-taxes"
+  "https://dmv.ny.gov/registration/estimate-registration-fees-and-taxes",
+  "https://dmv.ny.gov/node/6046"
  ],
- "verified": "2026-12-15"
+ "verified": "2027-01-02"
 }

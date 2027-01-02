@@ -1,7 +1,7 @@
 {
  "state": "UT",
  "name": "Utah",
- "verified": "2026-12-15",
+ "verified": "2027-01-02",
  "method": "ut",
  "tax": {
   "state_rate": 4.85,
@@ -44,7 +44,7 @@
    "Weber": 2
   },
   "alt_fuel": {
-   "ev": 180,
+   "ev": 280,
    "hybrid": 25,
    "phev": 64
   },
@@ -61,7 +61,8 @@
    "Washington": 10,
    "Tooele": 10,
    "Morgan": 10
-  }
+  },
+  "alt_fuel_notes": "EV fee $280 from 1/1/2027 (HB 481 of 2026; Utah Code 41-1a-1206 = road usage charge cap)."
  },
  "sources": [
   {
@@ -86,7 +87,8 @@
   },
   "https://files.tax.utah.gov/tax/salestax/rate/26q2simple.pdf",
   "https://tax.utah.gov/bulletin/tb-23-24.pdf",
-  "https://mvp.tax.utah.gov/?Link=FeeEstimator"
+  "https://mvp.tax.utah.gov/?Link=FeeEstimator",
+  "https://le.utah.gov/xcode/Title41/Chapter1a/C41-1a-S1206_2026050620261001.html"
  ],
  "notes": [
   "Motor vehicles are exempt from the resort community tax and Salt Lake City's capital city revitalization tax (Tax Bulletin 23-24). ZIP rates for those places use the Tax Commission 'Resort Exempt' rate from the quarterly simple rate chart."

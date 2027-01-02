@@ -4,7 +4,13 @@
  "method": "nj",
  "tax": {
   "state_rate": 6.625,
-  "base": "price before manufacturer rebate minus trade"
+  "base": "price before manufacturer rebate minus trade",
+  "luxury": {
+   "rate": 0.4,
+   "price": 45000,
+   "mpg": 19,
+   "notes": "One-time 0.4% luxury / fuel-inefficient surcharge on new vehicles sold for $45,000+ or rated under 19 mpg."
+  }
  },
  "fees": {
   "reg_new_4yr": {
@@ -30,7 +36,8 @@
  "sources": [
   "https://www.nj.gov/mvc/vehicles/regfees.htm",
   "https://www.nj.gov/mvc/regfee/",
-  "https://www.nj.gov/mvc/pdf/about/GU30_Revised.pdf"
+  "https://www.nj.gov/mvc/pdf/about/GU30_Revised.pdf",
+  "https://www.nj.gov/treasury/taxation/luxury.shtml"
  ],
- "verified": "2026-12-15"
+ "verified": "2027-01-02"
 }

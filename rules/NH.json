@@ -32,11 +32,32 @@
   "title": 25,
   "plate": 8,
   "ev": 100,
-  "hybrid": 50
+  "hybrid": 0,
+  "ev_by_gvwr": [
+   [
+    1000,
+    0
+   ],
+   [
+    3000,
+    50
+   ],
+   [
+    8000,
+    100
+   ],
+   [
+    1000000000.0,
+    150
+   ]
+  ],
+  "phev": 50,
+  "ev_notes": "RSA 261:141-c from 1/1/2027: BEV $50 (1,001-3,000 lb GVWR), $100 (3,001-8,000), $150 (>8,000); PHEV $50; conventional hybrids no fee."
  },
  "sources": [
   "https://gc.nh.gov/rsa/html/XXI/261/261-153.htm",
-  "https://www.exeternh.gov/townclerk/explanation-fees"
+  "https://www.exeternh.gov/townclerk/explanation-fees",
+  "https://gc.nh.gov/rsa/html/XXI/261/261-141-c.htm"
  ],
- "verified": "2026-12-15"
+ "verified": "2027-01-02"
 }

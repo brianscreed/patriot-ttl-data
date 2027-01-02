@@ -1,7 +1,7 @@
 {
  "state": "NM",
  "name": "New Mexico",
- "verified": "2026-12-15",
+ "verified": "2027-01-02",
  "method": "nm",
  "tax": {
   "rate": 4.0,
@@ -71,7 +71,12 @@
    "transaction": 3.0,
    "admin": 2.0
   },
-  "age_break": "first five years vs 6th year and older"
+  "age_break": "first five years vs 6th year and older",
+  "ev_fee": {
+   "ev": 70,
+   "phev": 35
+  },
+  "ev_fee_notes": "SB 2 (2026) sec. 3: EV $70 / PHEV $35 per year from 1/1/2027 ($80/$40 in 2028, $90/$45 from 2029)."
  },
  "sources": [
   {
@@ -85,6 +90,7 @@
   {
    "what": "MVD Master Fees Manual (rev. 8/24/26): registration tables and per-registration fees",
    "url": "https://www.mvd.newmexico.gov/wp-content/uploads/2020/12/MVD-Fee-Manual-Revised-08_24_26Vehicles1.pdf"
-  }
+  },
+  "https://www.nmlegis.gov/Sessions/26%20Regular/final/SB0002.PDF"
  ]
 }
