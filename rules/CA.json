@@ -8,40 +8,41 @@
  },
  "fees": {
   "registration": 76,
-  "chp": 34,
+  "chp": 35,
   "vlf_pct": 0.65,
   "tif": [
    [
     4999,
-    33
+    35
    ],
    [
     24999,
-    66
+    69
    ],
    [
     34999,
-    132
+    138
    ],
    [
     59999,
-    198
+    208
    ],
    [
     1000000000.0,
-    231
+    242
    ]
   ],
   "county_district": 13,
   "smog_abatement": 20,
   "title": 0,
   "ev_rif": 127,
-  "calibration": "County/district fee and title calibrated to CA DMV New Vehicle Fee Calculator 12/15/2026 (14 cities within $0-$17)."
+  "calibration": "County/district fee and title calibrated to CA DMV New Vehicle Fee Calculator 12/15/2026 (14 cities within $0-$17).",
+  "fees_2027_notes": "CHP $35 and TIF 35/69/138/208/242 from 1/1/2027 (DMV 26VIN07). county_district calibration from 12/15/2026 kept."
  },
  "sources": [
   "https://www.dmv.ca.gov/portal/vehicle-registration/registration-fees/",
   "https://www.dmv.ca.gov/portal/file/26vin07-pdf/",
   "https://cdtfa.ca.gov/taxes-and-fees/sales-use-tax-rates.htm"
  ],
- "verified": "2026-12-15"
+ "verified": "2027-01-02"
 }
